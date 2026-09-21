@@ -1,0 +1,14 @@
+.agents/skills/hi-aiot-module-design/references/design_spec_template.md
+  h_4e82796433fd68 840,862,868
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f4d74b9a3754db14a6b458fc8a1d5958add77bb0",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
