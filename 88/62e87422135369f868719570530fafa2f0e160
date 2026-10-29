@@ -1,0 +1,32 @@
+python_100_lines.py
+  s_92021ddc439580::t_3082b9cae86e00 1-42,48-52,55-105
+  s_92021ddc439580::t_246df4d0f2cdd4 53-54
+  h_4e82796433fd68 43-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.7",
+  "base_commit_sha": "8862e87422135369f868719570530fafa2f0e160",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_92021ddc439580": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a187a5-3265-76c2-89a8-8de1b0e7882a",
+        "model": "deepseek-flash"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>",
+      "custom_attributes": {
+        "stats_model_totals": "{\"deepseek-flash\":{\"additions\":241,\"deletions\":141}}",
+        "stats_total_additions": "241",
+        "stats_total_deletions": "141",
+        "stats_turn_models": "{\"t_246df4d0f2cdd4\":\"deepseek-flash\",\"t_3082b9cae86e00\":\"deepseek-flash\",\"t_4271b77345ee22\":\"deepseek-flash\",\"t_e321343ac9d86a\":\"deepseek-flash\"}"
+      }
+    }
+  }
+}
