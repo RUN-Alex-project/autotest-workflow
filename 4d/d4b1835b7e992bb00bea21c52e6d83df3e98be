@@ -1,0 +1,31 @@
+demo_gitai.py
+  s_3f677edf4b4e95::t_6d29d5c16d550d 1-154
+scores.json
+  s_3f677edf4b4e95::t_f41dd889de2161 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.7",
+  "base_commit_sha": "4dd4b1835b7e992bb00bea21c52e6d83df3e98be",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_3f677edf4b4e95": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6ae3ee57035098cc21e129b7",
+        "model": "DeepSeek-V4.1-Flash-1017__dev"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>",
+      "custom_attributes": {
+        "stats_model_totals": "{\"DeepSeek-V4.1-Flash-1017__dev\":{\"additions\":174,\"deletions\":0}}",
+        "stats_total_additions": "174",
+        "stats_turn_models": "{\"t_6d29d5c16d550d\":\"DeepSeek-V4.1-Flash-1017__dev\",\"t_f41dd889de2161\":\"DeepSeek-V4.1-Flash-1017__dev\"}"
+      }
+    }
+  }
+}
