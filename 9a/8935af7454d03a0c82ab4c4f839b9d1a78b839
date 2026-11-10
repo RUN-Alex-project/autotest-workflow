@@ -1,0 +1,14 @@
+project_stats.py
+  h_4e82796433fd68 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9a8935af7454d03a0c82ab4c4f839b9d1a78b839",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
