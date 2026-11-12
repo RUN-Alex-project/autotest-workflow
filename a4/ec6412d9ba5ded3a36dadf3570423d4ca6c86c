@@ -1,0 +1,23 @@
+"base64_codec copy 2.c"
+  s_78f341b2847f51::t_146c0d6d63fc91 42,44-50,63
+  s_78f341b2847f51::t_e2e39718d88cf2 39-41
+  s_78f341b2847f51::t_eb51ec315bfab4 43
+  s_78f341b2847f51::t_d0d040698cdeaf 51-53,60-62
+  s_78f341b2847f51::t_9c5aa9ee3a36b9 1-38,54-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a4ec6412d9ba5ded3a36dadf3570423d4ca6c86c",
+  "prompts": {},
+  "sessions": {
+    "s_78f341b2847f51": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a622c182-3a5e-495b-a8ee-91ae9ac74674",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
