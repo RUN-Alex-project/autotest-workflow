@@ -1,0 +1,30 @@
+todo.py
+  h_4e82796433fd68 30-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.8",
+  "base_commit_sha": "8421aa2ceaf5f166633160d3a5ffaad69e60d34d",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_49581146621877": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bdc07dd9-b963-4748-82e8-ede8dbd595fb",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>",
+      "custom_attributes": {
+        "stats_model_totals": "{\"glm-5-2-260617\":{\"additions\":139,\"deletions\":81}}",
+        "stats_total_additions": "139",
+        "stats_total_deletions": "81",
+        "stats_turn_models": "{\"t_40b9c11520288f\":\"glm-5-2-260617\"}"
+      }
+    }
+  }
+}
