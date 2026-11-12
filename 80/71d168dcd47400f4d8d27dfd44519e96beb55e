@@ -1,0 +1,19 @@
+csv_summary.py
+  s_a09fca7fc088df::t_adb711f5ea9e4e 2,4-11,13,15,18-26,28-29,32-34,36-68,70-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.8",
+  "base_commit_sha": "8071d168dcd47400f4d8d27dfd44519e96beb55e",
+  "prompts": {},
+  "sessions": {
+    "s_a09fca7fc088df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "07a047d5-cbd8-4302-a3b1-ea4406367635",
+        "model": "unknown"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
