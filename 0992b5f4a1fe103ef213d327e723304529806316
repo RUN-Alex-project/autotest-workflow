@@ -1,0 +1,19 @@
+jsonq.py
+  s_381618cc9d0127::t_e658b68a0a5e62 1-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0992b5f4a1fe103ef213d327e723304529806316",
+  "prompts": {},
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "DeepSeek-V4.1-Flash__dev"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
