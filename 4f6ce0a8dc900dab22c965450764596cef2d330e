@@ -1,0 +1,21 @@
+sudoku.py
+  s_098c4890227c9f::t_bfd6f1b511174d 1-2,5,18-19,21,23-26,31-33,35-39,42,46-52,56-57
+  s_098c4890227c9f::t_cf481f56bdf508 58-60
+  s_098c4890227c9f::t_604fc263bdb7df 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4f6ce0a8dc900dab22c965450764596cef2d330e",
+  "prompts": {},
+  "sessions": {
+    "s_098c4890227c9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "72b85b7d-40a1-465e-8a78-b9f68d28166b",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
