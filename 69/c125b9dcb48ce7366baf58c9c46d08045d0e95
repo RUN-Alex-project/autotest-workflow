@@ -1,0 +1,14 @@
+config_rank.py
+  h_4e82796433fd68 1-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.8",
+  "base_commit_sha": "69c125b9dcb48ce7366baf58c9c46d08045d0e95",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
