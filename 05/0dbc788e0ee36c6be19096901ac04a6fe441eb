@@ -1,0 +1,16 @@
+pre-push.sh
+  h_eca1d7a35f1172 4,116-128
+version.json
+  h_eca1d7a35f1172 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "050dbc788e0ee36c6be19096901ac04a6fe441eb",
+  "prompts": {},
+  "humans": {
+    "h_eca1d7a35f1172": {
+      "author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
