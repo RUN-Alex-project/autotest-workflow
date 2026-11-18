@@ -1,0 +1,43 @@
+log_analyzer.py
+  s_381618cc9d0127::t_eb77fe07d1dc08 1-118
+bank_manager.py
+  s_482bfc7e8b4451::t_42a3569e2183ac 1-112
+dup_finder.py
+  s_ab21833b0749dc::t_da9441caabee95 1-56
+task_manager.py
+  s_ab21833b0749dc::t_1629c0a234750d 1-95
+vector.c
+  s_482bfc7e8b4451::t_4efe73a1782d35 1-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8239024116460f091b49dda3707610bccd7254f7",
+  "prompts": {},
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "DeepSeek-V4.1-Flash-1017__dev"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    },
+    "s_482bfc7e8b4451": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e88d4de-cab5-4168-af69-288a4bdf968a",
+        "model": "unknown"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    },
+    "s_ab21833b0749dc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "56832f62-4df3-47e4-8f15-52a6ef416db1",
+        "model": "unknown"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
