@@ -1,0 +1,10 @@
+.worktrees/
+.hi-super-dev/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+htmlcov/
+.coverage
+dist/
+build/

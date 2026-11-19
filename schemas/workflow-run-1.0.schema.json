@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/workflow-run-1.0.schema.json",
+  "title": "workflow_run 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "mode",
+    "status",
+    "document_status",
+    "validation_mode",
+    "acceptance_eligible",
+    "release_gate_eligible",
+    "project",
+    "source_control",
+    "summary",
+    "source_files",
+    "stages",
+    "reviews",
+    "agents",
+    "artifacts",
+    "errors",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["design", "implement", "resume"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "blocked", "failed", "completed", "skipped"]
+    },
+    "document_status": {
+      "$ref": "common-1.0.schema.json#/$defs/documentStatus"
+    },
+    "validation_mode": {
+      "$ref": "common-1.0.schema.json#/$defs/validationMode"
+    },
+    "acceptance_eligible": {
+      "type": "boolean"
+    },
+    "release_gate_eligible": {
+      "type": "boolean"
+    },
+    "assumptions": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    },
+    "open_items": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    },
+    "project": {
+      "type": "object"
+    },
+    "source_control": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "source_files": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "attempt", "actor", "started_at", "finished_at", "input_hashes", "output_hashes", "message", "history"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": ["INTAKE", "STRATEGY", "SOLUTION", "CASE_DESIGN", "DESIGN_REVIEW", "REPOSITORY_PROBE", "ROUTE_REVIEW", "IMPLEMENTATION", "IMPLEMENTATION_REVIEW", "VERIFICATION", "TEST_REVIEW", "DELIVERY"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "blocked", "ready_for_review", "approved", "failed", "completed", "skipped"]
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "actor": {
+            "type": ["string", "null"]
+          },
+          "started_at": {
+            "type": ["string", "null"]
+          },
+          "finished_at": {
+            "type": ["string", "null"]
+          },
+          "input_hashes": {
+            "type": "array"
+          },
+          "output_hashes": {
+            "type": "array"
+          },
+          "message": {
+            "type": ["string", "null"]
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["at", "actor", "from", "to", "input_hash", "output_hash", "message"],
+              "properties": {
+                "at": {
+                  "$ref": "common-1.0.schema.json#/$defs/timestamp"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "enum": ["pending", "in_progress", "blocked", "ready_for_review", "approved", "failed", "completed", "skipped"]
+                },
+                "to": {
+                  "type": "string",
+                  "enum": ["pending", "in_progress", "blocked", "ready_for_review", "approved", "failed", "completed", "skipped"]
+                },
+                "input_hash": {
+                  "type": ["string", "null"]
+                },
+                "output_hash": {
+                  "type": ["string", "null"]
+                },
+                "message": {
+                  "type": ["string", "null"]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "reviews": {
+      "type": "array"
+    },
+    "agents": {
+      "type": "array"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "common-1.0.schema.json#/$defs/artifactContext"
+          }
+        ],
+        "required": ["artifact_id", "type", "source_path", "path", "sha256", "source_sha256", "source_stage", "status", "supersedes"],
+        "properties": {
+          "artifact_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "type": {
+            "type": "string"
+          },
+          "source_path": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          },
+          "source_sha256": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          },
+          "source_stage": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "superseded", "rejected", "quarantined"]
+          },
+          "supersedes": {
+            "type": ["string", "null"]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "errors": {
+      "type": "array"
+    },
+    "created_at": {
+      "$ref": "common-1.0.schema.json#/$defs/timestamp"
+    },
+    "updated_at": {
+      "$ref": "common-1.0.schema.json#/$defs/timestamp"
+    }
+  },
+  "additionalProperties": true
+}

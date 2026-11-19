@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/resume-plan-1.0.schema.json",
+  "title": "resume_plan 1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common-1.0.schema.json#/$defs/context"
+    }
+  ],
+  "required": [
+    "schema_version",
+    "plan_id",
+    "run_id",
+    "source_run_sha256",
+    "resume_from",
+    "invalidated_stages",
+    "preserved_artifacts",
+    "new_statuses",
+    "actions",
+    "assumptions",
+    "open_items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "plan_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "run_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "source_run_sha256": {
+      "$ref": "common-1.0.schema.json#/$defs/sha256"
+    },
+    "resume_from": {
+      "type": "string"
+    },
+    "invalidated_stages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preserved_artifacts": {
+      "type": "array"
+    },
+    "new_statuses": {
+      "type": "object"
+    },
+    "actions": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

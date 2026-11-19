@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/solution-interface-1.0.schema.json",
+  "title": "solution_interface 1.0",
+  "type": "object",
+  "required": ["solution_interface"],
+  "properties": {
+    "solution_interface": {
+      "allOf": [
+        {
+          "$ref": "common-1.0.schema.json#/$defs/context"
+        },
+        {
+          "type": "object",
+          "required": [
+            "schema_version",
+            "source_strategy_schema",
+            "project",
+            "traceability",
+            "framework_routes",
+            "environment",
+            "ci_pipeline",
+            "case_candidates",
+            "assumptions",
+            "conflicts",
+            "open_items"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "1.0"
+            },
+            "source_strategy_schema": {
+              "$ref": "common-1.0.schema.json#/$defs/schemaVersion"
+            },
+            "project": {
+              "$ref": "common-1.0.schema.json#/$defs/project"
+            },
+            "traceability": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "framework_routes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["condition", "route", "reason"],
+                "properties": {
+                  "condition": {
+                    "type": "string"
+                  },
+                  "route": {
+                    "type": "string",
+                    "enum": ["pytest", "gtest", "unsupported"]
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "environment": {
+              "type": "object"
+            },
+            "ci_pipeline": {
+              "type": "object"
+            },
+            "case_candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "requirement_ids",
+                  "title",
+                  "priority",
+                  "automation_route"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "common-1.0.schema.json#/$defs/id"
+                  },
+                  "requirement_ids": {
+                    "$ref": "common-1.0.schema.json#/$defs/stringArray"
+                  },
+                  "target_object": {
+                    "$ref": "common-1.0.schema.json#/$defs/targetObject"
+                  },
+                  "actions": {
+                    "$ref": "common-1.0.schema.json#/$defs/stringArray"
+                  },
+                  "success_criteria": {
+                    "$ref": "common-1.0.schema.json#/$defs/stringArray"
+                  },
+                  "automation_route": {
+                    "type": "string",
+                    "enum": ["pytest", "gtest", "unsupported"]
+                  },
+                  "routing": {
+                    "$ref": "common-1.0.schema.json#/$defs/routingHint"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "conflicts": {
+              "type": "array"
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}

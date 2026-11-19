@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/design-interface-1.0.schema.json",
+  "title": "design_interface 1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common-1.0.schema.json#/$defs/context"
+    }
+  ],
+  "required": [
+    "schema_version",
+    "source_strategy_schema",
+    "source_solution_schema",
+    "project",
+    "requirement_traceability",
+    "coverage_matrix",
+    "test_cases",
+    "artifacts",
+    "assumptions",
+    "conflicts",
+    "open_items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source_strategy_schema": {
+      "$ref": "common-1.0.schema.json#/$defs/schemaVersion"
+    },
+    "source_solution_schema": {
+      "$ref": "common-1.0.schema.json#/$defs/schemaVersion"
+    },
+    "project": {
+      "$ref": "common-1.0.schema.json#/$defs/project"
+    },
+    "requirement_traceability": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "coverage_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/testCase"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "common-1.0.schema.json#/$defs/artifactContext"
+          }
+        ],
+        "required": [
+          "artifact_id",
+          "type",
+          "path",
+          "sha256",
+          "source_test_cases_path",
+          "source_test_cases_sha256",
+          "source_test_cases_semantic_sha256"
+        ],
+        "properties": {
+          "artifact_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "type": {
+            "const": "test_cases_yaml"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          },
+          "source_test_cases_path": {
+            "type": "string"
+          },
+          "source_test_cases_sha256": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          },
+          "source_test_cases_semantic_sha256": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "conflicts": {
+      "type": "array"
+    },
+    "warnings": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "testCase": {
+      "type": "object",
+      "required": [
+        "id",
+        "requirement_ids",
+        "title",
+        "module",
+        "layer",
+        "priority",
+        "preconditions",
+        "test_data",
+        "cleanup",
+        "dimensions",
+        "routing",
+        "automation_status",
+        "automation_blockers",
+        "assumptions",
+        "input_order"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "requirement_ids": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "title": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "target_object": {
+          "$ref": "common-1.0.schema.json#/$defs/targetObject"
+        },
+        "preconditions": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "preconditions_note": {
+          "type": ["string", "null"]
+        },
+        "actions": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "success_criteria": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "test_data": {
+          "type": "object"
+        },
+        "cleanup": {
+          "type": "array"
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "boundary",
+              "error",
+              "state",
+              "permission",
+              "timeout",
+              "async",
+              "data_integrity",
+              "resource",
+              "configuration",
+              "cross_entry",
+              "ui"
+            ]
+          }
+        },
+        "routing": {
+          "$ref": "common-1.0.schema.json#/$defs/routingHint"
+        },
+        "automation_status": {
+          "type": "string",
+          "enum": ["automatable", "manual", "blocked"]
+        },
+        "required_verification_level": {
+          "$ref": "common-1.0.schema.json#/$defs/level"
+        },
+        "automation_blockers": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "traceability_exclusion_reason": {
+          "type": ["string", "null"]
+        },
+        "input_order": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "testCasesSource": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common-1.0.schema.json#/$defs/context"
+        }
+      ],
+      "required": [
+        "schema_version",
+        "test_cases",
+        "assumptions",
+        "open_items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "test_cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testCase"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

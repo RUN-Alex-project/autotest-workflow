@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/repair-manifest-1.0.schema.json",
+  "title": "repair_manifest 1.0",
+  "type": "object",
+  "required": ["schema_version", "repair_id", "run_id", "repairs", "assumptions"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "repair_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "run_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "repairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["error_id", "retry_count", "max_retries", "reason", "required_action", "resolved", "evidence_path", "resolved_at"],
+        "properties": {
+          "error_id": {
+            "type": "string"
+          },
+          "retry_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_retries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "evidence_path": {
+            "type": ["string", "null"]
+          },
+          "resolved_at": {
+            "type": ["string", "null"]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "assumptions": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    }
+  },
+  "additionalProperties": true
+}

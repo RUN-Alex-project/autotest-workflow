@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/solution-interface-1.1.schema.json",
+  "title": "solution_interface 1.1",
+  "type": "object",
+  "required": ["solution_interface"],
+  "properties": {
+    "solution_interface": {
+      "allOf": [
+        {
+          "$ref": "common-1.0.schema.json#/$defs/context"
+        },
+        {
+          "type": "object",
+          "required": [
+            "schema_version",
+            "source_strategy_schema",
+            "project",
+            "traceability",
+            "framework_routes",
+            "environment",
+            "ci_pipeline",
+            "case_candidates",
+            "assumptions",
+            "conflicts",
+            "open_items"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "1.1"
+            },
+            "source_strategy_schema": {
+              "$ref": "common-1.0.schema.json#/$defs/schemaVersion"
+            },
+            "project": {
+              "$ref": "common-1.0.schema.json#/$defs/project"
+            },
+            "traceability": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "framework_routes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["condition", "test_surface", "execution_target", "runtime", "support_status", "resolution_source"],
+                "properties": {
+                  "condition": {
+                    "type": "string"
+                  },
+                  "route": {
+                    "type": "string",
+                    "enum": ["pytest", "gtest", "unsupported"]
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "test_surface": {
+                    "type": "string",
+                    "enum": ["cli", "native_api", "js_api", "ui", "scenario", "cross_contract", "unknown"]
+                  },
+                  "execution_target": {
+                    "type": "string",
+                    "enum": ["host", "device", "unknown"]
+                  },
+                  "runtime": {
+                    "type": "string",
+                    "enum": ["embedded_linux", "openharmony_small", "openharmony_standard", "android", "ios", "generic", "unknown"]
+                  },
+                  "framework": {
+                    "type": ["string", "null"]
+                  },
+                  "runner": {
+                    "type": ["string", "null"]
+                  },
+                  "support_status": {
+                    "type": "string",
+                    "enum": ["ready", "skeleton", "unsupported", "unknown"]
+                  },
+                  "resolution_source": {
+                    "type": "string",
+                    "enum": ["declared", "legacy_mapping", "inferred"]
+                  },
+                  "requires_probe": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "environment": {
+              "type": "object"
+            },
+            "ci_pipeline": {
+              "type": "object"
+            },
+            "case_candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "requirement_ids", "title", "priority"],
+                "properties": {
+                  "id": {
+                    "$ref": "common-1.0.schema.json#/$defs/id"
+                  },
+                  "requirement_ids": {
+                    "$ref": "common-1.0.schema.json#/$defs/stringArray"
+                  },
+                  "target_object": {
+                    "$ref": "common-1.0.schema.json#/$defs/targetObject"
+                  },
+                  "actions": {
+                    "$ref": "common-1.0.schema.json#/$defs/stringArray"
+                  },
+                  "success_criteria": {
+                    "$ref": "common-1.0.schema.json#/$defs/stringArray"
+                  },
+                  "automation_route": {
+                    "type": "string",
+                    "enum": ["pytest", "gtest", "unsupported"]
+                  },
+                  "routing": {
+                    "$ref": "common-1.0.schema.json#/$defs/routingHint"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "conflicts": {
+              "type": "array"
+            },
+            "normalization_metadata": {
+              "type": "object",
+              "properties": {
+                "source_schema_version": {
+                  "$ref": "common-1.0.schema.json#/$defs/schemaVersion"
+                },
+                "target_schema_version": {
+                  "const": "1.1"
+                },
+                "normalizer_version": {
+                  "type": "string"
+                },
+                "source_sha256": {
+                  "type": ["string", "null"],
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "derived_fields": {
+                  "$ref": "common-1.0.schema.json#/$defs/stringArray"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}

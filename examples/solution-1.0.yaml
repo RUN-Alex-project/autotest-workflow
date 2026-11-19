@@ -1,0 +1,70 @@
+solution_interface:
+  schema_version: "1.0"
+  document_status: final
+  source_strategy_schema: "1.1"
+  project:
+    name: "contract-fixture"
+    type: "embedded"
+    repository: "example/contract-fixture"
+    requirement_baseline: "baseline-1"
+  traceability:
+    - requirement_id: "SR-CONTRACT-001"
+      module: "contracts"
+      case_candidate_ids: ["TC-CONTRACT-001"]
+  framework_routes:
+    - condition: "The project exposes pytest scenario fixtures"
+      route: pytest
+      reason: "Legacy route must remain a hint until repository evidence is collected"
+      legacy_route_marker: "preserve-route"
+    - condition: "Native C APIs are available"
+      route: gtest
+      reason: "Host and device support still require probe evidence"
+  environment:
+    host: "windows"
+    device: "not_selected"
+  ci_pipeline:
+    provider: "none"
+    trigger: "manual"
+  case_candidates:
+    - id: "TC-CONTRACT-001"
+      requirement_ids: ["SR-CONTRACT-001"]
+      title: "Empty output pointer returns a parameter error"
+      module: "contracts"
+      layer: interface
+      priority: P0
+      target_object:
+        type: "native_api"
+        identifier: "Service_Get"
+      preconditions: ["Fake service is registered"]
+      actions: ["Call Service_Get with a null output pointer"]
+      success_criteria:
+        - "The API returns the documented parameter error"
+        - "The business service is not entered"
+      test_data: {}
+      cleanup: []
+      dimensions: ["error"]
+      automation_route: pytest
+      legacy_case_ref: "legacy/case-001"
+    - id: "TC-CONTRACT-002"
+      requirement_ids: ["SR-CONTRACT-002"]
+      title: "Boundary value remains deterministic"
+      module: "contracts"
+      layer: interface
+      priority: P1
+      target_object:
+        type: "native_api"
+        identifier: "Service_Set"
+      preconditions: []
+      actions: ["Call Service_Set at the documented lower boundary"]
+      success_criteria: ["The returned value is deterministic"]
+      test_data:
+        value: 1
+      cleanup: []
+      dimensions: ["boundary"]
+      automation_route: gtest
+      legacy_case_ref: "legacy/case-002"
+  assumptions: []
+  conflicts: []
+  open_items: []
+  x_project_extension:
+    keep: [1, 2, 3]

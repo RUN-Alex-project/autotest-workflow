@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/review-evidence-1.0.schema.json",
+  "title": "review-evidence 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "review_id",
+    "run_id",
+    "reviewer_role",
+    "reviewer_session_id",
+    "decision",
+    "source_revision",
+    "reviewed_artifacts",
+    "findings",
+    "open_blockers",
+    "created_at",
+    "previous_review_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "artifact_id": {
+      "const": "ART-SE-REVIEW-EVIDENCE"
+    },
+    "review_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "run_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "reviewer_role": {
+      "type": "string"
+    },
+    "reviewer_session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["approved", "approved_with_conditions", "changes_requested"]
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["artifact_id", "sha256"],
+        "properties": {
+          "artifact_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "sha256": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "findings": {
+      "type": "array"
+    },
+    "open_blockers": {
+      "type": "array"
+    },
+    "created_at": {
+      "$ref": "common-1.0.schema.json#/$defs/timestamp"
+    },
+    "previous_review_id": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": true
+}

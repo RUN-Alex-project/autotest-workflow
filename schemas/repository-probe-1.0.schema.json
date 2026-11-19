@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/repository-probe-1.0.schema.json",
+  "title": "repository_probe 1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common-1.0.schema.json#/$defs/context"
+    }
+  ],
+  "required": [
+    "schema_version",
+    "adapter_registry_version",
+    "adapter_versions",
+    "source_design_path",
+    "source_design_sha256",
+    "source_test_cases_path",
+    "source_test_cases_sha256",
+    "repository",
+    "capabilities",
+    "evidence",
+    "errors",
+    "generated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "adapter_registry_version": {
+      "type": "string"
+    },
+    "adapter_versions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_design_path": {
+      "type": ["string", "null"]
+    },
+    "source_design_sha256": {
+      "type": ["string", "null"]
+    },
+    "source_test_cases_path": {
+      "type": ["string", "null"]
+    },
+    "source_test_cases_sha256": {
+      "type": ["string", "null"]
+    },
+    "repository": {
+      "type": "object",
+      "required": ["requested_path", "resolved_path", "git_head", "branch", "dirty", "status_digest", "remote_masked"]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["adapter_id", "adapter_version", "support_status", "implementation_evidence", "golden_samples", "execution_entries", "runtime_evidence", "device_evidence", "missing", "conflicting"],
+        "properties": {
+          "adapter_id": {
+            "type": "string"
+          },
+          "adapter_version": {
+            "type": "string"
+          },
+          "support_status": {
+            "type": "string",
+            "enum": ["ready", "skeleton", "unsupported", "unknown"]
+          },
+          "implementation_evidence": {
+            "type": "array",
+            "minItems": 1
+          },
+          "golden_samples": {
+            "type": "array"
+          },
+          "execution_entries": {
+            "type": "array",
+            "minItems": 1
+          },
+          "runtime_evidence": {
+            "type": "array"
+          },
+          "device_evidence": {
+            "type": "array"
+          },
+          "missing": {
+            "type": "array"
+          },
+          "conflicting": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "errors": {
+      "type": "array"
+    },
+    "generated_at": {
+      "$ref": "common-1.0.schema.json#/$defs/timestamp"
+    }
+  },
+  "additionalProperties": true
+}

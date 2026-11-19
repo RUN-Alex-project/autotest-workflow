@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/contract-vector-1.0.schema.json",
+  "title": "contract_vector 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_id",
+    "vector_id",
+    "normalizer_version",
+    "required_sides",
+    "input",
+    "expected",
+    "semantic_fields",
+    "side_results",
+    "assumptions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "contract_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "vector_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "normalizer_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_sides": {
+      "const": ["js", "native"]
+    },
+    "input": {
+      "type": "object"
+    },
+    "expected": {
+      "type": "object"
+    },
+    "semantic_fields": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    },
+    "side_results": {
+      "type": "object",
+      "required": ["js", "native"],
+      "properties": {
+        "js": {
+          "type": "object",
+          "required": ["outcome", "values"],
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "values": {
+              "type": "array"
+            }
+          },
+          "additionalProperties": true
+        },
+        "native": {
+          "type": "object",
+          "required": ["outcome", "values"],
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "values": {
+              "type": "array"
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    },
+    "assumptions": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/workflow-event-1.0.schema.json",
+  "title": "workflow_event 1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common-1.0.schema.json#/$defs/context"
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "stage_transition"
+          }
+        },
+        "required": ["event_type"]
+      },
+      "then": {
+        "properties": {
+          "transition": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": ["acceptance_gate", "release_gate"]
+          }
+        },
+        "required": ["event_type"]
+      },
+      "then": {
+        "properties": {
+          "gate_evidence": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ],
+  "required": [
+    "schema_version",
+    "event_id",
+    "run_id",
+    "stage",
+    "event_type",
+    "transition",
+    "artifacts",
+    "review",
+    "eligibility_request",
+    "gate_evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "event_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "run_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "stage": {
+      "type": "string",
+      "enum": ["INTAKE", "STRATEGY", "SOLUTION", "CASE_DESIGN", "DESIGN_REVIEW", "REPOSITORY_PROBE", "ROUTE_REVIEW", "IMPLEMENTATION", "IMPLEMENTATION_REVIEW", "VERIFICATION", "TEST_REVIEW", "DELIVERY"]
+    },
+    "event_type": {
+      "type": "string",
+      "enum": ["stage_transition", "artifact_recorded", "review_recorded", "acceptance_gate", "release_gate"]
+    },
+    "transition": {
+      "type": ["object", "null"],
+      "properties": {
+        "from": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "blocked", "ready_for_review", "approved", "failed", "completed", "skipped"]
+        },
+        "to": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "blocked", "ready_for_review", "approved", "failed", "completed", "skipped"]
+        },
+        "actor": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "input_hashes": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "review": {
+      "type": ["object", "null"],
+      "required": ["review_id", "reviewer", "status", "scope", "findings", "reviewed_at"],
+      "properties": {
+        "review_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "findings": {
+          "type": "array"
+        },
+        "reviewed_at": {
+          "$ref": "common-1.0.schema.json#/$defs/timestamp"
+        }
+      },
+      "additionalProperties": true
+    },
+    "eligibility_request": {
+      "type": ["object", "null"],
+      "properties": {
+        "acceptance_eligible": {
+          "type": "boolean"
+        },
+        "release_gate_eligible": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "gate_evidence": {
+      "type": ["object", "null"]
+    }
+  },
+  "additionalProperties": true
+}

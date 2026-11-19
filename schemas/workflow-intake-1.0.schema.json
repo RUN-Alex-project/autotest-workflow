@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/workflow-intake-1.0.schema.json",
+  "title": "workflow_intake 1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common-1.0.schema.json#/$defs/context"
+    }
+  ],
+  "required": [
+    "schema_version",
+    "mode",
+    "project",
+    "requirement_inputs",
+    "strategy_inputs",
+    "solution_inputs",
+    "design_inputs",
+    "quality_targets",
+    "constraints",
+    "requested_actions",
+    "authorizations",
+    "assumptions",
+    "conflicts",
+    "open_items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["design", "implement", "resume"]
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "type", "requirement_baseline"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirement_baseline": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "requirement_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "minProperties": 1
+      }
+    },
+    "strategy_inputs": {
+      "type": "array"
+    },
+    "solution_inputs": {
+      "type": "array"
+    },
+    "design_inputs": {
+      "type": "array"
+    },
+    "quality_targets": {
+      "type": "array"
+    },
+    "constraints": {
+      "type": "array"
+    },
+    "requested_actions": {
+      "type": "array"
+    },
+    "authorizations": {
+      "type": "array"
+    },
+    "conflicts": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

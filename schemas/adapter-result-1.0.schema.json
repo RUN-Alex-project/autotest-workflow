@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/adapter-result-1.0.schema.json",
+  "title": "adapter_result 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "result_id",
+    "case_id",
+    "contract_id",
+    "vector_id",
+    "side",
+    "level",
+    "attempt",
+    "verdict",
+    "failure_class",
+    "reason_code",
+    "command",
+    "exit_code",
+    "started_at",
+    "finished_at",
+    "evidence_paths",
+    "source_revision",
+    "environment_fingerprint",
+    "expected",
+    "observed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "result_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "case_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "contract_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "vector_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "side": {
+      "type": "string",
+      "enum": ["js", "native", "single"]
+    },
+    "level": {
+      "$ref": "common-1.0.schema.json#/$defs/level"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["passed", "product_failed", "test_failed", "infrastructure_failed", "blocked", "not_run"]
+    },
+    "failure_class": {
+      "type": ["string", "null"]
+    },
+    "reason_code": {
+      "type": ["string", "null"]
+    },
+    "command": {
+      "$ref": "common-1.0.schema.json#/$defs/command"
+    },
+    "exit_code": {
+      "type": ["integer", "null"]
+    },
+    "started_at": {
+      "type": ["string", "null"]
+    },
+    "finished_at": {
+      "type": ["string", "null"]
+    },
+    "evidence_paths": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    },
+    "source_revision": {
+      "type": "string"
+    },
+    "environment_fingerprint": {
+      "type": "string"
+    },
+    "expected": {
+      "type": "string"
+    },
+    "observed": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "enum": ["passed", "product_failed", "blocked", "not_run"]
+          }
+        },
+        "required": ["verdict"]
+      },
+      "then": {
+        "properties": {
+          "failure_class": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "not_run"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason_code": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/semantic-diff-1.0.schema.json",
+  "title": "semantic_diff 1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common-1.0.schema.json#/$defs/context"
+    }
+  ],
+  "required": [
+    "schema_version",
+    "source",
+    "candidate",
+    "equal",
+    "summary",
+    "cases",
+    "errors",
+    "assumptions",
+    "open_items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source": {
+      "$ref": "#/$defs/inputDescriptor"
+    },
+    "candidate": {
+      "$ref": "#/$defs/inputDescriptor"
+    },
+    "equal": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "object",
+      "required": ["source_cases", "candidate_cases", "missing_in_source", "missing_in_candidate", "changed_cases", "added_fields", "removed_fields"],
+      "properties": {
+        "source_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_in_source": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_in_candidate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "added_fields": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "removed_fields": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "status", "changed_fields", "added_fields", "removed_fields"],
+        "properties": {
+          "case_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["added", "removed", "changed", "unchanged"]
+          },
+          "changed_fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "source_value", "candidate_value"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_value": {
+                  "type": "object"
+                },
+                "candidate_value": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "added_fields": {
+            "type": "array"
+          },
+          "removed_fields": {
+            "type": "array"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "errors": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "inputDescriptor": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common-1.0.schema.json#/$defs/context"
+        }
+      ],
+      "required": ["path", "sha256", "semantic_sha256"],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        },
+        "semantic_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        },
+        "source_test_cases_path": {
+          "type": "string"
+        },
+        "source_test_cases_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

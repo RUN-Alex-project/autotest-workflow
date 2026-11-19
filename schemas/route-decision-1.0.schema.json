@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/route-decision-1.0.schema.json",
+  "title": "route_decision 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_design_sha256",
+    "source_test_cases_sha256",
+    "source_probe_sha256",
+    "adapter_registry_version",
+    "source_document_status",
+    "validation_mode",
+    "acceptance_eligible",
+    "release_gate_eligible",
+    "assumptions",
+    "open_items",
+    "cases",
+    "summary",
+    "generated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source_design_sha256": {
+      "$ref": "common-1.0.schema.json#/$defs/sha256"
+    },
+    "source_test_cases_sha256": {
+      "$ref": "common-1.0.schema.json#/$defs/sha256"
+    },
+    "source_probe_sha256": {
+      "$ref": "common-1.0.schema.json#/$defs/sha256"
+    },
+    "adapter_registry_version": {
+      "type": "string"
+    },
+    "source_document_status": {
+      "$ref": "common-1.0.schema.json#/$defs/documentStatus"
+    },
+    "validation_mode": {
+      "$ref": "common-1.0.schema.json#/$defs/validationMode"
+    },
+    "acceptance_eligible": {
+      "type": "boolean"
+    },
+    "release_gate_eligible": {
+      "type": "boolean"
+    },
+    "assumptions": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    },
+    "open_items": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/routeCase"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "routed", "capability_gap", "blocked"]
+    },
+    "generated_at": {
+      "$ref": "common-1.0.schema.json#/$defs/timestamp"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "singleRoute": {
+      "type": "object",
+      "required": ["test_surface", "execution_target", "runtime", "framework", "runner", "dependency_mode", "support_status"],
+      "properties": {
+        "test_surface": {
+          "type": "string",
+          "enum": ["cli", "native_api", "js_api", "ui", "scenario"]
+        },
+        "execution_target": {
+          "type": "string",
+          "enum": ["host", "device"]
+        },
+        "runtime": {
+          "type": "string",
+          "enum": ["embedded_linux", "openharmony_small", "openharmony_standard", "android", "ios", "generic"]
+        },
+        "framework": {
+          "type": "string"
+        },
+        "runner": {
+          "type": "string"
+        },
+        "dependency_mode": {
+          "type": "string",
+          "enum": ["real", "fake", "gmock", "module_stub", "wrap", "controlled_fault"]
+        },
+        "support_status": {
+          "const": "ready"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sideRoute": {
+      "type": "object",
+      "required": ["side", "adapter_id", "test_surface", "execution_target", "runtime", "framework", "runner", "dependency_mode", "support_status", "evidence_refs"],
+      "properties": {
+        "side": {
+          "type": "string",
+          "enum": ["js", "native"]
+        },
+        "adapter_id": {
+          "type": "string"
+        },
+        "test_surface": {
+          "type": "string",
+          "enum": ["js_api", "native_api"]
+        },
+        "execution_target": {
+          "type": "string",
+          "enum": ["host", "device"]
+        },
+        "runtime": {
+          "type": "string",
+          "enum": ["embedded_linux", "openharmony_small", "openharmony_standard", "generic"]
+        },
+        "framework": {
+          "type": "string"
+        },
+        "runner": {
+          "type": "string"
+        },
+        "dependency_mode": {
+          "type": "string",
+          "enum": ["real", "fake", "gmock", "module_stub", "wrap", "controlled_fault"]
+        },
+        "support_status": {
+          "const": "ready"
+        },
+        "evidence_refs": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "routeCase": {
+      "type": "object",
+      "required": ["case_id", "decision", "adapter_id", "route_kind", "route", "routes_by_side", "comparison", "support_status", "evidence_refs", "reason_codes", "required_inputs", "errors"],
+      "properties": {
+        "case_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["routed", "capability_gap", "blocked"]
+        },
+        "adapter_id": {
+          "type": ["string", "null"]
+        },
+        "route_kind": {
+          "type": ["string", "null"],
+          "enum": ["single", "dual", null]
+        },
+        "route": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/singleRoute"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "routes_by_side": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": ["js", "native"],
+              "properties": {
+                "js": {
+                  "$ref": "#/$defs/sideRoute"
+                },
+                "native": {
+                  "$ref": "#/$defs/sideRoute"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparison": {
+          "type": ["object", "null"]
+        },
+        "support_status": {
+          "type": "string",
+          "enum": ["ready", "skeleton", "unsupported", "unknown"]
+        },
+        "evidence_refs": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "reason_codes": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "required_inputs": {
+          "type": "array"
+        },
+        "errors": {
+          "type": "array"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "route_kind": {
+                "const": "single"
+              }
+            },
+            "required": ["route_kind"]
+          },
+          "then": {
+            "properties": {
+              "routes_by_side": {
+                "type": "null"
+              },
+              "comparison": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "route_kind": {
+                "const": "dual"
+              }
+            },
+            "required": ["route_kind"]
+          },
+          "then": {
+            "properties": {
+              "route": {
+                "type": "null"
+              },
+              "routes_by_side": {
+                "type": "object",
+                "required": ["js", "native"]
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    }
+  }
+}

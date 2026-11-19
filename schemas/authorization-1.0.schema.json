@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/authorization-1.0.schema.json",
+  "title": "authorization 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "authorization_id",
+    "action",
+    "targets",
+    "granted_by",
+    "granted_at",
+    "expires_at",
+    "scope",
+    "reference",
+    "conditions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "authorization_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "action": {
+      "type": "string",
+      "enum": ["device_execution", "burn", "formal_ci", "remote_push", "pull_request", "destructive_test", "lease_change", "install_skills", "release_gate"]
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "granted_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "granted_at": {
+      "$ref": "common-1.0.schema.json#/$defs/timestamp"
+    },
+    "expires_at": {
+      "$ref": "common-1.0.schema.json#/$defs/timestamp"
+    },
+    "scope": {
+      "type": "object",
+      "required": ["max_level", "commands", "exclusions", "release_approver"],
+      "properties": {
+        "max_level": {
+          "$ref": "common-1.0.schema.json#/$defs/level"
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "exclusions": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "release_approver": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conditions": {
+      "$ref": "common-1.0.schema.json#/$defs/stringArray"
+    }
+  },
+  "additionalProperties": true
+}

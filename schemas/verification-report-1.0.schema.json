@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/verification-report-1.0.schema.json",
+  "title": "verification_report 1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common-1.0.schema.json#/$defs/context"
+    }
+  ],
+  "required": [
+    "schema_version",
+    "report_id",
+    "source_implementation_sha256",
+    "results",
+    "comparisons",
+    "summary",
+    "assumptions",
+    "open_items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "report_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "source_implementation_sha256": {
+      "$ref": "common-1.0.schema.json#/$defs/sha256"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/verificationResult"
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["comparison_id", "case_id", "contract_id", "vector_id", "result_ids_by_side", "verdict", "compared_fields", "reason_code"],
+        "properties": {
+          "comparison_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "case_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "contract_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "vector_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "result_ids_by_side": {
+            "type": "object"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": ["passed", "product_failed", "test_failed", "infrastructure_failed", "blocked", "not_run"]
+          },
+          "compared_fields": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          },
+          "reason_code": {
+            "type": ["string", "null"]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "passed", "product_failed", "test_failed", "infrastructure_failed", "blocked", "not_run", "highest_verified_level"],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "product_failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "test_failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "infrastructure_failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_run": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "highest_verified_level": {
+          "type": ["string", "null"],
+          "enum": ["L0", "L1", "L2", "L3", null]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "verificationResult": {
+      "type": "object",
+      "required": [
+        "result_id",
+        "case_id",
+        "contract_id",
+        "vector_id",
+        "side",
+        "level",
+        "attempt",
+        "verdict",
+        "failure_class",
+        "reason_code",
+        "command",
+        "exit_code",
+        "started_at",
+        "finished_at",
+        "evidence_paths",
+        "source_revision",
+        "environment_fingerprint",
+        "expected",
+        "observed"
+      ],
+      "properties": {
+        "result_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "case_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "contract_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "vector_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "side": {
+          "type": "string",
+          "enum": ["js", "native", "single"]
+        },
+        "level": {
+          "$ref": "common-1.0.schema.json#/$defs/level"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["passed", "product_failed", "test_failed", "infrastructure_failed", "blocked", "not_run"]
+        },
+        "failure_class": {
+          "type": ["string", "null"],
+          "enum": [
+            null,
+            "assertion_error",
+            "fixture_error",
+            "test_data_error",
+            "test_code_error",
+            "toolchain_missing",
+            "device_unavailable",
+            "network_unavailable",
+            "permission_denied",
+            "service_unavailable",
+            "timeout",
+            "unknown"
+          ]
+        },
+        "reason_code": {
+          "type": ["string", "null"]
+        },
+        "command": {
+          "$ref": "common-1.0.schema.json#/$defs/command"
+        },
+        "exit_code": {
+          "type": ["integer", "null"]
+        },
+        "started_at": {
+          "type": ["string", "null"]
+        },
+        "finished_at": {
+          "type": ["string", "null"]
+        },
+        "evidence_paths": {
+          "$ref": "common-1.0.schema.json#/$defs/stringArray"
+        },
+        "source_revision": {
+          "type": "string"
+        },
+        "environment_fingerprint": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "observed": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": ["passed", "product_failed", "blocked", "not_run"]
+              }
+            },
+            "required": ["verdict"]
+          },
+          "then": {
+            "properties": {
+              "failure_class": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "const": "not_run"
+              }
+            },
+            "required": ["verdict"]
+          },
+          "then": {
+            "required": ["reason_code"],
+            "properties": {
+              "reason_code": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "const": "test_failed"
+              }
+            },
+            "required": ["verdict"]
+          },
+          "then": {
+            "properties": {
+              "failure_class": {
+                "enum": ["assertion_error", "fixture_error", "test_data_error", "test_code_error"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "const": "infrastructure_failed"
+              }
+            },
+            "required": ["verdict"]
+          },
+          "then": {
+            "properties": {
+              "failure_class": {
+                "enum": ["toolchain_missing", "device_unavailable", "network_unavailable", "permission_denied", "service_unavailable", "timeout", "unknown"]
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotest-workflow.local/schemas/acceptance-matrix-1.0.schema.json",
+  "title": "acceptance-matrix 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "run_id",
+    "project",
+    "source_design_sha256",
+    "source_test_cases_sha256",
+    "case_scopes",
+    "items",
+    "manual_acceptance_items",
+    "uncovered_acceptance_items",
+    "open_blockers",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "artifact_id": {
+      "const": "ART-ACCEPTANCE-MATRIX"
+    },
+    "run_id": {
+      "$ref": "common-1.0.schema.json#/$defs/id"
+    },
+    "project": {
+      "type": "object"
+    },
+    "source_design_sha256": {
+      "$ref": "common-1.0.schema.json#/$defs/sha256"
+    },
+    "source_test_cases_sha256": {
+      "$ref": "common-1.0.schema.json#/$defs/sha256"
+    },
+    "case_scopes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "acceptance_mode", "reason", "owner", "requirement_refs", "evidence_ids", "exclusion_review_id"],
+        "properties": {
+          "case_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "acceptance_mode": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement_refs": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          },
+          "evidence_ids": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          },
+          "exclusion_review_id": {
+            "type": ["string", "null"]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["acceptance_id", "requirement_refs", "test_case_ids", "status", "evidence_ids"],
+        "properties": {
+          "acceptance_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "requirement_refs": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          },
+          "test_case_ids": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["covered", "not_covered"]
+          },
+          "evidence_ids": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "manual_acceptance_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "anyOf": [
+          {
+            "required": ["acceptance_id", "evidence_id", "test_case_ids", "requirement_refs", "status", "reviewer", "evidence_path", "sha256", "reviewed_at"]
+          },
+          {
+            "required": ["case_id", "evidence_ids"]
+          }
+        ],
+        "properties": {
+          "case_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "evidence_ids": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          },
+          "acceptance_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "evidence_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "test_case_ids": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          },
+          "requirement_refs": {
+            "$ref": "common-1.0.schema.json#/$defs/stringArray"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["passed", "failed", "not_run"]
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          },
+          "reviewed_at": {
+            "$ref": "common-1.0.schema.json#/$defs/timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "uncovered_acceptance_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "anyOf": [
+          {
+            "required": ["acceptance_id"]
+          },
+          {
+            "required": ["case_id"]
+          }
+        ],
+        "properties": {
+          "acceptance_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "case_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "open_blockers": {
+      "type": "array"
+    },
+    "created_at": {
+      "$ref": "common-1.0.schema.json#/$defs/timestamp"
+    }
+  },
+  "additionalProperties": true
+}
