@@ -86,14 +86,12 @@ SCHEMA_KIND_NAMES: Final = {
 VALID_TRANSITIONS: Final = {
     "pending": {
         "in_progress",
-        "blocked",
         "skipped",
     },
     "in_progress": {
         "ready_for_review",
         "blocked",
         "failed",
-        "skipped",
     },
     "ready_for_review": {
         "approved",
@@ -103,16 +101,13 @@ VALID_TRANSITIONS: Final = {
     "blocked": {
         "pending",
         "in_progress",
-        "skipped",
         "failed",
     },
     "approved": {
         "completed",
     },
     "failed": {
-        "pending",
         "in_progress",
-        "blocked",
     },
     "completed": {
         "pending",

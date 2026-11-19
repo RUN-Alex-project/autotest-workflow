@@ -20,6 +20,9 @@
         "properties": {
           "transition": {
             "type": "object"
+          },
+          "gate_evidence": {
+            "type": "null"
           }
         }
       }
@@ -70,10 +73,11 @@
     },
     "event_type": {
       "type": "string",
-      "enum": ["stage_transition", "artifact_recorded", "review_recorded", "acceptance_gate", "release_gate"]
+      "enum": ["stage_transition", "acceptance_gate", "release_gate"]
     },
     "transition": {
       "type": ["object", "null"],
+      "required": ["from", "to", "actor", "message", "input_hashes"],
       "properties": {
         "from": {
           "type": "string",
@@ -90,7 +94,10 @@
           "type": "string"
         },
         "input_hashes": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "$ref": "common-1.0.schema.json#/$defs/sha256"
+          }
         }
       },
       "additionalProperties": true
@@ -101,11 +108,42 @@
         "type": "object",
         "required": ["path", "sha256"],
         "properties": {
+          "artifact_id": {
+            "$ref": "common-1.0.schema.json#/$defs/id"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
           "path": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "sha256": {
             "$ref": "common-1.0.schema.json#/$defs/sha256"
+          },
+          "source_path": {
+            "type": ["string", "null"]
+          },
+          "source_sha256": {
+            "anyOf": [
+              {
+                "$ref": "common-1.0.schema.json#/$defs/sha256"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "semantic_sha256": {
+            "anyOf": [
+              {
+                "$ref": "common-1.0.schema.json#/$defs/sha256"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": true
@@ -113,10 +151,26 @@
     },
     "review": {
       "type": ["object", "null"],
-      "required": ["review_id", "reviewer", "status", "scope", "findings", "reviewed_at"],
+      "required": [
+        "review_id",
+        "stage",
+        "reviewer",
+        "status",
+        "scope",
+        "design_sha256",
+        "source_test_cases_sha256",
+        "findings",
+        "conditions",
+        "evidence",
+        "reviewed_at"
+      ],
       "properties": {
         "review_id": {
           "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["INTAKE", "STRATEGY", "SOLUTION", "CASE_DESIGN", "DESIGN_REVIEW", "REPOSITORY_PROBE", "ROUTE_REVIEW", "IMPLEMENTATION", "IMPLEMENTATION_REVIEW", "VERIFICATION", "TEST_REVIEW", "DELIVERY"]
         },
         "reviewer": {
           "type": "string",
@@ -124,13 +178,25 @@
         },
         "status": {
           "type": "string",
-          "minLength": 1
+          "enum": ["approved", "approved_with_conditions", "approved_for_draft_validation", "changes_requested"]
         },
         "scope": {
           "type": "string",
-          "minLength": 1
+          "enum": ["formal", "draft_validation"]
+        },
+        "design_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        },
+        "source_test_cases_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
         },
         "findings": {
+          "type": "array"
+        },
+        "conditions": {
+          "type": "array"
+        },
+        "evidence": {
           "type": "array"
         },
         "reviewed_at": {
@@ -141,6 +207,7 @@
     },
     "eligibility_request": {
       "type": ["object", "null"],
+      "required": ["acceptance_eligible", "release_gate_eligible"],
       "properties": {
         "acceptance_eligible": {
           "type": "boolean"
@@ -152,7 +219,113 @@
       "additionalProperties": true
     },
     "gate_evidence": {
-      "type": ["object", "null"]
+      "type": ["object", "null"],
+      "properties": {
+        "acceptance_matrix_artifact_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "acceptance_matrix_source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acceptance_matrix_run_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acceptance_matrix_source_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        },
+        "acceptance_matrix_run_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        },
+        "verification_report_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_report_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        },
+        "verification_report_artifact_id": {
+          "anyOf": [
+            {
+              "$ref": "common-1.0.schema.json#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_review_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "se_review_evidence_artifact_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "se_review_evidence_source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "se_review_evidence_run_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "se_review_evidence_source_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        },
+        "se_review_evidence_run_sha256": {
+          "$ref": "common-1.0.schema.json#/$defs/sha256"
+        },
+        "se_review_id": {
+          "$ref": "common-1.0.schema.json#/$defs/id"
+        },
+        "release_authorization_artifact_id": {
+          "anyOf": [
+            {
+              "$ref": "common-1.0.schema.json#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release_authorization_source_path": {
+          "type": ["string", "null"]
+        },
+        "release_authorization_run_path": {
+          "type": ["string", "null"]
+        },
+        "release_authorization_source_sha256": {
+          "anyOf": [
+            {
+              "$ref": "common-1.0.schema.json#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release_authorization_run_sha256": {
+          "anyOf": [
+            {
+              "$ref": "common-1.0.schema.json#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release_approver": {
+          "type": ["string", "null"]
+        },
+        "open_blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": true
     }
   },
   "additionalProperties": true
