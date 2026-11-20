@@ -1,0 +1,20 @@
+samples/sensor/dual/README.md
+  s_3e6d807695bd00::t_c1f6b3f015c774 197
+  s_3e6d807695bd00::t_af0346752f2ec9 198-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5eb66a18aa70774db3d90fd570aac96842f9611a",
+  "prompts": {},
+  "sessions": {
+    "s_3e6d807695bd00": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2415922a-be2e-4495-bcca-66d95faf10c1",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "2401_88187207 <liyue251@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+student.c
+  s_75698b42a84db3::t_d1ed7ca4d34d81 70-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fdfcc553cc3b2c2dc61737acd9cdf819b7ca17ee",
+  "prompts": {},
+  "sessions": {
+    "s_75698b42a84db3": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6ae8766cf4a3f040c38946c9",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
