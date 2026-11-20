@@ -1,0 +1,19 @@
+textdiff.py
+  s_381618cc9d0127::t_37b0e80c70a2f4 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "110d16eb98c652724925dae99177d3a3ea2f0984",
+  "prompts": {},
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
