@@ -2,6 +2,14 @@
 
 面向 Codex 的自动化测试工作流。设计阶段从需求生成测试策略、实施方案、可追溯用例、XMind 脑图和离线 HTML。实现阶段消费已有用例或脑图，按目标测试仓的实际证据选择框架并生成验证计划与结果记录。
 
+## 总体架构
+
+![Codex 自动化测试工作流总体架构](docs/architecture/diagram-design-20261120/workflow-architecture.png)
+
+三个大模块分别对应测试方案设计、自动化用例实现、验证与运行记录；顶部为 Agent 编排入口，恢复回路沿左侧返回入口。五个 Skill、主要契约和六类框架适配关系见图。
+
+[高清 PNG（4752 × 3360）](docs/architecture/diagram-design-20261120/workflow-architecture.png) · [可编辑 SVG 矢量图](docs/architecture/diagram-design-20261120/workflow-architecture.svg) · [离线 HTML 源文件](docs/architecture/diagram-design-20261120/workflow-architecture.html)
+
 ## 当前交付
 
 - 23 个版本化契约 schema、YAML/JSON 校验和 `solution_interface 1.0 -> 1.1` 归一化。
