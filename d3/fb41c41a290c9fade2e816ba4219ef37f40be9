@@ -1,0 +1,16 @@
+collector/app/db.py
+  h_2f5739400bdeed 482-486,503,512-513
+collector/app/static/dashboard.js
+  h_2f5739400bdeed 3088-3089,3091,3097-3098
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d3fb41c41a290c9fade2e816ba4219ef37f40be9",
+  "prompts": {},
+  "humans": {
+    "h_2f5739400bdeed": {
+      "author": "wangxing_star <wangxing_star@noreply.gitcode.com>"
+    }
+  }
+}
