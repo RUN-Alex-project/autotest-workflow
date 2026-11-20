@@ -1,0 +1,38 @@
+schema_version: "1.0"
+document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+test_cases:
+  - id: "TC-MISSING-SUCCESS-001"
+    requirement_ids: ["SR-CONTRACT-BLOCKER"]
+    title: "Case with no observable success criterion"
+    module: "contracts"
+    layer: "interface"
+    priority: P0
+    target_object:
+      type: "cli"
+      identifier: "validate_handoff.py"
+    preconditions:
+      - "The fixture has already been generated"
+    actions:
+      - "Invoke validate_handoff.py with this fixture"
+    success_criteria: []
+    test_data: {}
+    cleanup: []
+    dimensions: ["error"]
+    routing:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework_hint: "pytest"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions: []
+    traceability_exclusion_reason: null
+    input_order: 0
+assumptions: []
+open_items: []

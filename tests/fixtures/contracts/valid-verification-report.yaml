@@ -1,0 +1,174 @@
+schema_version: "1.0"
+document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+report_id: "VERIFY-CONTRACT-001"
+source_implementation_sha256: "0455fb64f232fad3249479d20de0722fa5b85b3918d8df146187dada385c7464"
+results:
+  - result_id: "VR-000000000000000000000001"
+    case_id: "TC-CONTRACT-001"
+    contract_id: "CTR-CONTRACT"
+    vector_id: "VEC-CONTRACT-001"
+    side: "native"
+    level: "L1"
+    attempt: 1
+    verdict: "passed"
+    failure_class: null
+    reason_code: null
+    command:
+      argv: ["python", "-m", "pytest", "tests/contracts", "-q"]
+      cwd: "."
+      timeout_seconds: 300
+    exit_code: 0
+    started_at: "2026-11-18T00:00:00Z"
+    finished_at: "2026-11-18T00:00:01Z"
+    evidence_paths: ["evidence/results/VR-000000000000000000000001.json"]
+    source_revision: "1c37b77"
+    environment_fingerprint: "windows-contract-python-3.14"
+    expected: "The contract command exits 0"
+    observed: "Exit code 0 with one JSON result"
+  - result_id: "VR-000000000000000000000002"
+    case_id: "TC-CONTRACT-001"
+    contract_id: "CTR-CONTRACT"
+    vector_id: "VEC-CONTRACT-002"
+    side: "native"
+    level: "L1"
+    attempt: 1
+    verdict: "product_failed"
+    failure_class: null
+    reason_code: "observed_contract_mismatch"
+    command:
+      argv: ["python", "-m", "pytest", "tests/contracts", "-q"]
+      cwd: "."
+      timeout_seconds: 300
+    exit_code: 1
+    started_at: "2026-11-18T00:00:02Z"
+    finished_at: "2026-11-18T00:00:03Z"
+    evidence_paths: ["evidence/results/VR-000000000000000000000002.json"]
+    source_revision: "1c37b77"
+    environment_fingerprint: "windows-contract-python-3.14"
+    expected: "A documented result"
+    observed: "A different product result"
+  - result_id: "VR-000000000000000000000003"
+    case_id: "TC-CONTRACT-001"
+    contract_id: "CTR-CONTRACT"
+    vector_id: "VEC-CONTRACT-003"
+    side: "native"
+    level: "L1"
+    attempt: 1
+    verdict: "test_failed"
+    failure_class: "assertion_error"
+    reason_code: "fixture_assertion_mismatch"
+    command:
+      argv: ["python", "-m", "pytest", "tests/contracts", "-q"]
+      cwd: "."
+      timeout_seconds: 300
+    exit_code: 1
+    started_at: "2026-11-18T00:00:04Z"
+    finished_at: "2026-11-18T00:00:05Z"
+    evidence_paths: ["evidence/results/VR-000000000000000000000003.json"]
+    source_revision: "1c37b77"
+    environment_fingerprint: "windows-contract-python-3.14"
+    expected: "Fixture semantics are valid"
+    observed: "The test assertion was wrong"
+  - result_id: "VR-000000000000000000000004"
+    case_id: "TC-CONTRACT-001"
+    contract_id: "CTR-CONTRACT"
+    vector_id: "VEC-CONTRACT-004"
+    side: "native"
+    level: "L1"
+    attempt: 1
+    verdict: "infrastructure_failed"
+    failure_class: "timeout"
+    reason_code: "command_timeout"
+    command:
+      argv: ["python", "-m", "pytest", "tests/contracts", "-q"]
+      cwd: "."
+      timeout_seconds: 1
+    exit_code: null
+    started_at: "2026-11-18T00:00:06Z"
+    finished_at: "2026-11-18T00:00:07Z"
+    evidence_paths: ["evidence/results/VR-000000000000000000000004.json"]
+    source_revision: "1c37b77"
+    environment_fingerprint: "windows-contract-python-3.14"
+    expected: "The command completes"
+    observed: "The command exceeded the timeout"
+  - result_id: "VR-000000000000000000000005"
+    case_id: "TC-CONTRACT-001"
+    contract_id: "CTR-CONTRACT"
+    vector_id: "VEC-CONTRACT-005"
+    side: "native"
+    level: "L1"
+    attempt: 1
+    verdict: "blocked"
+    failure_class: null
+    reason_code: "required_evidence_missing"
+    command:
+      argv: ["python", "-m", "pytest", "tests/contracts", "-q"]
+      cwd: "."
+      timeout_seconds: 300
+    exit_code: null
+    started_at: "2026-11-18T00:00:08Z"
+    finished_at: "2026-11-18T00:00:08Z"
+    evidence_paths: []
+    source_revision: "1c37b77"
+    environment_fingerprint: "windows-contract-python-3.14"
+    expected: "Evidence is present"
+    observed: "Evidence is missing"
+  - result_id: "VR-000000000000000000000006"
+    case_id: "TC-CONTRACT-002"
+    contract_id: "CTR-CONTRACT"
+    vector_id: "VEC-CONTRACT-006"
+    side: "native"
+    level: "L1"
+    attempt: 1
+    verdict: "not_run"
+    failure_class: null
+    reason_code: "execution_not_requested"
+    command:
+      argv: ["python", "-m", "pytest", "tests/contracts", "-q"]
+      cwd: "."
+      timeout_seconds: 300
+    exit_code: null
+    started_at: null
+    finished_at: null
+    evidence_paths: []
+    source_revision: "1c37b77"
+    environment_fingerprint: "windows-contract-python-3.14"
+    expected: "Execution occurs only when requested"
+    observed: "Execution was not requested"
+  - result_id: "VR-000000000000000000000007"
+    case_id: "TC-CONTRACT-002"
+    contract_id: "CTR-CONTRACT"
+    vector_id: "VEC-CONTRACT-007"
+    side: "native"
+    level: "L1"
+    attempt: 1
+    verdict: "passed"
+    failure_class: null
+    reason_code: null
+    command:
+      argv: ["python", "-m", "pytest", "tests/contracts", "-q"]
+      cwd: "."
+      timeout_seconds: 300
+    exit_code: 0
+    started_at: "2026-11-18T00:00:09Z"
+    finished_at: "2026-11-18T00:00:10Z"
+    evidence_paths: ["evidence/results/VR-000000000000000000000007.json"]
+    source_revision: "1c37b77"
+    environment_fingerprint: "windows-contract-python-3.14"
+    expected: "The second design case passes"
+    observed: "Exit code 0"
+comparisons: []
+summary:
+  total: 7
+  passed: 2
+  product_failed: 1
+  test_failed: 1
+  infrastructure_failed: 1
+  blocked: 1
+  not_run: 1
+  highest_verified_level: "L1"
+assumptions: []
+open_items: []

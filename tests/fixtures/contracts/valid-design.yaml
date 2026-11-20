@@ -1,0 +1,113 @@
+schema_version: "1.0"
+document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+source_strategy_schema: "1.1"
+source_solution_schema: "1.1"
+project:
+  name: "contract-fixture"
+  type: "embedded"
+  repository: null
+  requirement_baseline: "baseline-1"
+requirement_traceability:
+  - requirement_id: "SR-CONTRACT-001"
+    module: "contracts"
+    layer: "interface"
+    case_ids: ["TC-CONTRACT-001"]
+  - requirement_id: "SR-CONTRACT-002"
+    module: "contracts"
+    layer: "interface"
+    case_ids: ["TC-CONTRACT-002"]
+coverage_matrix:
+  - module: "contracts"
+    layer: "interface"
+    target_object: "validate_handoff.py"
+    dimensions: ["normal", "state"]
+    case_ids: ["TC-CONTRACT-001", "TC-CONTRACT-002"]
+    exclusion_reason: null
+test_cases:
+  - id: "TC-CONTRACT-001"
+    requirement_ids: ["SR-CONTRACT-001"]
+    title: "Valid handoff contract is accepted and reports its source hash"
+    module: "contracts"
+    layer: "interface"
+    priority: P0
+    target_object:
+      type: "cli"
+      identifier: "validate_handoff.py"
+    preconditions:
+      - "The final design fixture and its test_cases source are unchanged"
+    actions:
+      - "Invoke validate_handoff.py with the final design fixture as one argv element"
+    success_criteria:
+      - "The command exits 0 and emits one cli_result JSON object"
+      - "The report is valid and both formal eligibility flags remain false"
+    test_data:
+      fixture_role: "positive-control"
+    cleanup: []
+    dimensions: ["normal"]
+    routing:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework_hint: "pytest"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions: []
+    traceability_exclusion_reason: null
+    input_order: 0
+  - id: "TC-CONTRACT-002"
+    requirement_ids: ["SR-CONTRACT-002"]
+    title: "Draft validation preserves assumptions without granting formal eligibility"
+    module: "contracts"
+    layer: "interface"
+    priority: P1
+    target_object:
+      type: "cli"
+      identifier: "validate_handoff.py --allow-draft"
+    preconditions:
+      - "A draft design fixture and its source test_cases file are available"
+    actions:
+      - "Invoke validate_handoff.py with --allow-draft"
+    success_criteria:
+      - "The command exits 0 and preserves draft context"
+      - "Acceptance and release eligibility remain false"
+    test_data:
+      fixture_role: "draft-pilot"
+    cleanup: []
+    dimensions: ["state"]
+    routing:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework_hint: "pytest"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions:
+      - "OpenHarmony runtime remains a draft pilot"
+    traceability_exclusion_reason: null
+    input_order: 1
+artifacts:
+  - artifact_id: "ART-CONTRACT-TEST-CASES"
+    type: "test_cases_yaml"
+    path: "test_cases.yaml"
+    sha256: "47d4af658d43b3644f95b20a2a7fc22f967371f4eb56232ab7315fd29899010d"
+    source_test_cases_path: "test_cases.yaml"
+    source_test_cases_sha256: "47d4af658d43b3644f95b20a2a7fc22f967371f4eb56232ab7315fd29899010d"
+    source_test_cases_semantic_sha256: "e08d38527b07adc564deec4e00f25b0c7827662b45dcb83ffb076cca0441d936"
+    document_status: final
+    validation_mode: formal
+    acceptance_eligible: false
+    release_gate_eligible: false
+    assumptions: []
+    open_items: []
+assumptions: []
+conflicts: []
+open_items: []

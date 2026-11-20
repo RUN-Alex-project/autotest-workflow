@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+  <title>{{TITLE}}</title>
+  <style>{{STYLES}}</style>
+</head>
+<body>
+  <div id="mindmap-root">
+    <header class="app-header">
+      <div class="title-row">
+        <div>
+          <p class="eyebrow">Autotest workflow</p>
+          <h1 id="page-title">Test case mind map</h1>
+        </div>
+        <div id="document-status" class="status-chip"></div>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Mind map controls">
+        <label class="search-wrap">
+          <span class="sr-only">Search cases</span>
+          <input id="search-input" type="search" placeholder="Search case ID, title, object, steps, or result" aria-label="Search cases">
+        </label>
+        <button id="collapse-all" type="button" aria-label="Collapse all cases">Collapse all</button>
+        <button id="expand-all" type="button" aria-label="Expand all cases">Expand all</button>
+        <button id="reset-filters" type="button" aria-label="Reset search and filters">Reset</button>
+        <select id="priority-filter" aria-label="Filter by priority"></select>
+        <select id="status-filter" aria-label="Filter by automation status"></select>
+        <select id="module-filter" aria-label="Filter by module"></select>
+        <select id="layer-filter" aria-label="Filter by test layer"></select>
+      </div>
+    </header>
+    <main class="workspace">
+      <section id="mindmap-tree" class="tree-panel" aria-label="Test case tree"></section>
+      <aside id="detail-panel" class="detail-panel" aria-live="polite">
+        <p class="empty-detail">Select a case to inspect it.</p>
+      </aside>
+    </main>
+    <footer class="app-footer">
+      <span id="case-count"></span>
+      <span id="generated-at"></span>
+    </footer>
+  </div>
+  <script type="application/json" id="autotest-data">{{DATA}}</script>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

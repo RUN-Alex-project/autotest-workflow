@@ -1,0 +1,19 @@
+schema_version: "1.0"
+plan_id: "RESUME-CONTRACT-001"
+run_id: "RUN-20261118T000000Z-contract-fixture-01234567"
+source_run_sha256: "1111111111111111111111111111111111111111111111111111111111111111"
+document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+resume_from: "REPOSITORY_PROBE"
+invalidated_stages: ["REPOSITORY_PROBE", "ROUTE_REVIEW"]
+preserved_artifacts:
+  - "ART-CONTRACT-TEST-CASES"
+new_statuses:
+  REPOSITORY_PROBE: "pending"
+  ROUTE_REVIEW: "pending"
+actions:
+  - "Rerun repository probe with current repository evidence"
+assumptions: []
+open_items: []

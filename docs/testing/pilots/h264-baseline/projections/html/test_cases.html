@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <title>Test case mind map</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #17212b;
+  --muted: #586675;
+  --line: #cbd5df;
+  --panel: #f6f8fa;
+  --surface: #ffffff;
+  --accent: #0f6b5f;
+  --accent-soft: #dceeea;
+  --warning: #8b4a11;
+  --warning-soft: #f8ead9;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #edf1f4;
+  color: var(--ink);
+}
+
+body {
+  padding: 16px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select,
+input {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button {
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.case-node:focus-visible {
+  outline: 3px solid #72b8ae;
+  outline-offset: 2px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px 10px;
+}
+
+#mindmap-root {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.app-header {
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.status-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(260px, 2fr) repeat(3, max-content);
+  gap: 8px;
+  margin-top: 16px;
+  min-width: 0;
+}
+
+.toolbar select {
+  grid-column: span 1;
+}
+
+.search-wrap,
+.toolbar > *,
+.workspace > * {
+  min-width: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  align-items: start;
+  gap: 16px;
+  padding: 16px;
+}
+
+.tree-panel,
+.detail-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.tree-panel {
+  padding: 12px;
+}
+
+.detail-panel {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 16px;
+}
+
+.group {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+
+.group > .group-title {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.case-list {
+  display: grid;
+  gap: 8px;
+}
+
+.case-node {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  background: #fbfcfd;
+  cursor: pointer;
+}
+
+.case-node:hover,
+.case-node.selected {
+  background: var(--accent-soft);
+}
+
+.case-id {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.case-title {
+  display: block;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty-detail {
+  color: var(--muted);
+}
+
+.detail-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.detail-section {
+  margin-top: 14px;
+}
+
+.detail-section h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.detail-section p,
+.detail-section li {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.detail-section ul,
+.detail-section ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding: 8px;
+  }
+
+  .toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .detail-panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 14px;
+  }
+
+  .title-row {
+    flex-direction: column;
+  }
+
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-wrap {
+    grid-column: auto;
+  }
+
+  .workspace {
+    gap: 10px;
+    padding: 10px;
+  }
+}
+</style>
+</head>
+<body>
+  <div id="mindmap-root">
+    <header class="app-header">
+      <div class="title-row">
+        <div>
+          <p class="eyebrow">Autotest workflow</p>
+          <h1 id="page-title">Test case mind map</h1>
+        </div>
+        <div id="document-status" class="status-chip"></div>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Mind map controls">
+        <label class="search-wrap">
+          <span class="sr-only">Search cases</span>
+          <input id="search-input" type="search" placeholder="Search case ID, title, object, steps, or result" aria-label="Search cases">
+        </label>
+        <button id="collapse-all" type="button" aria-label="Collapse all cases">Collapse all</button>
+        <button id="expand-all" type="button" aria-label="Expand all cases">Expand all</button>
+        <button id="reset-filters" type="button" aria-label="Reset search and filters">Reset</button>
+        <select id="priority-filter" aria-label="Filter by priority"></select>
+        <select id="status-filter" aria-label="Filter by automation status"></select>
+        <select id="module-filter" aria-label="Filter by module"></select>
+        <select id="layer-filter" aria-label="Filter by test layer"></select>
+      </div>
+    </header>
+    <main class="workspace">
+      <section id="mindmap-tree" class="tree-panel" aria-label="Test case tree"></section>
+      <aside id="detail-panel" class="detail-panel" aria-live="polite">
+        <p class="empty-detail">Select a case to inspect it.</p>
+      </aside>
+    </main>
+    <footer class="app-footer">
+      <span id="case-count"></span>
+      <span id="generated-at"></span>
+    </footer>
+  </div>
+  <script type="application/json" id="autotest-data">{"schema_version":"1.0","document_status":"draft","validation_mode":"draft","acceptance_eligible":false,"release_gate_eligible":false,"assumptions":["首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。"],"open_items":["C07 核验 pytest runner、依赖、配置和目标执行节点。","试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。","用实际执行证据证明 out_043.yuv 由本次生成。"],"source_test_cases_path":"test_cases.yaml","source_test_cases_sha256":"59fbbb2869e0824757875a16870269aaf8e28b764529160492ddf028be00ca78","project":{"name":"H.264 Baseline 软解码试点","type":"embedded","repository":"test-cases-ai-light","repository_revision":"39d3555490698cf3c43e8dc67d54e31743d6036a","requirement_baseline":"SPC003B010 / 5.30 Beta / SR008_AR003"},"coverage_matrix":[{"module":"屏显 H.264 解码","layer":"scenario","target_object":"sample_tinyh264_dec","dimensions":["normal","boundary","data_integrity","configuration"],"case_ids":["TC_GUI_043"],"exclusion_reason":null}],"generator_version":"1.0","generated_at":"2026-11-20T08:51:55Z","test_cases":[{"id":"TC_GUI_043","requirement_ids":["HiAIoT_SolutionV100R001C00_SR_008","SR008_AR003"],"title":"轻量样例解码指定 Baseline 码流并生成非空 YUV","module":"屏显 H.264 解码","layer":"scenario","priority":"P0","target_object":{"type":"cli","identifier":"sample_tinyh264_dec"},"preconditions":["固定目标仓提交、固件 Build ID、二进制与素材哈希。","CV610 Shell、串口与可读 NFS 就绪，执行会话独占板卡和串口。","实际工作目录可写、空间充足，样例、素材可访问。"],"actions":["核对设备与构建，清空串口缓冲，完成 NFS 与样例准备。","确认实际工作目录中的 out_043.yuv 已清除。","执行样例，将固定 Baseline 码流解码到 out_043.yuv 并等待 T043 结束标记。","记录本次 YUV 大小，归档日志和本次证据。"],"success_criteria":["准备阶段返回 SETUP_EXIT:0，运行证据记录目标板、样例与素材。","执行前确认 out_043.yuv 不存在。","配置超时内返回 T043_EXIT:0 和 T043_YUV:OK。","本次输出文件大小大于 0，证据与当次运行绑定。"],"test_data":{"repository_revision":"39d3555490698cf3c43e8dc67d54e31743d6036a","node_id":"cases_pytest/test_h264_decode.py::TestH264DecodeSample1::test_01_baseline_decode_ok","input_bitstream":"FourPeople_1280x720_60_320x240_30fps_baseline.h264","output_file":"out_043.yuv","default_work_dir":"/tmp","default_decode_timeout_seconds":60},"cleanup":["保留 JUnit、串口原始片段和当次产物状态。","使用现有 device_reset fixture 恢复板卡，确认结果后释放设备。"],"dimensions":["normal","boundary","data_integrity","configuration"],"routing":{"test_surface":"scenario","execution_target":"device","runtime":"embedded_linux","framework_hint":"pytest","support_status":"unknown","resolution_source":"declared","requires_probe":true},"automation_status":"automatable","required_verification_level":"L3","automation_blockers":[],"assumptions":[],"traceability_exclusion_reason":null,"input_order":1}],"statistics":{"case_count":1,"priority":{"P0":1},"automation_status":{"automatable":1},"module":{"屏显 H.264 解码":1},"layer":{"scenario":1}}}</script>
+  <script>(() => {
+  "use strict";
+
+  const dataElement = document.getElementById("autotest-data");
+  const data = JSON.parse(dataElement.textContent);
+  const root = document.getElementById("mindmap-root");
+  const tree = document.getElementById("mindmap-tree");
+  const detail = document.getElementById("detail-panel");
+  const search = document.getElementById("search-input");
+  const priority = document.getElementById("priority-filter");
+  const status = document.getElementById("status-filter");
+  const moduleFilter = document.getElementById("module-filter");
+  const layerFilter = document.getElementById("layer-filter");
+  const collapseAll = document.getElementById("collapse-all");
+  const expandAll = document.getElementById("expand-all");
+  const resetFilters = document.getElementById("reset-filters");
+  const caseCount = document.getElementById("case-count");
+  const generatedAt = document.getElementById("generated-at");
+  const documentStatus = document.getElementById("document-status");
+  const caseNodes = [];
+  let collapsed = false;
+  let selectedId = null;
+
+  function element(tagName, className, text) {
+    const node = document.createElement(tagName);
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = String(text);
+    }
+    return node;
+  }
+
+  function addOption(select, value, label) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    select.appendChild(option);
+  }
+
+  function unique(values) {
+    return Array.from(new Set(values.filter(Boolean))).sort((a, b) =>
+      String(a).localeCompare(String(b))
+    );
+  }
+
+  function dimensionValue(testCase) {
+    const values = unique(testCase.dimensions || []);
+    return values.length ? values.join(" + ") : "(none)";
+  }
+
+  function searchText(testCase) {
+    return [
+      testCase.id,
+      testCase.title,
+      testCase.module,
+      testCase.layer,
+      testCase.target_object && testCase.target_object.type,
+      testCase.target_object && testCase.target_object.identifier,
+      ...(testCase.preconditions || []),
+      ...(testCase.actions || []),
+      ...(testCase.success_criteria || []),
+    ]
+      .filter(Boolean)
+      .join("\n")
+      .toLocaleLowerCase();
+  }
+
+  function groupedCases() {
+    const groups = new Map();
+    for (const testCase of data.test_cases) {
+      const target = testCase.target_object || {};
+      const key = JSON.stringify([
+        testCase.module || "",
+        testCase.layer || "",
+        target.type || "",
+        target.identifier || "",
+        dimensionValue(testCase),
+      ]);
+      if (!groups.has(key)) {
+        groups.set(key, {
+          module: testCase.module || "(no module)",
+          layer: testCase.layer || "(no layer)",
+          target: target.identifier || "(no object)",
+          dimension: dimensionValue(testCase),
+          cases: [],
+        });
+      }
+      groups.get(key).cases.push(testCase);
+    }
+    return Array.from(groups.values()).sort((left, right) =>
+      JSON.stringify(left).localeCompare(JSON.stringify(right))
+    );
+  }
+
+  function createCaseNode(testCase) {
+    const node = element("div", "case-node");
+    node.dataset.caseId = testCase.id;
+    node.tabIndex = 0;
+    node.setAttribute("role", "button");
+    node.setAttribute("aria-label", "Open case " + testCase.id);
+    node.appendChild(element("span", "case-id", testCase.id));
+    node.appendChild(element("span", "case-title", testCase.title));
+    const meta = element("span", "case-meta");
+    meta.appendChild(element("span", "", testCase.priority || "unknown priority"));
+    meta.appendChild(element("span", "", testCase.automation_status || "unknown status"));
+    node.appendChild(meta);
+    node.dataset.search = searchText(testCase);
+    node.addEventListener("click", () => openCase(testCase.id, true));
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openCase(testCase.id, true);
+      }
+    });
+    caseNodes.push(node);
+    return node;
+  }
+
+  function renderTree() {
+    tree.replaceChildren();
+    for (const group of groupedCases()) {
+      const section = element("section", "group");
+      const title = element(
+        "h2",
+        "group-title",
+        [group.module, group.layer, group.target, group.dimension].join(" / ")
+      );
+      section.appendChild(title);
+      const list = element("div", "case-list");
+      for (const testCase of group.cases) {
+        list.appendChild(createCaseNode(testCase));
+      }
+      section.appendChild(list);
+      tree.appendChild(section);
+    }
+    if (!data.test_cases.length) {
+      tree.appendChild(element("p", "empty-detail", "No test cases in this draft."));
+    }
+  }
+
+  function listSection(title, values, ordered) {
+    if (!Array.isArray(values) || !values.length) {
+      return null;
+    }
+    const section = element("section", "detail-section");
+    section.appendChild(element("h3", "", title));
+    const list = element(ordered ? "ol" : "ul");
+    for (const value of values) {
+      list.appendChild(element("li", "", value));
+    }
+    section.appendChild(list);
+    return section;
+  }
+
+  function textSection(title, value) {
+    if (value === null || value === undefined || value === "") {
+      return null;
+    }
+    const section = element("section", "detail-section");
+    section.appendChild(element("h3", "", title));
+    section.appendChild(element("p", "", value));
+    return section;
+  }
+
+  function appendDetailSection(section) {
+    if (section) {
+      detail.appendChild(section);
+    }
+  }
+
+  function renderDetail(testCase) {
+    detail.replaceChildren();
+    detail.appendChild(element("h2", "detail-title", testCase.title));
+    appendDetailSection(textSection("Case ID", testCase.id));
+    appendDetailSection(textSection("Module", testCase.module));
+    appendDetailSection(textSection("Layer", testCase.layer));
+    appendDetailSection(textSection("Priority", testCase.priority));
+    appendDetailSection(textSection("Automation status", testCase.automation_status));
+    const target = testCase.target_object || {};
+    appendDetailSection(textSection("Target object", target.identifier));
+    appendDetailSection(listSection("Preconditions", testCase.preconditions, false));
+    appendDetailSection(listSection("Actions", testCase.actions, true));
+    appendDetailSection(listSection("Success criteria", testCase.success_criteria, true));
+    appendDetailSection(textSection("Preconditions note", testCase.preconditions_note));
+    if (testCase.routing) {
+      const routingText = Object.keys(testCase.routing)
+        .map((key) => key + "=" + String(testCase.routing[key]))
+        .join("; ");
+      appendDetailSection(textSection("Routing", routingText));
+    }
+  }
+
+  function openCase(caseId, updateHash) {
+    const testCase = data.test_cases.find((item) => item.id === caseId);
+    if (!testCase) {
+      return;
+    }
+    selectedId = caseId;
+    for (const node of caseNodes) {
+      node.classList.toggle("selected", node.dataset.caseId === caseId);
+    }
+    renderDetail(testCase);
+    if (updateHash) {
+      window.history.replaceState(null, "", "#case=" + encodeURIComponent(caseId));
+    }
+  }
+
+  function applyFilters() {
+    const query = search.value.trim().toLocaleLowerCase();
+    for (const node of caseNodes) {
+      const testCase = data.test_cases.find((item) => item.id === node.dataset.caseId);
+      const matches =
+        !collapsed &&
+        (!query || node.dataset.search.includes(query)) &&
+        (!priority.value || testCase.priority === priority.value) &&
+        (!status.value || testCase.automation_status === status.value) &&
+        (!moduleFilter.value || testCase.module === moduleFilter.value) &&
+        (!layerFilter.value || testCase.layer === layerFilter.value);
+      node.hidden = !matches;
+    }
+    const visible = caseNodes.filter((node) => !node.hidden).length;
+    caseCount.textContent =
+      String(visible) + " of " + String(caseNodes.length) + " cases visible";
+  }
+
+  function clearFilters() {
+    search.value = "";
+    priority.value = "";
+    status.value = "";
+    moduleFilter.value = "";
+    layerFilter.value = "";
+    collapsed = false;
+    applyFilters();
+  }
+
+  function initialiseControls() {
+    addOption(priority, "", "All priorities");
+    addOption(status, "", "All automation states");
+    addOption(moduleFilter, "", "All modules");
+    addOption(layerFilter, "", "All layers");
+    for (const value of unique(data.test_cases.map((item) => item.priority))) {
+      addOption(priority, value, value);
+    }
+    for (const value of unique(data.test_cases.map((item) => item.automation_status))) {
+      addOption(status, value, value);
+    }
+    for (const value of unique(data.test_cases.map((item) => item.module))) {
+      addOption(moduleFilter, value, value);
+    }
+    for (const value of unique(data.test_cases.map((item) => item.layer))) {
+      addOption(layerFilter, value, value);
+    }
+    documentStatus.textContent =
+      data.document_status + " / " + data.validation_mode;
+    generatedAt.textContent = "Generated " + data.generated_at;
+    document.title = (data.project && data.project.name
+      ? data.project.name + " - "
+      : "") + "Test case mind map";
+  }
+
+  function initialiseEvents() {
+    search.addEventListener("input", applyFilters);
+    for (const control of [priority, status, moduleFilter, layerFilter]) {
+      control.addEventListener("change", applyFilters);
+    }
+    collapseAll.addEventListener("click", () => {
+      collapsed = true;
+      applyFilters();
+    });
+    expandAll.addEventListener("click", () => {
+      collapsed = false;
+      applyFilters();
+    });
+    resetFilters.addEventListener("click", clearFilters);
+    document.addEventListener("keydown", (event) => {
+      const target = event.target;
+      const editing =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement;
+      if (event.key === "/" && !editing) {
+        event.preventDefault();
+        search.focus();
+        return;
+      }
+      if (event.key === "Escape") {
+        clearFilters();
+        search.focus();
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        const visible = caseNodes.filter((node) => !node.hidden);
+        if (!visible.length) {
+          return;
+        }
+        event.preventDefault();
+        const index = visible.findIndex((node) => node.dataset.caseId === selectedId);
+        const delta = event.key === "ArrowDown" ? 1 : -1;
+        const nextIndex = Math.max(0, Math.min(visible.length - 1, index + delta));
+        openCase(visible[nextIndex].dataset.caseId, true);
+        visible[nextIndex].focus();
+      }
+    });
+  }
+
+  renderTree();
+  initialiseControls();
+  initialiseEvents();
+  applyFilters();
+  const hashMatch = /^#case=(.+)$/.exec(window.location.hash);
+  if (hashMatch) {
+    openCase(decodeURIComponent(hashMatch[1]), false);
+  }
+  root.dataset.ready = "true";
+})();
+</script>
+</body>
+</html>

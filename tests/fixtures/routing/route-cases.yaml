@@ -1,0 +1,183 @@
+schema_version: "1.0"
+matrix:
+  - id: TEST-ROUTE-001
+    case_id: TC-ROUTE-PYTEST-DEVICE
+    title: "Serial or shell behavior routes to device pytest"
+    adapters: ["pytest"]
+    routing:
+      test_surface: scenario
+      execution_target: device
+      runtime: embedded_linux
+      framework_hint: pytest
+    expected:
+      decision: routed
+      adapter_id: pytest
+      route_kind: single
+      test_surface: scenario
+      execution_target: device
+      runtime: embedded_linux
+      framework: pytest
+      dependency_mode: real
+  - id: TEST-ROUTE-002
+    case_id: TC-ROUTE-GTEST-HOST
+    title: "Native adapter white-box routes to host GTest"
+    adapters: ["gtest"]
+    routing:
+      test_surface: native_api
+      execution_target: host
+      runtime: embedded_linux
+      framework_hint: gtest
+    expected:
+      decision: routed
+      adapter_id: gtest
+      route_kind: single
+      test_surface: native_api
+      execution_target: host
+      runtime: embedded_linux
+      framework: gtest
+      runner: fw_gtest_driver
+      dependency_mode_in: [fake, gmock, wrap]
+  - id: TEST-ROUTE-003
+    case_id: TC-ROUTE-GTEST-DEVICE
+    title: "Native public API routes to on-target GTest"
+    adapters: ["gtest"]
+    routing:
+      test_surface: native_api
+      execution_target: device
+      runtime: embedded_linux
+      framework_hint: gtest
+    expected:
+      decision: routed
+      adapter_id: gtest
+      route_kind: single
+      test_surface: native_api
+      execution_target: device
+      runtime: embedded_linux
+      framework: gtest
+      dependency_mode: real
+  - id: TEST-ROUTE-004
+    case_id: TC-ROUTE-CPPTESTLITE
+    title: "Small-system native northbound routes to CppTestLite"
+    adapters: ["cpptestlite"]
+    routing:
+      test_surface: native_api
+      execution_target: device
+      runtime: openharmony_small
+      framework_hint: CppTestLite
+    expected:
+      decision: routed
+      adapter_id: cpptestlite
+      route_kind: single
+      test_surface: native_api
+      execution_target: device
+      runtime: openharmony_small
+      framework: CppTestLite
+      runner_contains: xDevice
+      dependency_mode: real
+  - id: TEST-ROUTE-005
+    case_id: TC-ROUTE-NODE-JS
+    title: "Pure JS wrapper stays on Node host and is not JSI"
+    adapters: ["node_js"]
+    routing:
+      test_surface: js_api
+      execution_target: host
+      runtime: generic
+      framework_hint: node_js
+    expected:
+      decision: routed
+      adapter_id: node_js
+      route_kind: single
+      test_surface: js_api
+      execution_target: host
+      runtime: generic
+      dependency_mode_in: [module_stub, fake]
+  - id: TEST-ROUTE-006
+    case_id: TC-ROUTE-JS-BINDING
+    title: "JSI or NAPI binding routes to the dedicated host"
+    adapters: ["js_binding_host"]
+    routing:
+      test_surface: js_api
+      execution_target: host
+      runtime: generic
+      framework_hint: js_binding_host
+    expected:
+      decision: routed
+      adapter_id: js_binding_host
+      route_kind: single
+      test_surface: js_api
+      execution_target: host
+      runtime: generic
+      dependency_mode: fake
+  - id: TEST-ROUTE-007
+    case_id: TC-ROUTE-JSUNIT-LITE
+    title: "Small-system JS northbound routes to jsunit_lite"
+    adapters: ["jsunit_lite"]
+    routing:
+      test_surface: js_api
+      execution_target: device
+      runtime: openharmony_small
+      framework_hint: jsunit_lite
+    expected:
+      decision: routed
+      adapter_id: jsunit_lite
+      route_kind: single
+      test_surface: js_api
+      execution_target: device
+      runtime: openharmony_small
+      framework: jsunit_lite
+      runner_contains: xDevice
+      dependency_mode: real
+  - id: TEST-ROUTE-008
+    case_id: TC-ROUTE-ARKTS
+    title: "ArkTS routes to Hypium or arkxtest on standard runtime"
+    adapters: ["arkts"]
+    routing:
+      test_surface: js_api
+      execution_target: device
+      runtime: openharmony_standard
+      framework_hint: arkts
+    expected:
+      decision: routed
+      adapter_id: arkts
+      route_kind: single
+      test_surface: js_api
+      execution_target: device
+      runtime: openharmony_standard
+      framework_in: [hypium, arkxtest]
+      dependency_mode: real
+  - id: TEST-ROUTE-009
+    case_id: TC-ROUTE-UITEST
+    title: "Generic UI routes to UITest or Appium on a device"
+    adapters: ["uitest"]
+    routing:
+      test_surface: ui
+      execution_target: device
+      runtime: embedded_linux
+      framework_hint: uitest
+    expected:
+      decision: routed
+      adapter_id: uitest
+      route_kind: single
+      test_surface: ui
+      execution_target: device
+      runtime: embedded_linux
+      dependency_mode: real
+  - id: TEST-ROUTE-010
+    case_id: TC-ROUTE-HYPIUM-UI
+    title: "OpenHarmony UI routes to Hypium UiDriver and hdc"
+    adapters: ["hypium_ui"]
+    routing:
+      test_surface: ui
+      execution_target: device
+      runtime: openharmony_standard
+      framework_hint: hypium
+    expected:
+      decision: routed
+      adapter_id: hypium_ui
+      route_kind: single
+      test_surface: ui
+      execution_target: device
+      runtime: openharmony_standard
+      framework: hypium
+      runner_in: ["UiDriver+hdc", "hypium+hdc"]
+      dependency_mode: real

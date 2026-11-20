@@ -1,0 +1,33 @@
+schema_version: "1.0"
+artifact_id: "ART-ACCEPTANCE-MATRIX"
+run_id: "RUN-20261118T000000Z-contract-fixture-01234567"
+project:
+  name: "contract-fixture"
+  requirement_baseline: "baseline-1"
+source_design_sha256: "4b85b3b65d5598ba2fc2ba6f7866c59d48d9eabdc4f52238df8d3abaf2e44cba"
+source_test_cases_sha256: "47d4af658d43b3644f95b20a2a7fc22f967371f4eb56232ab7315fd29899010d"
+case_scopes:
+  - case_id: "TC-CONTRACT-001"
+    acceptance_mode: "automated"
+    reason: "design automation_status=automatable"
+    owner: "TEST-AGENT"
+    requirement_refs: ["SR-CONTRACT-001"]
+    evidence_ids: ["VR-000000000000000000000001"]
+    exclusion_review_id: null
+  - case_id: "TC-CONTRACT-002"
+    acceptance_mode: "automated"
+    reason: "design automation_status=automatable"
+    owner: "TEST-AGENT"
+    requirement_refs: ["SR-CONTRACT-002"]
+    evidence_ids: ["VR-000000000000000000000007"]
+    exclusion_review_id: null
+items:
+  - acceptance_id: "ACC-CONTRACT-001"
+    requirement_refs: ["SR-CONTRACT-001", "SR-CONTRACT-002"]
+    test_case_ids: ["TC-CONTRACT-001", "TC-CONTRACT-002"]
+    status: "covered"
+    evidence_ids: ["VR-000000000000000000000001", "VR-000000000000000000000007"]
+manual_acceptance_items: []
+uncovered_acceptance_items: []
+open_blockers: []
+created_at: "2026-11-18T00:00:00Z"

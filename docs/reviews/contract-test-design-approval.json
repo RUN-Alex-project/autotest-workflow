@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "review": "contract_test_design_snapshot",
+  "status": "approved",
+  "reviewer": "SE",
+  "reviewer_session_id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+  "approval_method": "SE direct diff review and unsigned Git commit",
+  "source_snapshot_commit": "59b37359ace7a147ef8a5001d6fdc73796a09bf1",
+  "source_snapshot_path": "docs/testing/interface-test-cases.yaml",
+  "source_snapshot_sha256": "7196cd8b98e9ed354dedc8bd949291cf075f285059af74b7252598e70e28f427",
+  "source_snapshot_git_blob_sha1": "38f2356e91c4c9ab359b8315279b105375c6b894",
+  "precedence_commit": "e2bc067a68359ae7e71dc01cad95fd634dbb5f46",
+  "open_blockers": []
+}

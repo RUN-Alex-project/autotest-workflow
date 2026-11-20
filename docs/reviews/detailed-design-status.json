@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "review": "detailed_design",
+  "status": "approved",
+  "reviewer": "SE",
+  "source_spec_commit": "8183d08",
+  "developer_head": "0d4fc3f",
+  "integrated_head": "f81b453",
+  "independent_review_rounds": 7,
+  "open_blockers": []
+}

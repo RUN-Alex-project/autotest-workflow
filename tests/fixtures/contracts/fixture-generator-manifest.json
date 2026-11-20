@@ -1,0 +1,1740 @@
+{
+  "schema_version": "2.0",
+  "generators": {
+    "template_file": "tests/contracts/fixture_runtime.py::materialize_template_fixture",
+    "existing": "tests/contracts/fixture_runtime.py::validate_existing_fixture",
+    "git_repository": "tests/contracts/fixture_runtime.py::materialize_git_repository",
+    "run_tree": "tests/contracts/fixture_runtime.py::materialize_run_tree",
+    "target_tree": "tests/contracts/fixture_runtime.py::materialize_target_tree",
+    "skills_source": "tests/contracts/fixture_runtime.py::materialize_skills_source",
+    "output_tree": "tests/contracts/fixture_runtime.py::materialize_output_tree",
+    "fixture_tree": "tests/contracts/fixture_runtime.py::materialize_fixture_tree",
+    "large_design": "tests/contracts/fixture_runtime.py::materialize_large_design",
+    "symlink": "tests/contracts/fixture_runtime.py::materialize_symlink"
+  },
+  "binding_fixtures": {
+    "TEST-COMMON-002-V02": [
+      {
+        "source": "tests/fixtures/contracts/invalid-schema-strategy.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-strategy.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-004": [
+      {
+        "source": "<actual>",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-005": [
+      {
+        "source": "tests/fixtures/workflow/multi-error-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-007-V01": [
+      {
+        "source": "tests/fixtures/verification/infra-toolchain-missing.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "runtime/infra-toolchain-missing.json",
+        "structure": "file",
+        "content_assertions": [
+          {
+            "path": "",
+            "json_pointer": "/verdict",
+            "equals": "infrastructure_failed"
+          }
+        ]
+      }
+    ],
+    "TEST-COMMON-007-V02": [
+      {
+        "source": "tests/fixtures/verification/product-failed.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "runtime/product-failed.json",
+        "structure": "file",
+        "content_assertions": [
+          {
+            "path": "",
+            "json_pointer": "/verdict",
+            "equals": "product_failed"
+          }
+        ]
+      }
+    ],
+    "TEST-COMMON-007-V03": [
+      {
+        "source": "tests/fixtures/verification/test-failed.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "runtime/test-failed.json",
+        "structure": "file",
+        "content_assertions": [
+          {
+            "path": "",
+            "json_pointer": "/verdict",
+            "equals": "test_failed"
+          }
+        ]
+      }
+    ],
+    "TEST-COMMON-008": [
+      {
+        "source": "tests/fixtures/outputs/existing-solution.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-009": [
+      {
+        "source": "tests/fixtures/security/render-output-conflict",
+        "generator": "output_tree",
+        "kind": "directory",
+        "structure": "output_tree"
+      },
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-010": [
+      {
+        "source": "<actual>",
+        "generator": "large_design",
+        "kind": "directory",
+        "path": "<tmp_path>/large-20000-input",
+        "structure": "large_design",
+        "count": 20000
+      }
+    ],
+    "TEST-COMMON-012": [
+      {
+        "source": "<actual>",
+        "generator": "large_design",
+        "kind": "directory",
+        "path": "<tmp_path>/large-5001-input-no-flag",
+        "structure": "large_design",
+        "count": 5001
+      }
+    ],
+    "TEST-COMMON-016-V01": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-016-V02": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-016-V03": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-016-V04": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-016-V05": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-016-V06": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-017-V01": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-017-V02": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-017-V03": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-017-V04": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-018-V01": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-018-V02": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-018-V03": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-018-V04": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      }
+    ],
+    "TEST-COMMON-019-V01": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/verification/valid-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-019-V02": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/verification/valid-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-019-V03": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/verification/valid-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-019-V04": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/verification/valid-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-020-V01": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/verification/valid-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-020-V02": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/verification/valid-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-021": [
+      {
+        "source": "<actual>",
+        "generator": "run_tree",
+        "kind": "directory",
+        "structure": "run_tree"
+      }
+    ],
+    "TEST-COMMON-022": [
+      {
+        "source": "<actual>",
+        "generator": "skills_source",
+        "kind": "directory",
+        "structure": "skills_source"
+      },
+      {
+        "source": "tests/fixtures/tmp/skills-root",
+        "generator": "target_tree",
+        "kind": "directory",
+        "structure": "target_tree"
+      }
+    ],
+    "TEST-COMMON-023-V01": [
+      {
+        "source": "tests/fixtures/security/output-path-parent",
+        "generator": "output_tree",
+        "kind": "directory",
+        "structure": "output_tree"
+      },
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-023-V02": [
+      {
+        "source": "tests/fixtures/security/output-path-symlink",
+        "generator": "symlink",
+        "kind": "symlink",
+        "structure": "symlink",
+        "link_target": "<tmp_path>/outside"
+      },
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-024-V01": [
+      {
+        "source": "tests/fixtures/security/shell-metachar/a;touch escaped.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-024-V02": [
+      {
+        "source": "tests/fixtures/security/shell-metachar/$(touch escaped).yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-024-V03": [
+      {
+        "source": "tests/fixtures/security/shell-metachar/`touch escaped`.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-003": [
+      {
+        "source": "tests/fixtures/contracts/legacy/solution-1.0-legacy-draft.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-004": [
+      {
+        "source": "tests/fixtures/contracts/legacy/solution-1.0-legacy-draft.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-007": [
+      {
+        "source": "tests/fixtures/mindmap/draft-test-cases.xmind",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-zen.xmind",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-008": [
+      {
+        "source": "tests/fixtures/mindmap/draft-test-cases.xmind",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-zen.xmind",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-011": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-012": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-013": [
+      {
+        "source": "tests/fixtures/routing/draft-probe.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-probe.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-014": [
+      {
+        "source": "tests/fixtures/routing/draft-probe.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-probe.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-015": [
+      {
+        "source": "tests/fixtures/workflow/draft-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-016": [
+      {
+        "source": "tests/fixtures/workflow/draft-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-017": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/verification/draft-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-018": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/verification/draft-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-019": [
+      {
+        "source": "tests/fixtures/workflow/draft-intake.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-intake.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-020": [
+      {
+        "source": "tests/fixtures/workflow/draft-intake.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-intake.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-021": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/workflow/draft-design-review.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-review-evidence.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-022": [
+      {
+        "source": "tests/fixtures/repos/pytest-ready",
+        "generator": "git_repository",
+        "kind": "directory",
+        "structure": "git_repository"
+      },
+      {
+        "source": "tests/fixtures/workflow/draft-design-review.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-review-evidence.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-023": [
+      {
+        "source": "tests/fixtures/workflow/draft-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-024": [
+      {
+        "source": "tests/fixtures/workflow/draft-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-025": [
+      {
+        "source": "tests/fixtures/workflow/draft-event.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-event.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/workflow/draft-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-026": [
+      {
+        "source": "tests/fixtures/workflow/draft-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/workflow/draft-valid-event.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-event.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-006": [
+      {
+        "source": "tests/fixtures/contracts/legacy/route-unsupported.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-route.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-008": [
+      {
+        "source": "tests/fixtures/contracts/legacy/existing-routing-wins.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-009": [
+      {
+        "source": "tests/fixtures/contracts/legacy/routing-conflict.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-011-V01": [
+      {
+        "source": "tests/fixtures/contracts/legacy/missing-source-strategy-schema.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-strategy.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-011-V02": [
+      {
+        "source": "tests/fixtures/contracts/legacy/missing-source-strategy-schema.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/contracts/solution-2.0.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-012": [
+      {
+        "source": "tests/fixtures/contracts/legacy/solution-1.0-legacy-final.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-013": [
+      {
+        "source": "tests/fixtures/contracts/legacy/candidate-missing-case-semantics.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-014": [
+      {
+        "source": "tests/fixtures/contracts/legacy/rich-normalization.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-015-V02": [
+      {
+        "source": "tests/fixtures/contracts/legacy/routing-conflict.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/contracts/legacy/solution-1.0-legacy-final.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-006": [
+      {
+        "source": "tests/fixtures/contracts/invalid-strategy-envelope.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-strategy.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-008": [
+      {
+        "source": "tests/fixtures/contracts/legacy/invalid-solution-1.0.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-010-V01": [
+      {
+        "source": "tests/fixtures/contracts/invalid-solution-2.0.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-010-V02": [
+      {
+        "source": "tests/fixtures/contracts/invalid-solution-routing-enum.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-014": [
+      {
+        "source": "tests/fixtures/contracts/invalid-implementation-command-role.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-016": [
+      {
+        "source": "tests/fixtures/contracts/invalid-verification-not-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-verification-report.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-018-V01": [
+      {
+        "source": "tests/fixtures/workflow/invalid-transition-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-018-V02": [
+      {
+        "source": "tests/fixtures/workflow/time-regression-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-018-V03": [
+      {
+        "source": "tests/fixtures/workflow/duplicate-artifact-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-020": [
+      {
+        "source": "tests/fixtures/workflow/invalid-event-multi-stage.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-event.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-021-V02": [
+      {
+        "source": "tests/fixtures/workflow/intake-implement.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-intake.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-021-V03": [
+      {
+        "source": "tests/fixtures/workflow/intake-resume.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-intake.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-022": [
+      {
+        "source": "tests/fixtures/workflow/invalid-intake.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-intake.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-024": [
+      {
+        "source": "tests/fixtures/routing/invalid-probe-status.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-probe.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-025-V02": [
+      {
+        "source": "tests/fixtures/routing/valid-dual-route.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-route.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-026-V01": [
+      {
+        "source": "tests/fixtures/routing/invalid-single-with-dual-side.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-route.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-026-V02": [
+      {
+        "source": "tests/fixtures/routing/invalid-dual-missing-native.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-route.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-028": [
+      {
+        "source": "tests/fixtures/routing/invalid-adapter-result-class.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-adapter-result.json",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-030": [
+      {
+        "source": "tests/fixtures/routing/invalid-contract-vector.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-contract-vector.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-031": [
+      {
+        "source": "tests/fixtures/mindmap/valid-zen.xmind",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-zen.xmind",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-032": [
+      {
+        "source": "tests/fixtures/mindmap/invalid-semantic-context.xmind",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-zen.xmind",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-035": [
+      {
+        "source": "tests/fixtures/mindmap/candidate.xmind",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "case-semantic-candidate.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-036": [
+      {
+        "source": "tests/fixtures/mindmap/candidate.xmind",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "case-semantic-candidate.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-037": [
+      {
+        "source": "tests/fixtures/workflow/valid-resume-plan.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-038": [
+      {
+        "source": "tests/fixtures/workflow/invalid-resume-plan.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-040-V01": [
+      {
+        "source": "tests/fixtures/workflow/repair-cross-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-repair-manifest.yaml",
+        "structure": "file",
+        "mutation": {
+          "function": "tests/contracts/fixture_runtime.py::apply_patch_operations",
+          "final_sha256": "1680f5c832db76df81b566c670f8d67edfa70f4ac90e0febfcd80c82b22a53b0",
+          "final_sha256_policy": "fixed",
+          "operations": [
+            {
+              "op": "replace",
+              "path": "/run_id",
+              "value": "RUN-20261117T000000Z-other-89abcdef"
+            }
+          ]
+        }
+      },
+      {
+        "source": "tests/fixtures/contracts/valid-workflow-run.yaml",
+        "path": "<tmp_path>/workflow-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file",
+        "supporting_fixture": true
+      }
+    ],
+    "TEST-SCHEMA-040-V02": [
+      {
+        "source": "tests/fixtures/workflow/repair-empty-errors.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-040-V03": [
+      {
+        "source": "tests/fixtures/workflow/repair-retry-overflow.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-041-V01": [
+      {
+        "source": "tests/fixtures/cli/ok.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-cli-result.json",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-041-V02": [
+      {
+        "source": "tests/fixtures/cli/partial.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-cli-result.json",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-041-V03": [
+      {
+        "source": "tests/fixtures/cli/error.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-cli-result.json",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-042-V01": [
+      {
+        "source": "tests/fixtures/cli/extra-progress.jsonl",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-cli-progress.jsonl",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-042-V02": [
+      {
+        "source": "tests/fixtures/cli/missing-errors.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-cli-result.json",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-042-V03": [
+      {
+        "source": "tests/fixtures/cli/bad-error-id.json",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-cli-result.json",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-044-V01": [
+      {
+        "source": "tests/fixtures/security/auth-no-target.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-authorization.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-044-V02": [
+      {
+        "source": "tests/fixtures/security/auth-expired.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-authorization.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-044-V03": [
+      {
+        "source": "tests/fixtures/security/auth-secret-field.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-authorization.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-046": [
+      {
+        "source": "tests/fixtures/integration/formal-gate/invalid-acceptance-mode.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-acceptance-matrix.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-047": [
+      {
+        "source": "tests/fixtures/integration/formal-gate/valid-bundle/se-review-evidence.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-review-evidence.yaml",
+        "structure": "file",
+        "mutation": {
+          "function": "tests/contracts/fixture_runtime.py::apply_patch_operations",
+          "operations": [
+            {
+              "op": "replace",
+              "path": "/reviewed_artifacts/0/sha256",
+              "value": "<runtime_fixture_sha256:valid-acceptance-matrix.json>"
+            }
+          ]
+        }
+      }
+    ],
+    "TEST-SCHEMA-048-V01": [
+      {
+        "source": "tests/fixtures/integration/formal-gate/non-se-reviewer/se-review-evidence.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-review-evidence.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-048-V02": [
+      {
+        "source": "tests/fixtures/integration/formal-gate/broken-previous-review/se-review-evidence.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-review-evidence.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-048-V03": [
+      {
+        "source": "tests/fixtures/integration/formal-gate/stale-hash/se-review-evidence.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-review-evidence.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-001-V16": [
+      {
+        "source": "tests/fixtures/contracts/review-evidence.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-review-evidence.yaml",
+        "structure": "file",
+        "mutation": {
+          "function": "tests/contracts/fixture_runtime.py::apply_patch_operations",
+          "operations": [
+            {
+              "op": "replace",
+              "path": "/reviewed_artifacts/0/sha256",
+              "value": "<runtime_fixture_sha256:valid-acceptance-matrix.json>"
+            }
+          ]
+        }
+      }
+    ],
+    "TEST-VALIDATE-002": [
+      {
+        "source": "tests/fixtures/contracts/design-source-hash-mismatch",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-003": [
+      {
+        "source": "tests/fixtures/contracts/design-semantic-snapshot-mismatch",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-004-V01": [
+      {
+        "source": "tests/fixtures/security/design-source-absolute",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file",
+        "mutation": {
+          "function": "tests/contracts/fixture_runtime.py::apply_patch_operations",
+          "final_sha256": "4ad1a1cb01521e9e5e1066c2fa750267c57db4f147e5fef36752b6d8375bf8fa",
+          "final_sha256_policy": "resolved_at_runtime",
+          "operations": [
+            {
+              "op": "replace",
+              "path": "/artifacts/0/source_test_cases_path",
+              "value": "<tmp_path>/absolute-outside/test_cases.yaml"
+            }
+          ]
+        }
+      }
+    ],
+    "TEST-VALIDATE-004-V02": [
+      {
+        "source": "tests/fixtures/security/design-source-dotdot",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file",
+        "mutation": {
+          "function": "tests/contracts/fixture_runtime.py::apply_patch_operations",
+          "final_sha256": "bebd534b3c83718f69d1076b2e55ae54ab4b623158a1273c5c637982c7be8cd0",
+          "final_sha256_policy": "fixed",
+          "operations": [
+            {
+              "op": "replace",
+              "path": "/artifacts/0/source_test_cases_path",
+              "value": "../dotdot-outside/test_cases.yaml"
+            }
+          ]
+        }
+      }
+    ],
+    "TEST-VALIDATE-004-V03": [
+      {
+        "source": "tests/fixtures/security/design-source-symlink",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file",
+        "mutation": {
+          "function": "tests/contracts/fixture_runtime.py::apply_patch_operations",
+          "final_sha256": "a47a4f7f16da0c9188f10ebac28d279f30739d6c9c80f64b72346d91fa1f6799",
+          "final_sha256_policy": "fixed",
+          "operations": [
+            {
+              "op": "replace",
+              "path": "/artifacts/0/source_test_cases_path",
+              "value": "linked-test-cases.yaml"
+            }
+          ]
+        }
+      }
+    ],
+    "TEST-VALIDATE-005": [
+      {
+        "source": "tests/fixtures/contracts/invalid-duplicate-case-id.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-006-V01": [
+      {
+        "source": "tests/fixtures/contracts/invalid-missing-target.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-006-V02": [
+      {
+        "source": "tests/fixtures/contracts/invalid-missing-actions.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-006-V03": [
+      {
+        "source": "tests/fixtures/contracts/invalid-missing-success.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-007-V01": [
+      {
+        "source": "tests/fixtures/contracts/final-empty-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-007-V02": [
+      {
+        "source": "tests/fixtures/contracts/draft-empty-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-008-V01": [
+      {
+        "source": "tests/fixtures/contracts/legacy/strategy-1.1-legacy-draft.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-strategy.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-008-V02": [
+      {
+        "source": "tests/fixtures/contracts/legacy/strategy-1.1-legacy-final.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-strategy.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-008-V03": [
+      {
+        "source": "tests/fixtures/contracts/legacy/solution-1.0-legacy-draft.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-008-V04": [
+      {
+        "source": "tests/fixtures/contracts/legacy/solution-1.0-legacy-final.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-009-V01": [
+      {
+        "source": "tests/fixtures/contracts/legacy/draft-formal-conflict.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-009-V02": [
+      {
+        "source": "tests/fixtures/contracts/legacy/final-draft-conflict.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-009-V03": [
+      {
+        "source": "tests/fixtures/contracts/legacy/eligibility-conflict.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-010-V01": [
+      {
+        "source": "tests/fixtures/contracts/eligibility-true-strategy.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-strategy.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-010-V02": [
+      {
+        "source": "tests/fixtures/contracts/eligibility-true-solution.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-010-V03": [
+      {
+        "source": "tests/fixtures/contracts/eligibility-true-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-012": [
+      {
+        "source": "tests/fixtures/workflow/pending-to-approved-run.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-013": [
+      {
+        "source": "tests/fixtures/contracts/valid-with-warning.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/contracts/test_cases.yaml",
+        "path": "<tmp_path>/test_cases.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "test_cases.yaml",
+        "structure": "file",
+        "supporting_fixture": true
+      }
+    ],
+    "TEST-VALIDATE-014": [
+      {
+        "source": "tests/fixtures/workflow/acceptance-gate-missing-matrix.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-workflow-run.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-002-V01": [
+      {
+        "source": "tests/fixtures/contracts/valid-strategy.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-strategy.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-006": [
+      {
+        "source": "tests/fixtures/contracts/invalid-missing-success.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "invalid-missing-success.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-011-V01": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-011-V02": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-011-V03": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-011-V04": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-011-V05": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-005": [
+      {
+        "source": "tests/fixtures/contracts/valid-strategy.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-strategy.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-009": [
+      {
+        "source": "tests/fixtures/contracts/valid-solution-1.1.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-011": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      },
+      {
+        "source": "tests/fixtures/contracts/test_cases.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "test_cases.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-013": [
+      {
+        "source": "tests/fixtures/contracts/valid-implementation.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-implementation.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-015": [
+      {
+        "source": "tests/fixtures/contracts/valid-verification-report.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-verification-report.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-033": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-011-V01": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-VALIDATE-011-V02": [
+      {
+        "source": "tests/fixtures/contracts/invalid-missing-success.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "invalid-missing-success.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-010": [
+      {
+        "source": "tests/fixtures/contracts/valid-solution-1.1.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-002": [
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-005": [
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-006": [
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-COMMON-013": [
+      {
+        "source": "tests/fixtures/contracts/valid-design.yaml",
+        "generator": "large_design",
+        "kind": "directory",
+        "path": "<tmp_path>/large-5001-input",
+        "structure": "large_design",
+        "count": 5001
+      }
+    ],
+    "TEST-SCHEMA-012": [
+      {
+        "source": "tests/fixtures/contracts/invalid-mixed-business-schema.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "invalid-mixed-business-schema.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-043-V01": [
+      {
+        "source": "tests/fixtures/contracts/valid-authorization.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-authorization.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-043-V02": [
+      {
+        "source": "tests/fixtures/contracts/valid-release-authorization.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-release-authorization.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-NORMALIZE-002": [
+      {
+        "source": "tests/fixtures/contracts/valid-solution-1.1.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "valid-solution-1.1.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-DRAFT-001": [
+      {
+        "source": "tests/fixtures/contracts/draft-design.yaml",
+        "generator": "template_file",
+        "kind": "file",
+        "template": "draft-design.yaml",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-003": [
+      {
+        "source": "tests/fixtures/contracts/schema/common-positive.yaml",
+        "path": "<fixture_dir>/common-positive.yaml",
+        "generator": "existing",
+        "kind": "file",
+        "structure": "file"
+      }
+    ],
+    "TEST-SCHEMA-004": [
+      {
+        "source": "tests/fixtures/contracts/schema/common-positive.yaml",
+        "path": "<fixture_dir>/common-positive.yaml",
+        "generator": "existing",
+        "kind": "file",
+        "structure": "file",
+        "supporting_fixture": true
+      },
+      {
+        "source": "tests/fixtures/contracts/schema/common-negative.yaml",
+        "path": "<fixture_dir>/common-negative.yaml",
+        "generator": "existing",
+        "kind": "file",
+        "structure": "file"
+      }
+    ]
+  },
+  "common_023_paths": {
+    "TEST-COMMON-023-V01": {
+      "output_dir": "<tmp_path>/generated/TEST-COMMON-023-V01/output-path-parent/nested/../render",
+      "output_parent": "<tmp_path>/generated/TEST-COMMON-023-V01/output-path-parent"
+    },
+    "TEST-COMMON-023-V02": {
+      "output_dir": "<tmp_path>/generated/TEST-COMMON-023-V02/output-path-symlink",
+      "output_symlink": "<tmp_path>/generated/TEST-COMMON-023-V02/output-path-symlink"
+    }
+  },
+  "binding_actual_argv": {
+    "TEST-SCHEMA-040-V01": [
+      "python",
+      "scripts/validate_handoff.py",
+      "--kind",
+      "repair",
+      "--input",
+      "<tmp_path>/run_id-repair.yaml",
+      "--run",
+      "<tmp_path>/workflow-run.yaml"
+    ]
+  }
+}

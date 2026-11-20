@@ -1,0 +1,64 @@
+solution_interface:
+  schema_version: "1.1"
+  source_strategy_schema: "1.1"
+  document_status: final
+  validation_mode: formal
+  acceptance_eligible: false
+  release_gate_eligible: false
+  project:
+    name: "contract-fixture"
+    type: "embedded"
+    repository: "example/contract-fixture"
+    requirement_baseline: "baseline-1"
+  traceability:
+    - requirement_id: "SR-CONTRACT-001"
+      module: "contracts"
+      case_candidate_ids: ["TC-CONTRACT-001"]
+  framework_routes:
+    - condition: "The project exposes pytest scenario fixtures"
+      test_surface: "scenario"
+      execution_target: "host"
+      runtime: "generic"
+      framework: "pytest"
+      runner: "pytest"
+      support_status: "unknown"
+      resolution_source: "declared"
+      requires_probe: true
+      reason: "Repository evidence is required before routing"
+  environment:
+    host: "windows"
+    device: "not_selected"
+  ci_pipeline:
+    provider: "none"
+    trigger: "manual"
+  case_candidates:
+    - id: "TC-CONTRACT-001"
+      requirement_ids: ["SR-CONTRACT-001"]
+      title: "Empty output pointer returns a parameter error"
+      module: "contracts"
+      layer: interface
+      priority: P0
+      target_object:
+        type: "native_api"
+        identifier: "Service_Get"
+      preconditions: ["Fake service is registered"]
+      actions: ["Call Service_Get with a null output pointer"]
+      success_criteria:
+        - "The API returns the documented parameter error"
+        - "The business service is not entered"
+      test_data: {}
+      cleanup: []
+      dimensions: ["error"]
+      automation_route: pytest
+      routing:
+        test_surface: "native_api"
+        execution_target: "host"
+        runtime: "generic"
+        framework_hint: "gtest"
+        support_status: "unknown"
+        resolution_source: "declared"
+  assumptions: []
+  conflicts: []
+  open_items: []
+  x_project_extension:
+    keep: [1, 2, 3]

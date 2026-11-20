@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "expected_count": 23,
+  "categories": {
+    "primary_contract": [
+      "strategy-interface-1.1.schema.json",
+      "solution-interface-1.0.schema.json",
+      "solution-interface-1.1.schema.json",
+      "design-interface-1.0.schema.json",
+      "implementation-interface-1.0.schema.json",
+      "verification-report-1.0.schema.json",
+      "workflow-run-1.0.schema.json"
+    ],
+    "public_auxiliary": [
+      "workflow-event-1.0.schema.json",
+      "workflow-intake-1.0.schema.json",
+      "repository-probe-1.0.schema.json",
+      "route-decision-1.0.schema.json",
+      "adapter-result-1.0.schema.json",
+      "contract-vector-1.0.schema.json",
+      "case-semantic-set-1.0.schema.json",
+      "semantic-diff-1.0.schema.json",
+      "resume-plan-1.0.schema.json",
+      "repair-manifest-1.0.schema.json",
+      "cli-result-1.0.schema.json",
+      "authorization-1.0.schema.json",
+      "acceptance-matrix-1.0.schema.json",
+      "review-evidence-1.0.schema.json"
+    ],
+    "internal_model": [
+      "common-1.0.schema.json",
+      "mindmap-render-manifest-1.0.schema.json"
+    ]
+  },
+  "contracts": {
+    "common-1.0.schema.json": "common",
+    "strategy-interface-1.1.schema.json": "strategy_interface",
+    "solution-interface-1.0.schema.json": "solution_interface",
+    "solution-interface-1.1.schema.json": "solution_interface",
+    "design-interface-1.0.schema.json": "design_interface",
+    "implementation-interface-1.0.schema.json": "implementation_interface",
+    "verification-report-1.0.schema.json": "verification_report",
+    "workflow-run-1.0.schema.json": "workflow_run",
+    "workflow-event-1.0.schema.json": "workflow_event",
+    "workflow-intake-1.0.schema.json": "workflow_intake",
+    "repository-probe-1.0.schema.json": "repository_probe",
+    "route-decision-1.0.schema.json": "route_decision",
+    "adapter-result-1.0.schema.json": "adapter_result",
+    "contract-vector-1.0.schema.json": "contract_vector",
+    "case-semantic-set-1.0.schema.json": "case_semantic_set",
+    "mindmap-render-manifest-1.0.schema.json": "mindmap_render_manifest",
+    "semantic-diff-1.0.schema.json": "semantic_diff",
+    "resume-plan-1.0.schema.json": "resume_plan",
+    "repair-manifest-1.0.schema.json": "repair_manifest",
+    "cli-result-1.0.schema.json": "cli_result",
+    "authorization-1.0.schema.json": "authorization",
+    "acceptance-matrix-1.0.schema.json": "acceptance_matrix",
+    "review-evidence-1.0.schema.json": "review_evidence"
+  }
+}

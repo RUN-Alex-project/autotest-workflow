@@ -1,0 +1,59 @@
+strategy_interface:
+  schema_version: "1.1"
+  document_status: draft
+  validation_mode: draft
+  acceptance_eligible: false
+  release_gate_eligible: false
+  project:
+    name: "H.264 Baseline 软解码试点"
+    type: embedded
+    repository: test-cases-ai-light
+    repository_revision: "39d3555490698cf3c43e8dc67d54e31743d6036a"
+    requirement_baseline: "SPC003B010 / 5.30 Beta / SR008_AR003"
+  scope:
+    in_scope: ["SR008_AR003"]
+    out_of_scope: ["SR008_AR001 的 CPU、RAM 与 Flash 指标", "逐帧像素校验及其他码流 profile"]
+  quality_targets:
+    - target_id: KPI-TRACE
+      description: "试点 AR 与 P0 用例双向追溯"
+      metric: requirement_trace_ratio
+      threshold: 1.0
+      source: "S01 / SR008_AR003 → TC_GUI_043"
+    - target_id: KPI-DECODE
+      description: "当次 Baseline 解码生成非空 YUV"
+      metric: decode_exit_and_current_yuv
+      threshold: {exit_code: 0, current_yuv_nonempty: true}
+      source: "SPC003B010 全视图 N44 和 TC_GUI_043"
+    - target_id: KPI-EVIDENCE
+      description: "设备执行结果可复核"
+      metric: present_execution_fields
+      threshold: [case_id, repository_revision, build_and_binary, input_asset, board, captured_logs]
+      source: "试点取证约定"
+  automation_layers:
+    - {layer: interface, ratio: 0.0, responsibility: "后续独立库接口测试"}
+    - {layer: scenario, ratio: 1.0, responsibility: "真实板端 H.264 样例功能"}
+  framework_candidates:
+    - framework: pytest
+      support_status: unknown
+      reason: "已有串口用例可复用，等待 C07 确认本次环境的 runner 与制品"
+    - framework: gtest
+      support_status: unknown
+      reason: "待独立 C/C++ 接口专项探测，本试点执行样例 CLI"
+  quality_gates:
+    - {gate_id: GATE-PR, level: PR, condition: "契约有效，P0 需求引用和源码绑定完整", blocking: true}
+    - {gate_id: GATE-ITERATION, level: iteration, condition: "同一批次取得 TC_GUI_043 的 L3 成功标记、当前 YUV 与执行日志", blocking: true}
+    - {gate_id: GATE-RELEASE, level: release, condition: "正式设计评审与同一待发布构建的 L3 证据齐全", blocking: true}
+  resources:
+    people: ["SE", "用例 Owner", "实验室 Owner", "发布负责人"]
+    devices: ["独占的 CV610 评估板", "串口与 NFS 执行环境"]
+    schedule: ["本批设计", "C07 runner 证据复核", "取得设备和制品后试跑"]
+  risks:
+    - {id: R-STALE-YUV, level: high, description: "残留 YUV 可能被当作本次输出", mitigation: "核验起跑前目标不存在和本次产物"}
+    - {id: R-RUNTIME, level: high, description: "设备、制品和 runner 绑定待核验", mitigation: "锁定构建、环境与输入哈希"}
+  assumptions:
+    - "首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。"
+  conflicts: []
+  open_items:
+    - "C07 核验 pytest runner、依赖、配置和目标执行节点。"
+    - "试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。"
+    - "用实际执行证据证明 out_043.yuv 由本次生成。"

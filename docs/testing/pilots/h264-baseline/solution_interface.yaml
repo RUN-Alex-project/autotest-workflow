@@ -1,0 +1,69 @@
+solution_interface:
+  schema_version: "1.1"
+  source_strategy_schema: "1.1"
+  source_strategy_path: strategy_interface.yaml
+  source_strategy_sha256: "8539d5b84c45bef6a77d878f014180fb7ea20384556a26026a1a53e8400e505b"
+  document_status: draft
+  validation_mode: draft
+  acceptance_eligible: false
+  release_gate_eligible: false
+  project:
+    name: "H.264 Baseline 软解码试点"
+    type: embedded
+    repository: test-cases-ai-light
+    repository_revision: "39d3555490698cf3c43e8dc67d54e31743d6036a"
+    requirement_baseline: "SPC003B010 / 5.30 Beta / SR008_AR003"
+  traceability:
+    - requirement_ids: ["HiAIoT_SolutionV100R001C00_SR_008", "SR008_AR003"]
+      module: "屏显 H.264 解码"
+      layer: scenario
+      priority: P0
+      case_ids: [TC_GUI_043]
+  framework_routes:
+    - condition: "CV610 真实板端经串口 Shell 执行 H.264 Baseline 解码"
+      test_surface: scenario
+      execution_target: device
+      runtime: embedded_linux
+      framework: pytest
+      runner: fw_pytest
+      route: pytest
+      support_status: unknown
+      resolution_source: declared
+      requires_probe: true
+      reason: "已有固定用例与串口 fixture，C07 补证实际执行能力"
+  environment:
+    devices: ["CV610 评估板及独占资源"]
+    connections: ["执行机到板端的串口 Shell", "板端可读 NFS"]
+    ci_nodes: ["具备 pytest 和串口访问能力的执行节点"]
+    configuration_sources: ["cases.h264_dec", "批准的 --serial-config 配置"]
+  ci_pipeline:
+    platform: Jenkins
+    stages: [contract_check, board_precheck, run, evidence, teardown]
+    report_artifacts: [junit_xml, serial_log, build_asset_manifest, output_proof]
+    locks: [board, serial_channel]
+  case_candidates:
+    - id: TC_GUI_043
+      requirement_ids: ["HiAIoT_SolutionV100R001C00_SR_008", "SR008_AR003"]
+      title: "轻量样例解码指定 Baseline 码流并生成非空 YUV"
+      layer: scenario
+      priority: P0
+      automation_route: pytest
+      target_object: {type: cli, identifier: sample_tinyh264_dec}
+      preconditions: ["CV610 Shell 及 NFS 可用，工作目录可用，固定样例与码流可读", "本次执行前已证明 out_043.yuv 不存在"]
+      actions: ["完成环境与路径准备并保存 SETUP_EXIT 标记", "执行固定样例及输入，采集 T043 结束标记和当次产物"]
+      success_criteria: ["SETUP_EXIT:0", "T043_EXIT:0", "T043_YUV:OK，且产物为当次生成"]
+      routing:
+        test_surface: scenario
+        execution_target: device
+        runtime: embedded_linux
+        framework_hint: pytest
+        support_status: unknown
+        resolution_source: declared
+        requires_probe: true
+  assumptions:
+    - "首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。"
+  conflicts: []
+  open_items:
+    - "C07 核验 pytest runner、依赖、配置和目标执行节点。"
+    - "试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。"
+    - "用实际执行证据证明 out_043.yuv 由本次生成。"

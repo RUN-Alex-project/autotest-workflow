@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "source_design_sha256": "55f17ab3af902cf64e7eab9867f85ee33239040c961f53d04d3c6e8312736dc1",
+  "source_test_cases_sha256": "59fbbb2869e0824757875a16870269aaf8e28b764529160492ddf028be00ca78",
+  "source_test_cases_path": "test_cases.yaml",
+  "source_probe_sha256": "b08c14cd1c5572847c5aec6c75665f5af47e8c68491cc75ef410965d576048d8",
+  "adapter_registry_version": "1.0",
+  "document_status": "draft",
+  "source_document_status": "draft",
+  "validation_mode": "draft",
+  "acceptance_eligible": false,
+  "release_gate_eligible": false,
+  "assumptions": [
+    "首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。"
+  ],
+  "open_items": [
+    "C07 核验 pytest runner、依赖、配置和目标执行节点。",
+    "试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。",
+    "用实际执行证据证明 out_043.yuv 由本次生成。"
+  ],
+  "repository_validation": {
+    "mode": "live_verified",
+    "repository_root": "D:\\jiangsongrun\\Test\\autotest-fresh-pull\\ws-ai-light\\test-cases-ai-light",
+    "git_head": "39d3555490698cf3c43e8dc67d54e31743d6036a",
+    "branch": "main",
+    "status_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": false,
+    "checked_file_count": 52,
+    "checked_directory_count": 0,
+    "checked_evidence_count": 56,
+    "directories_considered": 6,
+    "files_considered": 52,
+    "scope": {
+      "repository_root": true,
+      "git_head": true,
+      "git_status": true,
+      "file_sha256": true,
+      "file_size": true,
+      "directory_metadata": true,
+      "scan_metadata": true
+    },
+    "claim_level": "routing_only_not_L2_or_L3",
+    "not_l2_or_l3": true
+  },
+  "cases": [
+    {
+      "case_id": "TC_GUI_043",
+      "decision": "routed",
+      "adapter_id": "pytest",
+      "route_kind": "single",
+      "route": {
+        "test_surface": "scenario",
+        "execution_target": "device",
+        "runtime": "embedded_linux",
+        "framework": "pytest",
+        "runner": "pytest",
+        "dependency_mode": "real",
+        "support_status": "ready"
+      },
+      "routes_by_side": null,
+      "comparison": null,
+      "support_status": "ready",
+      "evidence_refs": [
+        "EV-94bf8e774428",
+        "EV-85a11a61d9cf",
+        "EV-530ddf512728",
+        "EV-cb07e8a3c869",
+        "EV-bec9f7f3bfc5",
+        "EV-88122862f880",
+        "EV-25223ba931f5",
+        "EV-f6d90595053d",
+        "EV-a8d17e82da03",
+        "EV-1fee117d4244",
+        "EV-2e3b54b627e7",
+        "EV-da7067bcd45e",
+        "EV-a056389a0ec7",
+        "EV-54d524f46080",
+        "EV-f90a2b8b0fcb",
+        "EV-f777ad4f7d4a",
+        "EV-d9769fa3b762"
+      ],
+      "reason_codes": [
+        "surface_match",
+        "execution_target_match",
+        "runtime_match",
+        "runner_evidence",
+        "golden_sample"
+      ],
+      "required_inputs": [],
+      "errors": []
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "routed": 1,
+    "capability_gap": 0,
+    "blocked": 0
+  },
+  "generated_at": "2026-11-20T09:12:13Z"
+}

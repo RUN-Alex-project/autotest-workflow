@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "document_status": "draft",
+  "validation_mode": "draft",
+  "acceptance_eligible": false,
+  "release_gate_eligible": false,
+  "assumptions": [
+    "首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。"
+  ],
+  "open_items": [
+    "C07 核验 pytest runner、依赖、配置和目标执行节点。",
+    "试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。",
+    "用实际执行证据证明 out_043.yuv 由本次生成。"
+  ],
+  "source_test_cases_path": "test_cases.yaml",
+  "source_test_cases_sha256": "59fbbb2869e0824757875a16870269aaf8e28b764529160492ddf028be00ca78",
+  "source_document_status": "draft",
+  "source_design_path": "C:\\Users\\Administrator\\.codex\\worktrees\\contract-implementation\\autotest-agent-workflow\\docs\\testing\\pilots\\h264-baseline\\design_interface.yaml",
+  "source_design_sha256": "55f17ab3af902cf64e7eab9867f85ee33239040c961f53d04d3c6e8312736dc1",
+  "renderer_version": "1.0",
+  "semantic_case_count": 1,
+  "artifacts": [
+    {
+      "format": "legacy",
+      "path": "test_cases-legacy.xmind",
+      "sha256": "942807d07af63b28b0446bb84a08aab26747d288cf0f5d6c197db709e7f10bd8",
+      "semantic_sha256": "93067daed2f03f53286edac63f0451b688a41e3c27310af98c13e7a888782757",
+      "document_status": "draft",
+      "validation_mode": "draft",
+      "acceptance_eligible": false,
+      "release_gate_eligible": false,
+      "assumptions": [
+        "首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。"
+      ],
+      "open_items": [
+        "C07 核验 pytest runner、依赖、配置和目标执行节点。",
+        "试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。",
+        "用实际执行证据证明 out_043.yuv 由本次生成。"
+      ],
+      "source_test_cases_path": "test_cases.yaml",
+      "source_test_cases_sha256": "59fbbb2869e0824757875a16870269aaf8e28b764529160492ddf028be00ca78",
+      "source_document_status": "draft"
+    },
+    {
+      "format": "coverage_markdown",
+      "path": "coverage-matrix.md",
+      "sha256": "7846762fd5cd16a8ca61f4c09292b223e66debbfed24f8eacd41a8273b414c47",
+      "document_status": "draft",
+      "validation_mode": "draft",
+      "acceptance_eligible": false,
+      "release_gate_eligible": false,
+      "assumptions": [
+        "首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。"
+      ],
+      "open_items": [
+        "C07 核验 pytest runner、依赖、配置和目标执行节点。",
+        "试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。",
+        "用实际执行证据证明 out_043.yuv 由本次生成。"
+      ],
+      "source_test_cases_path": "test_cases.yaml",
+      "source_test_cases_sha256": "59fbbb2869e0824757875a16870269aaf8e28b764529160492ddf028be00ca78",
+      "source_document_status": "draft"
+    }
+  ],
+  "warnings": [],
+  "generated_at": "2026-11-20T03:40:30Z"
+}

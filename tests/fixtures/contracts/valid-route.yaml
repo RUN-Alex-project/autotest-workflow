@@ -1,0 +1,37 @@
+schema_version: "1.0"
+source_design_sha256: "4b85b3b65d5598ba2fc2ba6f7866c59d48d9eabdc4f52238df8d3abaf2e44cba"
+source_test_cases_sha256: "47d4af658d43b3644f95b20a2a7fc22f967371f4eb56232ab7315fd29899010d"
+source_probe_sha256: "710a323b0d63f204222973775e37a3fecd771383f4cfe92d0e61dd5962e1e6c4"
+adapter_registry_version: "1.0"
+source_document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+assumptions: []
+open_items: []
+cases:
+  - case_id: "TC-CONTRACT-001"
+    decision: "routed"
+    adapter_id: "pytest"
+    route_kind: "single"
+    route:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework: "pytest"
+      runner: "pytest"
+      dependency_mode: "real"
+      support_status: "ready"
+    routes_by_side: null
+    comparison: null
+    support_status: "ready"
+    evidence_refs: ["EV-0123456789ab"]
+    reason_codes: ["repository_evidence_ready"]
+    required_inputs: []
+    errors: []
+summary:
+  total: 1
+  routed: 1
+  capability_gap: 0
+  blocked: 0
+generated_at: "2026-11-18T00:00:00Z"

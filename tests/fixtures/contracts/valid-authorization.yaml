@@ -1,0 +1,16 @@
+schema_version: "1.0"
+authorization_id: "AUTH-20261118-CONTRACT-01"
+action: "device_execution"
+targets: ["device://contract-fixture"]
+granted_by: "CONTRACT-OWNER"
+granted_at: "2026-11-18T00:00:00Z"
+expires_at: "2099-01-01T00:00:00Z"
+scope:
+  max_level: "L3"
+  commands:
+    - ["python", "-m", "pytest", "tests/device", "-q"]
+  exclusions: ["burn", "formal_ci", "remote_push", "pull_request"]
+  release_approver: null
+reference: "contract-fixture-authorization"
+conditions:
+  - "Use only the named contract device"

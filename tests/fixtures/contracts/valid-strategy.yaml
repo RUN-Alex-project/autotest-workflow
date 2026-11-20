@@ -1,0 +1,39 @@
+strategy_interface:
+  schema_version: "1.1"
+  document_status: final
+  validation_mode: formal
+  acceptance_eligible: false
+  release_gate_eligible: false
+  project:
+    name: "contract-fixture"
+    type: "embedded"
+    requirement_baseline: "baseline-1"
+  scope:
+    in_scope:
+      - "Public CLI contracts"
+      - "Handoff schema compatibility"
+    out_of_scope:
+      - "Device execution"
+  quality_targets:
+    - target_id: "QT-001"
+      description: "All contract fixtures are deterministic"
+      metric: "invalid_fixture_count"
+      threshold: 0
+  automation_layers:
+    - layer: "unit"
+      ratio: 0.4
+    - layer: "contract"
+      ratio: 0.4
+    - layer: "integration"
+      ratio: 0.2
+  framework_candidates:
+    - framework: "pytest"
+      support_status: "ready"
+      reason: "The fixture ecosystem is Python"
+  quality_gates:
+    - gate_id: "GATE-CONTRACT"
+      condition: "All contract groups have zero unexpected failures"
+      blocking: true
+  risks: []
+  assumptions: []
+  open_items: []

@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:autotest-workflow:test:contract-case-registry:1.1",
+  "title": "Contract case registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "source_sha256",
+    "source_git_blob_sha1",
+    "approval_path",
+    "approval_sha256",
+    "approval_git_blob_sha1",
+    "precedence_sha256",
+    "precedence_git_blob_sha1",
+    "provenance",
+    "requirements",
+    "requirements_sha256",
+    "requirements_lock",
+    "requirements_lock_sha256",
+    "expectation_hashes",
+    "scope_groups",
+    "collect_inventory_sha256",
+    "execution_evidence_manifest_sha256",
+    "fixture_generators",
+    "fixture_generator_manifest_sha256",
+    "fixture_mutations_sha256",
+    "execution_observations_sha256",
+    "capture_metadata",
+    "capture_metadata_sha256",
+    "capture_fingerprint_sha256",
+    "capture_selection",
+    "capture_command",
+    "execution_bindings",
+    "counts",
+    "auxiliary",
+    "parents",
+    "variants",
+    "evidence_records"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.1"},
+    "source": {"type": "string"},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "working_tree_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_git_blob_sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "approval_path": {"type": "string"},
+    "approval_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "approval_git_blob_sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "precedence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "precedence_git_blob_sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_snapshot_commit",
+        "source_snapshot_resolved_commit",
+        "se_approval_commit",
+        "se_approval_resolved_commit",
+        "precedence_commit",
+        "precedence_resolved_commit",
+        "capture_base_commit",
+        "capture_base_resolved_commit"
+      ],
+      "properties": {
+        "source_snapshot_commit": {"$ref": "#/$defs/commit_id"},
+        "source_snapshot_resolved_commit": {"$ref": "#/$defs/commit_id"},
+        "se_approval_commit": {"$ref": "#/$defs/commit_id"},
+        "se_approval_resolved_commit": {"$ref": "#/$defs/commit_id"},
+        "precedence_commit": {"$ref": "#/$defs/commit_id"},
+        "precedence_resolved_commit": {"$ref": "#/$defs/commit_id"},
+        "capture_base_commit": {"$ref": "#/$defs/commit_id"},
+        "capture_base_resolved_commit": {"$ref": "#/$defs/commit_id"}
+      },
+      "additionalProperties": false
+    },
+    "requirements": {"type": "string"},
+    "requirements_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "requirements_lock": {"type": "string"},
+    "requirements_lock_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "expectation_hashes": {
+      "type": "object",
+      "required": ["algorithm", "parents", "variants"],
+      "properties": {
+        "algorithm": {"const": "sha256-canonical-json-1.0"},
+        "parents": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "variants": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "scope_groups": {"type": "array", "items": {"type": "string"}},
+    "collect_inventory_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "execution_evidence_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fixture_generators": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^tests/contracts/[^:]+::[A-Za-z_][A-Za-z0-9_]*$"
+      }
+    },
+    "fixture_generator_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fixture_mutations_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "execution_observations_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "capture_metadata": {"const": "capture-metadata.json"},
+    "capture_metadata_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "capture_fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "capture_selection": {"const": "tests/contracts"},
+    "capture_command": {
+      "type": "array",
+      "minItems": 7,
+      "items": {"type": "string"}
+    },
+    "execution_bindings": {
+      "type": "object",
+      "required": ["algorithm", "content_identity", "sha256", "cases"],
+      "properties": {
+        "algorithm": {"const": "sha256-canonical-json-1.0"},
+        "content_identity": {
+          "type": "object",
+          "required": [
+            "source_sha256",
+            "source_git_blob_sha1",
+            "approval_sha256",
+            "approval_git_blob_sha1",
+            "precedence_sha256",
+            "precedence_git_blob_sha1",
+            "expectation_hashes"
+          ],
+          "properties": {
+            "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "source_git_blob_sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "approval_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "approval_git_blob_sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "precedence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "precedence_git_blob_sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "expectation_hashes": {
+              "type": "object",
+              "required": ["algorithm", "parents", "variants"],
+              "properties": {
+                "algorithm": {"const": "sha256-canonical-json-1.0"},
+                "parents": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "variants": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "cases": {
+          "type": "array",
+          "minItems": 127,
+          "items": {"$ref": "#/$defs/case_binding"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "parents",
+        "variants",
+        "collected_nodes",
+        "behavior_evidence_nodes",
+        "auxiliary_nodes"
+      ],
+      "properties": {
+        "parents": {"type": "integer", "minimum": 127},
+        "variants": {"type": "integer", "minimum": 140},
+        "collected_nodes": {"type": "integer", "minimum": 241},
+        "behavior_evidence_nodes": {"type": "integer", "minimum": 234},
+        "auxiliary_nodes": {"type": "integer", "minimum": 7}
+      }
+    },
+    "auxiliary": {"type": "array", "minItems": 7},
+    "parents": {"type": "array", "minItems": 127},
+    "variants": {"type": "array", "minItems": 140},
+    "evidence_records": {"type": "array", "minItems": 241}
+  },
+  "$defs": {
+    "commit_id": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "fixture_descriptor": {
+      "type": "object",
+      "required": [
+        "source",
+        "path",
+        "generator",
+        "generator_ref",
+        "kind",
+        "template",
+        "structure",
+        "expected_sha256",
+        "link_target",
+        "content_assertions",
+        "mutation",
+        "assertion"
+      ],
+      "properties": {
+        "source": {"type": ["string", "null"]},
+        "path": {"type": "string", "minLength": 1},
+        "generator": {"enum": ["existing", "runtime"]},
+        "generator_ref": {
+          "type": "string",
+          "pattern": "^tests/contracts/[^:]+::[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "kind": {"enum": ["file", "directory", "symlink"]},
+        "template": {"type": ["string", "null"]},
+        "structure": {"type": ["string", "null"]},
+        "count": {"type": ["integer", "null"], "minimum": 1},
+        "expected_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "link_target": {"type": ["string", "null"]},
+        "content_assertions": {"type": "array"},
+        "mutation": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": [
+                "function",
+                "operations",
+                "final_sha256",
+                "final_sha256_policy"
+              ],
+              "properties": {
+                "function": {
+                  "const": "tests/contracts/fixture_runtime.py::apply_patch_operations"
+                },
+                "operations": {
+                  "type": "array",
+                  "items": {"type": "object"}
+                },
+                "final_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "final_sha256_policy": {
+                  "enum": ["fixed", "resolved_at_runtime"]
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "assertion": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["kind", "timing", "path"],
+              "properties": {
+                "kind": {"const": "path_exists"},
+                "timing": {"const": "before_cli"},
+                "path": {"type": "string"}
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "primary_call": {
+      "type": "object",
+      "required": [
+        "call_index",
+        "purpose",
+        "strict_source",
+        "argv_template"
+      ],
+      "properties": {
+        "call_index": {"const": 0},
+        "purpose": {"const": "primary"},
+        "strict_source": {"type": "boolean"},
+        "argv_template": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "observation_call": {
+      "type": "object",
+      "required": ["call_index", "purpose", "strict_source"],
+      "properties": {
+        "call_index": {
+          "oneOf": [
+            {"type": "integer", "minimum": 0},
+            {"const": "remaining"}
+          ]
+        },
+        "purpose": {"const": "observation"},
+        "strict_source": {"const": false},
+        "argv_template": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "binding_entry": {
+      "type": "object",
+      "required": [
+        "binding_id",
+        "test_node",
+        "observation_kind",
+        "target_callable",
+        "primary_observed",
+        "source_argv",
+        "source_fixtures",
+        "token_rewrites",
+        "additional_actual_args",
+        "actual_argv_template",
+        "actual_fixtures",
+        "fixture_generator",
+        "generated_fixture_assertions",
+        "expectation",
+        "actual_execution",
+        "call_sequence"
+      ],
+      "properties": {
+        "binding_id": {"type": "string", "minLength": 1},
+        "test_node": {"type": "string", "minLength": 1},
+        "observation_kind": {
+          "enum": ["public_cli", "internal_callable", "static_contract"]
+        },
+        "target_callable": {"type": ["string", "null"]},
+        "primary_observed": {"const": true},
+        "source_argv": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "source_fixtures": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "token_rewrites": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        },
+        "additional_actual_args": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "actual_argv_template": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "actual_fixtures": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/fixture_descriptor"}
+        },
+        "fixture_generator": {"type": "string"},
+        "generated_fixture_assertions": {
+          "type": "array",
+          "items": {"type": "object"}
+        },
+        "expectation": {"type": "object"},
+        "actual_execution": {"type": "object"},
+        "call_sequence": {
+          "type": "array",
+          "prefixItems": [{"$ref": "#/$defs/primary_call"}],
+          "items": {"$ref": "#/$defs/observation_call"},
+          "minItems": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "case_binding": {
+      "type": "object",
+      "required": [
+        "contract_case_id",
+        "group",
+        "source_fixtures",
+        "source_argv",
+        "expectation",
+        "direct_binding",
+        "variant_bindings"
+      ],
+      "properties": {
+        "contract_case_id": {"type": "string"},
+        "group": {"enum": ["COMMON", "SCHEMA", "VALIDATE", "NORMALIZE", "DRAFT"]},
+        "source_fixtures": {"type": "array", "items": {"type": "string"}},
+        "source_argv": {"type": "array", "items": {"type": "string"}},
+        "expectation": {"type": "object"},
+        "direct_binding": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/binding_entry"}
+          ]
+        },
+        "variant_bindings": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/binding_entry"}
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

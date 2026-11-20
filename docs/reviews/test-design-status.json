@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "review": "test_design",
+  "status": "approved",
+  "reviewer": "SE",
+  "detailed_design_review": "approved",
+  "developer_head": "1c22f56",
+  "integrated_head": "1c37b77",
+  "independent_review_rounds": 5,
+  "test_case_count": 418,
+  "acceptance_reference_count": 201,
+  "variant_count": 341,
+  "uncovered_acceptance_items": [],
+  "open_blockers": []
+}

@@ -1,0 +1,79 @@
+schema_version: "1.0"
+document_status: draft
+validation_mode: draft
+acceptance_eligible: false
+release_gate_eligible: false
+source_strategy_schema: "1.1"
+source_solution_schema: "1.1"
+project:
+  name: "contract-draft-fixture"
+  type: "embedded"
+  repository: null
+  requirement_baseline: "draft-baseline-1"
+requirement_traceability:
+  - requirement_id: "SR-DRAFT-001"
+    module: "contracts"
+    layer: "interface"
+    case_ids: ["TC-DRAFT-001"]
+coverage_matrix:
+  - module: "contracts"
+    layer: "interface"
+    target_object: "validate_handoff.py --allow-draft"
+    dimensions: ["state"]
+    case_ids: ["TC-DRAFT-001"]
+    exclusion_reason: null
+test_cases:
+  - id: "TC-DRAFT-001"
+    requirement_ids: ["SR-DRAFT-001"]
+    title: "Draft pilot callable accepts one complete test case"
+    module: "contracts"
+    layer: "interface"
+    priority: P1
+    target_object:
+      type: "cli"
+      identifier: "validate_handoff.py --allow-draft"
+    preconditions:
+      - "Draft pilot execution is explicitly authorized"
+    actions:
+      - "Invoke the consumer with --allow-draft"
+    success_criteria:
+      - "The consumer preserves draft context and returns a deterministic result"
+    test_data:
+      pilot: "contract-only"
+    cleanup: []
+    dimensions: ["state"]
+    routing:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework_hint: "pytest"
+      support_status: "unknown"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions:
+      - "The target runtime has not yet been provisioned"
+    traceability_exclusion_reason: null
+    input_order: 0
+artifacts:
+  - artifact_id: "ART-DRAFT-TEST-CASES"
+    type: "test_cases_yaml"
+    path: "draft-test-cases.yaml"
+    sha256: "8f2102a24ed00679600d06399d35a9db45443c40cfcdabc0f14b7d67f10b45f2"
+    source_test_cases_path: "draft-test-cases.yaml"
+    source_test_cases_sha256: "8f2102a24ed00679600d06399d35a9db45443c40cfcdabc0f14b7d67f10b45f2"
+    source_test_cases_semantic_sha256: "225d9d86ff7a509678b1a5f253cce4426f9ceb36d9007ec09f0e9e17578289e2"
+    document_status: draft
+    validation_mode: draft
+    acceptance_eligible: false
+    release_gate_eligible: false
+    assumptions:
+      - "The target runtime has not yet been provisioned"
+    open_items:
+      - "Replace the pilot runtime with final environment evidence"
+assumptions:
+  - "The target runtime has not yet been provisioned"
+conflicts: []
+open_items:
+  - "Replace the pilot runtime with final environment evidence"

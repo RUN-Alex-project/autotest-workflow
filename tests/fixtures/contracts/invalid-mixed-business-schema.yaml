@@ -1,0 +1,69 @@
+schema_version: "1.0"
+document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+source_strategy_schema: "1.1"
+source_solution_schema: "1.1"
+project:
+  name: "mixed-error-fixture"
+  type: "embedded"
+  repository: null
+  requirement_baseline: "baseline-mixed"
+requirement_traceability:
+  - requirement_id: "SR-MIXED-001"
+    module: "contracts"
+    layer: "interface"
+    case_ids: ["TC-MIXED-001"]
+coverage_matrix:
+  - module: "contracts"
+    layer: "interface"
+    target_object: "validate_handoff.py"
+    dimensions: ["error"]
+    case_ids: ["TC-MIXED-001"]
+    exclusion_reason: null
+test_cases:
+  - id: "TC-MIXED-001"
+    requirement_ids: ["SR-MIXED-001"]
+    title: "Mixed schema type error and missing business semantics"
+    module: "contracts"
+    layer: "interface"
+    priority: P0
+    target_object: "not-an-object"
+    preconditions:
+      - "The mixed-error fixture is loaded without mutation"
+    actions: "not-an-array"
+    success_criteria: []
+    test_data: {}
+    cleanup: []
+    dimensions: ["error"]
+    routing:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework_hint: "pytest"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions: []
+    traceability_exclusion_reason: null
+    input_order: 0
+artifacts:
+  - artifact_id: "ART-MIXED-TEST-CASES"
+    type: "test_cases_yaml"
+    path: "invalid-mixed-business-schema-test_cases.yaml"
+    sha256: "23a1fd59f02670cc63c9200234422a1ad3194a2ce6a3abe2981eecc7d70c3a83"
+    source_test_cases_path: "invalid-mixed-business-schema-test_cases.yaml"
+    source_test_cases_sha256: "23a1fd59f02670cc63c9200234422a1ad3194a2ce6a3abe2981eecc7d70c3a83"
+    source_test_cases_semantic_sha256: "8954e759536285dade82937cd7686367022e9ae075ffb52504c57acf9f54e76f"
+    document_status: final
+    validation_mode: formal
+    acceptance_eligible: false
+    release_gate_eligible: false
+    assumptions: []
+    open_items: []
+assumptions: []
+conflicts: []
+open_items: []

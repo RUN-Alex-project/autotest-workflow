@@ -1,0 +1,42 @@
+schema_version: "1.0"
+document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+assumptions: []
+open_items: []
+source_test_cases_path: "tests/fixtures/contracts/test_cases.yaml"
+source_test_cases_sha256: "47d4af658d43b3644f95b20a2a7fc22f967371f4eb56232ab7315fd29899010d"
+cases:
+  - id: "TC-CONTRACT-001"
+    requirement_ids: ["SR-CONTRACT-001"]
+    title: "Valid handoff contract is accepted and reports its source hash"
+    module: "contracts"
+    layer: "interface"
+    priority: P0
+    target_object:
+      type: "cli"
+      identifier: "validate_handoff.py"
+    preconditions:
+      - "The final design fixture and its test_cases source are unchanged"
+    actions:
+      - "Invoke validate_handoff.py with the final design fixture as one argv element"
+    success_criteria:
+      - "The command exits 0 and emits one cli_result JSON object"
+      - "The report is valid and both formal eligibility flags remain false"
+    test_data:
+      fixture_role: "positive-control"
+    cleanup: []
+    dimensions: ["normal"]
+    routing:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework_hint: "pytest"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions: []
+    input_order: 0

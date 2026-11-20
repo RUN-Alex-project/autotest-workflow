@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "document_status": "final",
+  "validation_mode": "formal",
+  "acceptance_eligible": false,
+  "release_gate_eligible": false,
+  "assumptions": [],
+  "open_items": [],
+  "source": {
+    "path": "tests/fixtures/contracts/case-semantic-source.yaml",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "semantic_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "document_status": "final",
+    "validation_mode": "formal",
+    "acceptance_eligible": false,
+    "release_gate_eligible": false,
+    "assumptions": [],
+    "open_items": [],
+    "source_test_cases_path": "tests/fixtures/contracts/test_cases.yaml",
+    "source_test_cases_sha256": "47d4af658d43b3644f95b20a2a7fc22f967371f4eb56232ab7315fd29899010d"
+  },
+  "candidate": {
+    "path": "tests/fixtures/contracts/case-semantic-candidate.yaml",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "semantic_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "document_status": "final",
+    "validation_mode": "formal",
+    "acceptance_eligible": false,
+    "release_gate_eligible": false,
+    "assumptions": [],
+    "open_items": [],
+    "source_test_cases_path": "tests/fixtures/contracts/test_cases.yaml",
+    "source_test_cases_sha256": "47d4af658d43b3644f95b20a2a7fc22f967371f4eb56232ab7315fd29899010d"
+  },
+  "equal": false,
+  "summary": {
+    "source_cases": 1,
+    "candidate_cases": 1,
+    "missing_in_source": 0,
+    "missing_in_candidate": 0,
+    "changed_cases": 2,
+    "added_fields": 0,
+    "removed_fields": 0
+  },
+  "cases": [
+    {
+      "case_id": "TC-CONTRACT-001",
+      "status": "changed",
+      "changed_fields": [
+        {
+          "path": 42,
+          "source_value": {
+            "display": "P0",
+            "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "truncated": false,
+            "redacted": false
+          },
+          "candidate_value": {
+            "display": "P2",
+            "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+            "truncated": false,
+            "redacted": false
+          }
+        }
+      ],
+      "added_fields": [],
+      "removed_fields": []
+    }
+  ],
+  "errors": []
+}

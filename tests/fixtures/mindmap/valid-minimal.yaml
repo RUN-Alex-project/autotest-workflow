@@ -1,0 +1,170 @@
+schema_version: "1.0"
+document_status: draft
+validation_mode: draft
+acceptance_eligible: false
+release_gate_eligible: false
+source_strategy_schema: "1.1"
+source_solution_schema: "1.1"
+project:
+  name: "mindmap-e2e"
+  type: "embedded"
+  repository: null
+  requirement_baseline: "mindmap-baseline"
+requirement_traceability:
+  - requirement_id: "SR-MIND-001"
+    module: "mindmap"
+    layer: "interface"
+    case_ids: ["TC-MIND-001"]
+  - requirement_id: "SR-MIND-002"
+    module: "security"
+    layer: "browser"
+    case_ids: ["TC-MIND-002"]
+  - requirement_id: "SR-MIND-003"
+    module: "mindmap"
+    layer: "browser"
+    case_ids: ["TC-MIND-003"]
+coverage_matrix:
+  - module: "mindmap"
+    layer: "interface"
+    target_object: "test_cases.xmind"
+    dimensions: ["normal", "state"]
+    case_ids: ["TC-MIND-001"]
+    exclusion_reason: null
+  - module: "security"
+    layer: "browser"
+    target_object: "test_cases.html"
+    dimensions: ["security"]
+    case_ids: ["TC-MIND-002"]
+    exclusion_reason: null
+  - module: "mindmap"
+    layer: "browser"
+    target_object: "test_cases.html"
+    dimensions: ["accessibility"]
+    case_ids: ["TC-MIND-003"]
+    exclusion_reason: null
+test_cases:
+  - id: "TC-MIND-001"
+    requirement_ids: ["SR-MIND-001"]
+    title: "Collapse, search, and inspect a normal case"
+    module: "mindmap"
+    layer: "interface"
+    priority: P0
+    target_object:
+      type: "cli"
+      identifier: "scripts/render_mindmap.py"
+    preconditions:
+      - "A draft design and its frozen test case source are available"
+    actions:
+      - "Render both XMind projections and the single-file HTML"
+      - "Read the projection and select this case in the browser"
+    success_criteria:
+      - "The round trip preserves every machine field"
+      - "The browser detail shows the full case without a network request"
+    test_data:
+      fixture_role: "normal"
+    cleanup: []
+    dimensions: ["normal", "state"]
+    routing:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework_hint: "pytest"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions: []
+    traceability_exclusion_reason: null
+    input_order: 1
+  - id: "TC-MIND-002"
+    requirement_ids: ["SR-MIND-002"]
+    title: "Render </script><script>window.__mindmapXss=1</script> as text"
+    module: "security"
+    layer: "browser"
+    priority: P1
+    target_object:
+      type: "html"
+      identifier: "#mindmap-root"
+    preconditions:
+      - "The HTML data block contains hostile business text"
+    actions:
+      - "Open </script><script>window.__mindmapXss=1</script> in the browser"
+      - "Select the case containing <img src=x onerror=alert(1)> and u2028=\u2028"
+      - "Exercise text rendering with u2029=\u2029 and ampersand=&"
+    success_criteria:
+      - "The hostile strings appear as visible text and never execute"
+      - "No alert, script mutation, or external request occurs"
+    test_data:
+      fixture_role: "hostile-text"
+      raw_payload: "</script><script>window.__mindmapXss=1</script>"
+    cleanup: []
+    dimensions: ["security"]
+    routing:
+      test_surface: "html"
+      execution_target: "host"
+      runtime: "browser"
+      framework_hint: "playwright"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions: []
+    traceability_exclusion_reason: null
+    input_order: 0
+  - id: "TC-MIND-003"
+    requirement_ids: ["SR-MIND-003"]
+    title: "Keyboard search and responsive detail remain accessible"
+    module: "mindmap"
+    layer: "browser"
+    priority: P2
+    target_object:
+      type: "html"
+      identifier: "search and case detail"
+    preconditions:
+      - "The HTML projection is loaded at desktop and mobile widths"
+    actions:
+      - "Press slash, search for a case ID, and focus the result"
+      - "Open the detail and use the visible collapse control"
+    success_criteria:
+      - "Controls have accessible names and text does not overlap"
+      - "The page has no horizontal overflow at the tested viewport"
+    test_data:
+      fixture_role: "accessibility"
+    cleanup: []
+    dimensions: ["accessibility"]
+    routing:
+      test_surface: "html"
+      execution_target: "host"
+      runtime: "browser"
+      framework_hint: "playwright"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions: []
+    traceability_exclusion_reason: null
+    input_order: 2
+artifacts:
+  - artifact_id: "ART-MIND-TEST-CASES"
+    type: "test_cases_yaml"
+    path: "test_cases.yaml"
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    source_test_cases_path: "test_cases.yaml"
+    source_test_cases_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    source_test_cases_semantic_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    document_status: draft
+    validation_mode: draft
+    acceptance_eligible: false
+    release_gate_eligible: false
+    assumptions:
+      - "Draft fixture remains under review"
+    open_items:
+      - "Browser verification requires the production renderer"
+assumptions:
+  - "Draft fixture remains under review"
+conflicts: []
+open_items:
+  - "Browser verification requires the production renderer"

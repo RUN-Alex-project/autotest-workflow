@@ -1,0 +1,13 @@
+schema_version: "1.0"
+repair_id: "REPAIR-CONTRACT-001"
+run_id: "RUN-20261118T000000Z-contract-fixture-01234567"
+repairs:
+  - error_id: "ERR-TEST-REPOSITORY_PROBE-global-01234567"
+    retry_count: 0
+    max_retries: 2
+    reason: "The repository probe timed out"
+    required_action: "Restore repository read access and rerun the probe"
+    resolved: false
+    evidence_path: null
+    resolved_at: null
+assumptions: []

@@ -1,0 +1,118 @@
+schema_version: '1.0'
+document_status: draft
+validation_mode: draft
+acceptance_eligible: false
+release_gate_eligible: false
+source_strategy_schema: '1.1'
+source_solution_schema: '1.1'
+source_strategy_sha256: 8539d5b84c45bef6a77d878f014180fb7ea20384556a26026a1a53e8400e505b
+source_solution_sha256: 045cfb6629c7332689a5a6a5998ea2afed50d39bf2870b4e5febcf00d55936fc
+project:
+  name: H.264 Baseline 软解码试点
+  type: embedded
+  repository: test-cases-ai-light
+  repository_revision: 39d3555490698cf3c43e8dc67d54e31743d6036a
+  requirement_baseline: SPC003B010 / 5.30 Beta / SR008_AR003
+requirement_traceability:
+- requirement_id: HiAIoT_SolutionV100R001C00_SR_008
+  module: 屏显 H.264 解码
+  layer: scenario
+  case_ids:
+  - TC_GUI_043
+- requirement_id: SR008_AR003
+  module: 屏显 H.264 解码
+  layer: scenario
+  case_ids:
+  - TC_GUI_043
+coverage_matrix:
+- module: 屏显 H.264 解码
+  layer: scenario
+  target_object: sample_tinyh264_dec
+  dimensions:
+  - normal
+  - boundary
+  - data_integrity
+  - configuration
+  case_ids:
+  - TC_GUI_043
+  exclusion_reason: null
+test_cases:
+- id: TC_GUI_043
+  requirement_ids:
+  - HiAIoT_SolutionV100R001C00_SR_008
+  - SR008_AR003
+  title: 轻量样例解码指定 Baseline 码流并生成非空 YUV
+  module: 屏显 H.264 解码
+  layer: scenario
+  priority: P0
+  target_object:
+    type: cli
+    identifier: sample_tinyh264_dec
+  preconditions:
+  - 固定目标仓提交、固件 Build ID、二进制与素材哈希。
+  - CV610 Shell、串口与可读 NFS 就绪，执行会话独占板卡和串口。
+  - 实际工作目录可写、空间充足，样例、素材可访问。
+  actions:
+  - 核对设备与构建，清空串口缓冲，完成 NFS 与样例准备。
+  - 确认实际工作目录中的 out_043.yuv 已清除。
+  - 执行样例，将固定 Baseline 码流解码到 out_043.yuv 并等待 T043 结束标记。
+  - 记录本次 YUV 大小，归档日志和本次证据。
+  success_criteria:
+  - 准备阶段返回 SETUP_EXIT:0，运行证据记录目标板、样例与素材。
+  - 执行前确认 out_043.yuv 不存在。
+  - 配置超时内返回 T043_EXIT:0 和 T043_YUV:OK。
+  - 本次输出文件大小大于 0，证据与当次运行绑定。
+  test_data:
+    repository_revision: 39d3555490698cf3c43e8dc67d54e31743d6036a
+    node_id: cases_pytest/test_h264_decode.py::TestH264DecodeSample1::test_01_baseline_decode_ok
+    input_bitstream: FourPeople_1280x720_60_320x240_30fps_baseline.h264
+    output_file: out_043.yuv
+    default_work_dir: /tmp
+    default_decode_timeout_seconds: 60
+  cleanup:
+  - 保留 JUnit、串口原始片段和当次产物状态。
+  - 使用现有 device_reset fixture 恢复板卡，确认结果后释放设备。
+  dimensions:
+  - normal
+  - boundary
+  - data_integrity
+  - configuration
+  routing:
+    test_surface: scenario
+    execution_target: device
+    runtime: embedded_linux
+    framework_hint: pytest
+    support_status: unknown
+    resolution_source: declared
+    requires_probe: true
+  automation_status: automatable
+  required_verification_level: L3
+  automation_blockers: []
+  assumptions: []
+  traceability_exclusion_reason: null
+  input_order: 1
+artifacts:
+- artifact_id: ART-H264-TEST-CASES
+  type: test_cases_yaml
+  path: test_cases.yaml
+  sha256: 59fbbb2869e0824757875a16870269aaf8e28b764529160492ddf028be00ca78
+  source_test_cases_path: test_cases.yaml
+  source_test_cases_sha256: 59fbbb2869e0824757875a16870269aaf8e28b764529160492ddf028be00ca78
+  source_test_cases_semantic_sha256: e2c1e0fb2ca4bd036faafe950a7898d8f0baff6817dfc832abd34e6c4716e8d4
+  document_status: draft
+  validation_mode: draft
+  acceptance_eligible: false
+  release_gate_eligible: false
+  assumptions:
+  - 首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。
+  open_items:
+  - C07 核验 pytest runner、依赖、配置和目标执行节点。
+  - 试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。
+  - 用实际执行证据证明 out_043.yuv 由本次生成。
+assumptions:
+- 首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。
+conflicts: []
+open_items:
+- C07 核验 pytest runner、依赖、配置和目标执行节点。
+- 试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。
+- 用实际执行证据证明 out_043.yuv 由本次生成。

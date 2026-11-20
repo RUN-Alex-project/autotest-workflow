@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "result_id": "VR-000000000000000000000003",
+  "case_id": "TC-CONTRACT-001",
+  "contract_id": "CTR-CONTRACT",
+  "vector_id": "VEC-CONTRACT-001",
+  "side": "native",
+  "level": "L1",
+  "attempt": 1,
+  "verdict": "test_failed",
+  "failure_class": "assertion_error",
+  "reason_code": "assertion_error",
+  "command": {
+    "argv": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/contracts",
+      "-q"
+    ],
+    "cwd": ".",
+    "timeout_seconds": 300
+  },
+  "exit_code": 1,
+  "started_at": "2026-11-18T00:00:00Z",
+  "finished_at": "2026-11-18T00:00:01Z",
+  "evidence_paths": [
+    "evidence/results/VR-0123456789abcdef01234567.json"
+  ],
+  "source_revision": "1c37b77",
+  "environment_fingerprint": "windows-contract-python-3.14",
+  "expected": "The contract command exits 0",
+  "observed": "Fixture classified as test_failed"
+}

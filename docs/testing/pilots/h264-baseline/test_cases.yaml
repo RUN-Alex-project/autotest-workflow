@@ -1,0 +1,60 @@
+schema_version: "1.0"
+document_status: draft
+validation_mode: draft
+acceptance_eligible: false
+release_gate_eligible: false
+assumptions:
+  - "首轮业务覆盖分母固定为一条 AR 和一个 P0 试点用例。"
+open_items:
+  - "C07 核验 pytest runner、依赖、配置和目标执行节点。"
+  - "试跑前冻结板卡、构建 ID、样例与码流哈希、串口和 NFS 配置。"
+  - "用实际执行证据证明 out_043.yuv 由本次生成。"
+test_cases:
+  - id: TC_GUI_043
+    requirement_ids: ["HiAIoT_SolutionV100R001C00_SR_008", "SR008_AR003"]
+    title: "轻量样例解码指定 Baseline 码流并生成非空 YUV"
+    module: "屏显 H.264 解码"
+    layer: scenario
+    priority: P0
+    target_object:
+      type: cli
+      identifier: sample_tinyh264_dec
+    preconditions:
+      - "固定目标仓提交、固件 Build ID、二进制与素材哈希。"
+      - "CV610 Shell、串口与可读 NFS 就绪，执行会话独占板卡和串口。"
+      - "实际工作目录可写、空间充足，样例、素材可访问。"
+    actions:
+      - "核对设备与构建，清空串口缓冲，完成 NFS 与样例准备。"
+      - "确认实际工作目录中的 out_043.yuv 已清除。"
+      - "执行样例，将固定 Baseline 码流解码到 out_043.yuv 并等待 T043 结束标记。"
+      - "记录本次 YUV 大小，归档日志和本次证据。"
+    success_criteria:
+      - "准备阶段返回 SETUP_EXIT:0，运行证据记录目标板、样例与素材。"
+      - "执行前确认 out_043.yuv 不存在。"
+      - "配置超时内返回 T043_EXIT:0 和 T043_YUV:OK。"
+      - "本次输出文件大小大于 0，证据与当次运行绑定。"
+    test_data:
+      repository_revision: "39d3555490698cf3c43e8dc67d54e31743d6036a"
+      node_id: "cases_pytest/test_h264_decode.py::TestH264DecodeSample1::test_01_baseline_decode_ok"
+      input_bitstream: "FourPeople_1280x720_60_320x240_30fps_baseline.h264"
+      output_file: out_043.yuv
+      default_work_dir: /tmp
+      default_decode_timeout_seconds: 60
+    cleanup:
+      - "保留 JUnit、串口原始片段和当次产物状态。"
+      - "使用现有 device_reset fixture 恢复板卡，确认结果后释放设备。"
+    dimensions: [normal, boundary, data_integrity, configuration]
+    routing:
+      test_surface: scenario
+      execution_target: device
+      runtime: embedded_linux
+      framework_hint: pytest
+      support_status: unknown
+      resolution_source: declared
+      requires_probe: true
+    automation_status: automatable
+    required_verification_level: L3
+    automation_blockers: []
+    assumptions: []
+    traceability_exclusion_reason: null
+    input_order: 1

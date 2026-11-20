@@ -1,0 +1,72 @@
+schema_version: "1.0"
+document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+source_strategy_schema: "1.1"
+source_solution_schema: "1.1"
+project:
+  name: "contract-blocker-fixture"
+  type: "embedded"
+  repository: null
+  requirement_baseline: "baseline-blocker"
+requirement_traceability:
+  - requirement_id: "SR-CONTRACT-BLOCKER"
+    module: "contracts"
+    layer: "interface"
+    case_ids: ["TC-MISSING-SUCCESS-001"]
+coverage_matrix:
+  - module: "contracts"
+    layer: "interface"
+    target_object: "validate_handoff.py"
+    dimensions: ["error"]
+    case_ids: ["TC-MISSING-SUCCESS-001"]
+    exclusion_reason: null
+test_cases:
+  - id: "TC-MISSING-SUCCESS-001"
+    requirement_ids: ["SR-CONTRACT-BLOCKER"]
+    title: "Case with no observable success criterion"
+    module: "contracts"
+    layer: "interface"
+    priority: P0
+    target_object:
+      type: "cli"
+      identifier: "validate_handoff.py"
+    preconditions:
+      - "The fixture has already been generated"
+    actions:
+      - "Invoke validate_handoff.py with this fixture"
+    success_criteria: []
+    test_data: {}
+    cleanup: []
+    dimensions: ["error"]
+    routing:
+      test_surface: "cli"
+      execution_target: "host"
+      runtime: "generic"
+      framework_hint: "pytest"
+      support_status: "ready"
+      resolution_source: "declared"
+    automation_status: "automatable"
+    required_verification_level: "L1"
+    automation_blockers: []
+    assumptions: []
+    traceability_exclusion_reason: null
+    input_order: 0
+artifacts:
+  - artifact_id: "ART-MISSING-SUCCESS-TEST-CASES"
+    type: "test_cases_yaml"
+    path: "invalid-missing-success-test_cases.yaml"
+    sha256: "6d2e93b5c72f2ffef4f9560f60440f38911f9681b0545567645d4e684bb79860"
+    source_test_cases_path: "invalid-missing-success-test_cases.yaml"
+    source_test_cases_sha256: "6d2e93b5c72f2ffef4f9560f60440f38911f9681b0545567645d4e684bb79860"
+    source_test_cases_semantic_sha256: "8779422f4077e8069402537e621a36585b28126641b994f229442096fef4cf04"
+    document_status: final
+    validation_mode: formal
+    acceptance_eligible: false
+    release_gate_eligible: false
+    assumptions: []
+    open_items: []
+assumptions: []
+conflicts: []
+open_items: []

@@ -1,0 +1,19 @@
+schema_version: "1.0"
+contract_id: "CTR-CONTRACT"
+vector_id: "VEC-CONTRACT-001"
+normalizer_version: "1.0"
+required_sides: ["js", "native"]
+input:
+  name: "contract-fixture"
+  values: [1, 2, 3]
+expected:
+  outcome: "same_semantic_result"
+semantic_fields: ["outcome", "values"]
+side_results:
+  js:
+    outcome: "same_semantic_result"
+    values: [1, 2, 3]
+  native:
+    outcome: "same_semantic_result"
+    values: [1, 2, 3]
+assumptions: []

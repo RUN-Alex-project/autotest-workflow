@@ -1,0 +1,225 @@
+schema_version: "1.0"
+run_id: "RUN-20261118T000000Z-contract-fixture-01234567"
+mode: "design"
+status: "in_progress"
+document_status: final
+validation_mode: formal
+acceptance_eligible: false
+release_gate_eligible: false
+project:
+  name: "contract-fixture"
+  type: "embedded"
+  requirement_baseline: "baseline-1"
+  repository_candidates: []
+  selected_repository: null
+source_control:
+  revision: "1c37b77"
+  captured_at: "2026-11-18T00:00:00Z"
+  dirty: true
+summary:
+  current_stage: "INTAKE"
+  resume_from: null
+  validation_mode: "formal"
+  acceptance_eligible: false
+  release_gate_eligible: false
+  eligibility_gate:
+    acceptance_eligible: false
+    release_gate_eligible: false
+    acceptance_matrix_artifact_id: null
+    acceptance_matrix_source_path: null
+    acceptance_matrix_run_path: null
+    acceptance_matrix_source_sha256: null
+    acceptance_matrix_run_sha256: null
+    verification_report_artifact_id: null
+    verification_report_sha256: null
+    test_review_id: null
+    se_review_evidence_artifact_id: null
+    se_review_evidence_source_path: null
+    se_review_evidence_run_path: null
+    se_review_evidence_source_sha256: null
+    se_review_evidence_run_sha256: null
+    se_review_id: null
+    release_authorization_artifact_id: null
+    release_authorization_source_path: null
+    release_authorization_run_path: null
+    release_authorization_source_sha256: null
+    release_authorization_run_sha256: null
+    release_approver: null
+    acceptance_blocking_reasons: ["formal_gate_not_evaluated"]
+    release_blocking_reasons:
+      - "acceptance_not_eligible"
+      - "release_authorization_missing"
+  stage_counts:
+    pending: 11
+    in_progress: 1
+    blocked: 0
+    ready_for_review: 0
+    approved: 0
+    failed: 0
+    completed: 0
+    skipped: 0
+source_files:
+  - source_id: "SRC-INTAKE"
+    path: "tests/fixtures/contracts/valid-intake.yaml"
+    file_sha256: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    read_status: "readable"
+    captured_at: "2026-11-18T00:00:00Z"
+stages:
+  - name: "INTAKE"
+    status: "in_progress"
+    attempt: 1
+    actor: "TEST-AGENT"
+    started_at: "2026-11-18T00:00:00Z"
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: "Contract fixture intake is active"
+    history:
+      - at: "2026-11-18T00:00:00Z"
+        actor: "TEST-AGENT"
+        from: "pending"
+        to: "in_progress"
+        input_hash: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        output_hash: null
+        message: "Start intake"
+  - name: "STRATEGY"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "SOLUTION"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "CASE_DESIGN"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "DESIGN_REVIEW"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "REPOSITORY_PROBE"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "ROUTE_REVIEW"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "IMPLEMENTATION"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "IMPLEMENTATION_REVIEW"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "VERIFICATION"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "TEST_REVIEW"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+  - name: "DELIVERY"
+    status: "pending"
+    attempt: 0
+    actor: null
+    started_at: null
+    finished_at: null
+    input_hashes: []
+    output_hashes: []
+    message: null
+    history: []
+reviews: []
+agents:
+  - role: "SE"
+    agent_id: "SE-CONTRACT-AGENT"
+    model_request: "test-agent"
+    reasoning_effort: "max"
+    task_ref: "contract-fixture"
+    write_scope: ["docs/reviews/"]
+    spawned_at: "2026-11-18T00:00:00Z"
+artifacts:
+  - artifact_id: "ART-ACCEPTANCE-MATRIX"
+    type: "acceptance_matrix"
+    source_path: "docs/testing/acceptance-matrix-RUN-20261118T000000Z-contract-fixture-01234567.json"
+    path: "evidence/acceptance-matrix.json"
+    sha256: "a291711eec18612318ae00768237a1cbfecb7d9cb2275841b7addf3b773d196f"
+    source_sha256: "a291711eec18612318ae00768237a1cbfecb7d9cb2275841b7addf3b773d196f"
+    semantic_sha256: "ea2e7dece74d7fce12480c74206f26ae685863007fd198004a8639bb3487ffd7"
+    source_stage: "TEST_REVIEW"
+    status: "active"
+    supersedes: null
+    source_test_cases_path: "tests/fixtures/contracts/test_cases.yaml"
+    source_test_cases_sha256: "47d4af658d43b3644f95b20a2a7fc22f967371f4eb56232ab7315fd29899010d"
+    document_status: "final"
+    validation_mode: "formal"
+    acceptance_eligible: false
+    release_gate_eligible: false
+    assumptions: []
+    open_items: []
+errors: []
+created_at: "2026-11-18T00:00:00Z"
+updated_at: "2026-11-18T00:00:00Z"
