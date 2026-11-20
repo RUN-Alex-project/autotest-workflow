@@ -1,0 +1,16 @@
+morse.py
+  h_4e82796433fd68 1,4-6,8-11,14-16,18-21,24,26-27,29-31,34-47,50
+ttlcache.py
+  h_4e82796433fd68 1-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "46729bc1ce037439c08db72b3bee25a078632b89",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
