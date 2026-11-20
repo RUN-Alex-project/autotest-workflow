@@ -1,0 +1,19 @@
+README.md
+  s_8a15b51a3da8a3::t_c7278d53159600 5-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5ac688b1d65b24f2142783fddb39231a7669ce9e",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/dashscope/kimi-k3.1-pro"
+      },
+      "human_author": "jiang0519 <jiang0519@users.noreply.github.com>"
+    }
+  }
+}
