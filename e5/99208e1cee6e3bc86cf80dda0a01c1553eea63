@@ -1,0 +1,57 @@
+autotest_workflow/adapters/cpptestlite_adapter.py
+  s_8a15b51a3da8a3::t_2fcdd577e9027e 1-2351
+autotest_workflow/adapters/gtest_adapter.py
+  s_8a15b51a3da8a3::t_c73e52025750ce 1-2522
+autotest_workflow/adapters/uitest_adapter.py
+  s_8a15b51a3da8a3::t_5652027b090f24 1-2716
+autotest_workflow/probe/repository.py
+  s_8a15b51a3da8a3::t_cb845315daf4a1 28,174-182,289-291,981-982,991,1177-1180,1182-1198,1490,1497-1528,1530-1552,1554-1571,1573-1585,1753-1786,1789-1793,1796,1799-1800,1802-1808,1812,1815-1880,1882,1885-1904,1909,2427-2428,2432-2437,2450-2451,2457,2469-2471,2476-2493,2496-2499,2755,2764-2811,2880,2899,2906-2925
+docs/architecture/2026-11-21-c10-c12-second-review-fix.md
+  s_8a15b51a3da8a3::t_0a584713cb30f1 1-299
+docs/architecture/2026-11-21-c10-gtest-host-design.md
+  s_8a15b51a3da8a3::t_c7b5df32270864 1-159
+docs/architecture/2026-11-21-c11-device-adapters-design.md
+  s_8a15b51a3da8a3::t_83f45bd619b41d 1-258
+docs/architecture/2026-11-21-c12-uitest-design.md
+  s_8a15b51a3da8a3::t_c589fd3aae8d22 1-226
+docs/hi-super-dev/plans/2026-11-21-c10-c12-adapter-group.md
+  s_8a15b51a3da8a3::t_e3977cccf538ca 1-94
+docs/testing/2026-11-21-c10-c12-adapter-verification.md
+  s_8a15b51a3da8a3::t_a4310589c46be3 1-128
+docs/testing/2026-11-21-c10-c12-final-five-tests.md
+  s_8a15b51a3da8a3::t_d01ae91b45722b 1-241
+docs/testing/2026-11-21-c10-c12-final-review-tests.md
+  s_8a15b51a3da8a3::t_29ef1c09e396f4 1-186
+docs/testing/2026-11-21-c10-c12-independent-tests.md
+  s_8a15b51a3da8a3::t_e873635afb2543 1-177
+docs/testing/2026-11-21-c10-c12-review-fix-tests.md
+  s_8a15b51a3da8a3::t_e7cfb659a85e4f 1-163
+docs/testing/2026-11-21-c10-c12-second-review-tests.md
+  s_8a15b51a3da8a3::t_a0cc3a6b526e08 1-208
+docs/testing/pilots/ui-baseline/README.md
+  s_8a15b51a3da8a3::t_4328e15019e8b5 1-83
+tests/adapters/test_cpptestlite_adapter.py
+  s_8a15b51a3da8a3::t_f39dc1096b342d 1-2055
+tests/adapters/test_gtest_adapter.py
+  s_8a15b51a3da8a3::t_95aea254e700e6 1-2444
+tests/adapters/test_uitest_adapter.py
+  s_8a15b51a3da8a3::t_dcec0f483d0250 1-2415
+tests/integration/test_c10_c12_probe_adapter.py
+  s_8a15b51a3da8a3::t_2d17fb8dece498 1-797
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e599208e1cee6e3bc86cf80dda0a01c1553eea63",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/baidu/kimi-k3.1-pro"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
