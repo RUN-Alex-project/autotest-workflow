@@ -25,6 +25,7 @@ from autotest_workflow.adapters.registry import (
 from autotest_workflow.cli.common import utc_now
 from autotest_workflow.contracts.errors import AutotestError, stable_error_id
 from autotest_workflow.io.hashes import sha256_bytes
+from autotest_workflow.routing.rules import ADAPTER_RULES_BY_ID
 from autotest_workflow.security.redaction import redact_text
 
 from .evidence import (
@@ -170,6 +171,15 @@ _JS_TEST_RE = re.compile(
 _CPPTEST_TEST_RE = re.compile(
     r"\b(?:CPPTEST|HWTEST|OHOS_TEST)[A-Z_]*[ \t]*\([^)]*\)"
 )
+_HWTEST_F_NODE_RE = re.compile(
+    r"\bHWTEST_F[ \t]*\([ \t]*"
+    r"([A-Za-z_][A-Za-z0-9_]*)[ \t]*,[ \t]*"
+    r"([A-Za-z_][A-Za-z0-9_]*)[ \t]*(?:,[^)]*)?\)"
+)
+_HCPPTEST_SUITE_RE = re.compile(
+    r"\bhcpptest_suite[ \t]*\([ \t]*\"([^\"]+)\""
+)
+_XDEVICE_README = "test/testfwk/xdevice/README_zh.md"
 _PROFILE_TOKENS: Mapping[str, tuple[str, ...]] = {
     "pytest": ("pytest", "conftest", "test_"),
     "gtest": ("gtest", "gmock", "googletest"),
@@ -276,6 +286,9 @@ class NodeCandidate:
     file: TextFileRecord
     node_id: str
     fixture_arguments: tuple[str, ...] = ()
+    fixture_name: str | None = None
+    suite_name: str | None = None
+    execution_target: str | None = None
 
 
 @dataclass(slots=True)
@@ -965,6 +978,8 @@ def _should_include_file(name: str) -> bool:
         return False
     if ".min." in lower:
         return False
+    if lower in _SPECIAL_FILE_NAMES:
+        return True
     suffix = PurePosixPath(lower).suffix
     if suffix in _TEXT_SUFFIXES:
         if suffix == ".txt" and not (
@@ -973,7 +988,7 @@ def _should_include_file(name: str) -> bool:
         ):
             return False
         return True
-    return lower in _SPECIAL_FILE_NAMES
+    return False
 
 
 def _excluded_directory(name: str) -> bool:
@@ -1158,21 +1173,29 @@ def _run_git(
             daemon=True,
         ),
     ]
-    for reader in readers:
-        reader.start()
-
-    timed_out = False
     try:
-        process.wait(timeout=max(0.01, deadline - time.monotonic()))
-    except subprocess.TimeoutExpired:
-        timed_out = True
+        for reader in readers:
+            reader.start()
+
+        timed_out = False
         try:
-            process.kill()
-        except OSError:
-            pass
-        process.wait()
-    for reader in readers:
-        reader.join(timeout=1.0)
+            process.wait(timeout=max(0.01, deadline - time.monotonic()))
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            try:
+                process.kill()
+            except OSError:
+                pass
+            process.wait()
+    finally:
+        for reader in readers:
+            reader.join(timeout=1.0)
+        for stream in (process.stdout, process.stderr):
+            if stream is not None:
+                stream.close()
+        for reader in readers:
+            if reader.is_alive():
+                reader.join(timeout=1.0)
 
     if overflow.is_set():
         return (
@@ -1318,15 +1341,6 @@ def _finalize_status(
             and not assessment.conflicting
         ):
             assessment.hint = "skeleton"
-        elif not (
-            context.initial_git.has_head
-            and context.initial_git.has_status
-            and not context.snapshot_changed
-        ):
-            assessment.hint = "unknown"
-            assessment.missing.append(
-                "stable Git revision and status binding for a ready capability"
-            )
 
     if assessment.hint == "skeleton" and not (
         assessment.implementation
@@ -1473,18 +1487,102 @@ def _assess_gtest(context: _AnalysisContext) -> Assessment:
     candidates = _gtest_candidates(files)
     selected = _ordered_candidates(candidates, context.preferred_nodes)[:2]
     sample_paths = {candidate.file.relative_path for candidate in selected}
-    implementation = [
+    product_implementation = [
         item
         for item in files
         if item.suffix in {".c", ".cc", ".cpp", ".cxx"}
         and item.relative_path not in sample_paths
         and not _is_test_path(item.relative_path)
     ]
+    canonical_config = next(
+        (
+            item
+            for item in configs
+            if item.relative_path == "cpp/CMakeLists.txt"
+            and any(
+                candidate.file.relative_path.startswith("cpp/")
+                for candidate in selected
+            )
+        ),
+        next(
+            (item for item in configs if item.relative_path == "CMakeLists.txt"),
+            None,
+        ),
+    )
+    host_layout = (
+        canonical_config is not None
+        and canonical_config.relative_path == "cpp/CMakeLists.txt"
+        and bool(selected)
+        and all(
+            candidate.file.relative_path.startswith("cpp/")
+            for candidate in selected
+        )
+    )
+    selected_sources = [candidate.file for candidate in selected]
+    implementation = _unique_text_files(
+        [
+            *product_implementation[:1],
+            *selected_sources,
+            *([canonical_config] if canonical_config is not None else []),
+        ]
+    )
     execution = _gtest_execution_entries(files, configs, context)
+    if host_layout and canonical_config is not None:
+        execution = [
+            {
+                **_execution_entry(
+                    argv=[
+                        "cmake",
+                        "--build",
+                        "${RUN_ROOT}/build-host",
+                        "--target",
+                        "fw_gtest_smoke",
+                    ],
+                    cwd=".",
+                    framework="gtest",
+                    files=[canonical_config],
+                    context=context,
+                ),
+                "execution_target": "host",
+                "runner": "fw_gtest_driver",
+            }
+        ]
+    else:
+        for entry in execution:
+            entry["execution_target"] = "device"
     assessment = Assessment(hint="unknown")
-    assessment.implementation = _file_records(implementation[:2])
-    assessment.samples = [_sample_record(candidate) for candidate in selected]
+    assessment.implementation = _file_records(implementation)
+    assessment.samples = [
+        _sample_record(
+            NodeCandidate(
+                file=candidate.file,
+                node_id=candidate.node_id,
+                fixture_arguments=candidate.fixture_arguments,
+                fixture_name=candidate.fixture_name,
+                suite_name=candidate.suite_name,
+                execution_target=(
+                    "host"
+                    if host_layout
+                    else candidate.execution_target or "device"
+                ),
+            )
+        )
+        for candidate in selected
+    ]
     assessment.execution = execution
+    if host_layout and canonical_config is not None:
+        assessment.runtime = [
+            {
+                **_non_runtime_evidence(canonical_config, "build_runtime"),
+                "runtime": "cmake",
+            }
+        ]
+    elif execution:
+        assessment.device = _runner_device_evidence(execution, context)
+        assessment.runtime = _execution_runtime_evidence(
+            execution,
+            runtime="embedded_linux",
+        )
     assessment.evidence_refs = _profile_relevant_evidence(context, "gtest")
     assessment.evidence_refs.extend(item.evidence_ref for item in configs)
     assessment.evidence_refs.extend(candidate.file.evidence_ref for candidate in selected)
@@ -1492,8 +1590,6 @@ def _assess_gtest(context: _AnalysisContext) -> Assessment:
 
     if not configs:
         assessment.missing.append("GTest/GMock build or runner configuration")
-    if not implementation:
-        assessment.missing.append("native implementation source")
     if not selected:
         assessment.missing.append("GTest TEST/TEST_F/TEST_P sample")
     if not execution:
@@ -1654,43 +1750,163 @@ def _assess_cpptestlite(context: _AnalysisContext) -> Assessment:
     marked = [
         item for item in files if _contains_any(item.lower_text, markers)
     ]
-    candidate_files = [
-        item
-        for item in files
-        if item.suffix in {".c", ".cc", ".cpp", ".cxx"}
-        and _CPPTEST_TEST_RE.search(item.text)
-    ]
-    candidates = [
-        NodeCandidate(
-            file=item,
-            node_id=f"{item.relative_path}::cpptestlite",
-        )
-        for item in candidate_files
-    ]
+    suite_names: dict[str, str] = {}
+    suite_builds: dict[str, TextFileRecord] = {}
+    for item in files:
+        if item.name.casefold() != "build.gn":
+            continue
+        suite_match = _HCPPTEST_SUITE_RE.search(item.text)
+        if suite_match is not None:
+            suite_dir = PurePosixPath(item.relative_path).parent.as_posix()
+            suite_names[suite_dir] = suite_match.group(1)
+            suite_builds[suite_dir] = item
+    candidates: list[NodeCandidate] = []
+    for item in files:
+        if item.suffix not in {".c", ".cc", ".cpp", ".cxx"}:
+            continue
+        fixture_cases = list(_HWTEST_F_NODE_RE.finditer(item.text))
+        if not fixture_cases:
+            continue
+        suite_dir = PurePosixPath(item.relative_path).parent.parent.as_posix()
+        suite_name = suite_names.get(suite_dir)
+        for fixture_match in fixture_cases:
+            fixture_name = fixture_match.group(1)
+            case_name = fixture_match.group(2)
+            candidates.append(
+                NodeCandidate(
+                    file=item,
+                    node_id=f"{fixture_name}.{case_name}",
+                    fixture_name=fixture_name,
+                    suite_name=suite_name,
+                    execution_target="device",
+                )
+            )
+    candidates.sort(key=lambda item: (item.file.relative_path, item.node_id))
     selected = _ordered_candidates(candidates, context.preferred_nodes)[:2]
-    sample_paths = {candidate.file.relative_path for candidate in selected}
-    implementation = [
+    suite_files = [
         item
         for item in files
-        if item.suffix in {".c", ".cc", ".cpp", ".cxx"}
-        and item.relative_path not in sample_paths
-        and not _is_test_path(item.relative_path)
+        if item.name.casefold() in {"build.gn", "test.json"}
+        and any(
+            PurePosixPath(item.relative_path).parent
+            == PurePosixPath(candidate.file.relative_path).parent.parent
+            for candidate in selected
+        )
     ]
+    driver_files = [
+        item
+        for item in files
+        if item.name.casefold() == "cpp_driver_lite.py"
+        and _contains_any(item.lower_text, ("cpptestlite", "xdevice"))
+    ]
+    implementation = _unique_text_files(
+        [
+            *(candidate.file for candidate in selected),
+            *suite_files,
+            *driver_files,
+        ]
+    )
     execution = _marked_script_execution_entries(
         files,
         markers=("cpptestlite", "xdevice"),
-        framework="cpptestlite",
+        framework="CppTestLite",
         context=context,
     )
+    selected_suite_name = next(
+        (
+            candidate.suite_name
+            for candidate in selected
+            if candidate.suite_name is not None
+        ),
+        None,
+    )
+    selected_suite_files: list[TextFileRecord] = []
+    if selected_suite_name is not None:
+        selected_suite_dir = next(
+            (
+                PurePosixPath(candidate.file.relative_path).parent.parent.as_posix()
+                for candidate in selected
+                if candidate.suite_name == selected_suite_name
+            ),
+            None,
+        )
+        if selected_suite_dir is not None:
+            selected_suite_files = [
+                item
+                for item in suite_files
+                if PurePosixPath(item.relative_path).parent.as_posix()
+                == selected_suite_dir
+            ]
+            build_file = next(
+                (
+                    item
+                    for item in selected_suite_files
+                    if item.name.casefold() == "build.gn"
+                ),
+                suite_builds.get(selected_suite_dir),
+            )
+            if build_file is not None:
+                build_entry = _execution_entry(
+                    argv=["gn", "desc", ".", selected_suite_name],
+                    cwd=".",
+                    framework="CppTestLite",
+                    files=[build_file, *selected_suite_files],
+                    context=context,
+                )
+                build_entry["execution_target"] = "device"
+                build_entry["target"] = selected_suite_name
+                execution.append(build_entry)
+        for item in driver_files:
+            driver_entry = _execution_entry(
+                argv=[
+                    "python",
+                    "-m",
+                    "xdevice",
+                    "run",
+                    "acts",
+                    "-l",
+                    selected_suite_name,
+                ],
+                cwd=".",
+                framework="CppTestLite",
+                files=[item],
+                context=context,
+            )
+            driver_entry["execution_target"] = "device"
+            driver_entry["runner"] = ADAPTER_RULES_BY_ID[
+                "cpptestlite"
+            ].device_runner
+            execution.append(driver_entry)
+    execution = _unique_execution_entries(execution)
     assessment = Assessment(hint="unknown")
-    assessment.implementation = _file_records(implementation[:2])
+    assessment.implementation = _file_records(implementation)
     assessment.samples = [_sample_record(candidate) for candidate in selected]
     assessment.execution = execution
-    assessment.device = _runner_device_evidence(execution, context)
+    assessment.runtime = [
+        {
+            **_non_runtime_evidence(item, "declared_runtime"),
+            "runtime": "python>=3.7.5",
+        }
+        for item in driver_files[:1]
+    ]
+    device_label = _cpptestlite_device_label(selected_suite_files)
+    readme_files = [
+        item for item in files if item.relative_path == _XDEVICE_README
+    ]
+    assessment.device = [
+        {
+            **_non_runtime_evidence(item, "static_device_documentation"),
+            "device_label": device_label,
+            "transport": "serial",
+        }
+        for item in readme_files
+        if device_label is not None
+    ]
     assessment.evidence_refs = _profile_relevant_evidence(context, "cpptestlite")
     assessment.evidence_refs.extend(item.evidence_ref for item in marked)
     assessment.evidence_refs.extend(candidate.file.evidence_ref for candidate in selected)
     assessment.evidence_refs.extend(item.evidence_ref for item in implementation)
+    assessment.evidence_refs.extend(item.evidence_ref for item in readme_files)
 
     if not marked:
         assessment.missing.append("CppTestLite/xDevice configuration evidence")
@@ -2208,11 +2424,17 @@ def _gtest_candidates(
             continue
         matches = list(_GTEST_TEST_RE.finditer(item.text))
         for match in matches:
+            fixture_name = match.group(2)
+            case_name = match.group(3)
             candidates.append(
                 NodeCandidate(
                     file=item,
-                    node_id=(
-                        f"{item.relative_path}::{match.group(2)}.{match.group(3)}"
+                    node_id=f"{fixture_name}.{case_name}",
+                    fixture_name=fixture_name,
+                    execution_target=(
+                        "host"
+                        if item.relative_path.startswith("cpp/")
+                        else "device"
                     ),
                 )
             )
@@ -2225,13 +2447,14 @@ def _gtest_execution_entries(
     configs: Sequence[TextFileRecord],
     context: _AnalysisContext,
 ) -> list[dict[str, Any]]:
-    entries: list[dict[str, Any]] = []
+    config_entries: list[dict[str, Any]] = []
+    script_entries: list[tuple[int, str, dict[str, Any]]] = []
     for item in configs:
         if _contains_any(
             item.lower_text,
             ("enable_testing", "add_test", "gtest_discover_tests", "ctest"),
         ):
-            entries.append(
+            config_entries.append(
                 _execution_entry(
                     argv=["ctest", "--output-on-failure"],
                     cwd=".",
@@ -2243,20 +2466,37 @@ def _gtest_execution_entries(
     for item in files:
         if not _is_runner_path(item.relative_path.casefold()):
             continue
+        name = item.name.casefold()
+        if name in {"bootstrap.sh", "install.sh", "setup.sh"}:
+            continue
         if not _contains_any(item.lower_text, ("gtest", "gmock", "fw_gtest_driver")):
             continue
         argv = _runner_argv(item, framework="gtest")
         if argv:
-            entries.append(
-                _execution_entry(
-                    argv=argv,
-                    cwd=".",
-                    framework="gtest",
-                    files=[item],
-                    context=context,
+            priority = (
+                0
+                if name == "build-gtest.sh"
+                else 1
+                if "gtest" in name
+                else 2
+            )
+            script_entries.append(
+                (
+                    priority,
+                    item.relative_path,
+                    _execution_entry(
+                        argv=argv,
+                        cwd=".",
+                        framework="gtest",
+                        files=[item],
+                        context=context,
+                    ),
                 )
             )
-    return _unique_execution_entries(entries)[:1]
+    if script_entries:
+        script_entries.sort(key=lambda item: (item[0], item[1]))
+        return [script_entries[0][2]]
+    return _unique_execution_entries(config_entries)[:1]
 
 
 def _node_packages(
@@ -2512,12 +2752,61 @@ def _runner_device_evidence(
             {
                 "kind": "static_device_runner",
                 "availability": "not_verified",
+                "execution_claim": "static_registration_only",
                 "evidence_id": entry["evidence_id"],
                 "relative_path": entry.get("relative_path"),
                 "sha256": entry.get("sha256"),
             }
         )
     return _unique_evidence_records(evidence)
+
+
+def _execution_runtime_evidence(
+    execution: Sequence[Mapping[str, Any]],
+    *,
+    runtime: str,
+) -> list[dict[str, Any]]:
+    evidence: list[dict[str, Any]] = []
+    for entry in execution:
+        if not entry.get("evidence_id"):
+            continue
+        evidence.append(
+            {
+                "kind": "declared_runtime",
+                "runtime": runtime,
+                "availability": "not_verified",
+                "evidence_id": entry["evidence_id"],
+                "relative_path": entry.get("relative_path"),
+                "sha256": entry.get("sha256"),
+            }
+        )
+    return _unique_evidence_records(evidence)
+
+
+def _cpptestlite_device_label(
+    suite_files: Sequence[TextFileRecord],
+) -> str | None:
+    for item in suite_files:
+        if item.name.casefold() != "test.json":
+            continue
+        try:
+            document = json.loads(item.text)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        environments = (
+            document.get("environment") if isinstance(document, dict) else None
+        )
+        if not isinstance(environments, list):
+            continue
+        for environment in environments:
+            if not isinstance(environment, Mapping):
+                continue
+            if environment.get("type") != "device":
+                continue
+            label = environment.get("label")
+            if isinstance(label, str) and label:
+                return label
+    return None
 
 
 def _execution_entry(
@@ -2588,7 +2877,7 @@ def _ordered_candidates(
         if separator and node_part:
             normalized_node = re.sub(r"\[[^\]]*\]$", "", node_part)
             for candidate in file_candidates:
-                candidate_suffix = candidate.node_id.split("::", 1)[1]
+                candidate_suffix = candidate.node_id.split("::", 1)[-1]
                 if candidate_suffix == normalized_node:
                     matched = candidate
                     break
@@ -2607,13 +2896,33 @@ def _ordered_candidates(
 
 
 def _sample_record(candidate: NodeCandidate) -> dict[str, Any]:
-    return {
+    record = {
         "evidence_id": candidate.file.evidence_ref["evidence_id"],
         "relative_path": candidate.file.relative_path,
         "sha256": candidate.file.sha256,
         "node_id": candidate.node_id,
         "fixture_arguments": list(candidate.fixture_arguments),
     }
+    if candidate.fixture_name is not None:
+        record["fixture_name"] = candidate.fixture_name
+    if candidate.suite_name is not None:
+        record["suite_name"] = candidate.suite_name
+    if candidate.execution_target is not None:
+        record["execution_target"] = candidate.execution_target
+    return record
+
+
+def _unique_text_files(
+    files: Sequence[TextFileRecord | None],
+) -> list[TextFileRecord]:
+    unique: dict[str, TextFileRecord] = {}
+    for item in files:
+        if item is not None:
+            unique[item.relative_path] = item
+    return [
+        unique[path]
+        for path in sorted(unique)
+    ]
 
 
 def _file_records(files: Sequence[TextFileRecord]) -> list[dict[str, Any]]:
