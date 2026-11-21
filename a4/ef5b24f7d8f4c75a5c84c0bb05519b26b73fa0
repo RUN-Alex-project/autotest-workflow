@@ -1,0 +1,19 @@
+bf.py
+  s_381618cc9d0127::t_447811b1e032ee 1-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a4ef5b24f7d8f4c75a5c84c0bb05519b26b73fa0",
+  "prompts": {},
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
