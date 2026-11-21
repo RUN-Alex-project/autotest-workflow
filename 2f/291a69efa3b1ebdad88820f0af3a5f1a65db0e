@@ -1,0 +1,19 @@
+sudoku.py
+  s_381618cc9d0127::t_78256b59c47ae1 1-2,4,6-45,47-75,79-108,112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2f291a69efa3b1ebdad88820f0af3a5f1a65db0e",
+  "prompts": {},
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

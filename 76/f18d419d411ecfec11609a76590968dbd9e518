@@ -1,0 +1,21 @@
+bst.c
+  s_691f5651bd150c::t_0a852f9ac8cbdf 1-100
+  s_691f5651bd150c::t_47307c502a7bea 101-103
+  s_691f5651bd150c::t_0b6102123ceeae 104-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "76f18d419d411ecfec11609a76590968dbd9e518",
+  "prompts": {},
+  "sessions": {
+    "s_691f5651bd150c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "510c95f6-6b5e-4343-a307-dadc514f2d7e",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "chenruilong <MousyCat>"
+    }
+  }
+}

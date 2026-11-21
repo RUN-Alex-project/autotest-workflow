@@ -1,0 +1,14 @@
+lzw.py
+  h_4e82796433fd68 1-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e3a49868537cef020ff9085ede83cb63ad45e01e",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+expense_tracker_100.py
+  h_4e82796433fd68 1-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7f4550ccb6766a4a22ded85eb5b20340d316e773",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
