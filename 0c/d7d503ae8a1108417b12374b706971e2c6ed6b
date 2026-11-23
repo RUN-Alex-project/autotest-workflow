@@ -1,0 +1,16 @@
+samples/sensor/dual/README.md
+  h_2c5ec9631eb9aa 54,191,197-199
+samples/sensor/single/README.md
+  h_2c5ec9631eb9aa 80,276,286-288
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0cd7d503ae8a1108417b12374b706971e2c6ed6b",
+  "prompts": {},
+  "humans": {
+    "h_2c5ec9631eb9aa": {
+      "author": "2401_88187207 <liyue251@h-partners.com>"
+    }
+  }
+}

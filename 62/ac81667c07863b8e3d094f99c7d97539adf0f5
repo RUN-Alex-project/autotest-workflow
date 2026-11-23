@@ -1,0 +1,48 @@
+apps/cv610_ev_board/references/companion_terminal/source/core/config.c
+  s_59dc50c5bf4457::t_23e152217ef233 159-160
+apps/cv610_ev_board/references/companion_terminal/testkit/contract_test.c
+  s_59dc50c5bf4457::t_23e152217ef233 133-135
+apps/cv610_ev_board/references/companion_terminal/source/interaction/screen.c
+  s_59dc50c5bf4457::t_55c52f94faff4f 1532-1540
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_23e152217ef233 22-23
+  s_59dc50c5bf4457::t_9a7466ad18792b 30
+  s_59dc50c5bf4457::t_3d2cafc56eb856 26
+  s_59dc50c5bf4457::t_a9ee2124584572 16-21,31
+  s_59dc50c5bf4457::t_3d601c2a156e9b 24-25,27-29
+apps/cv610_ev_board/references/companion_terminal/testkit/screen_test.c
+  s_59dc50c5bf4457::t_55c52f94faff4f 1099-1101
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  s_59dc50c5bf4457::t_41d1291e604f4a 200-201
+apps/cv610_ev_board/references/companion_terminal/source/interaction/screen.h
+  s_59dc50c5bf4457::t_55c52f94faff4f 163-164
+apps/cv610_ev_board/references/companion_terminal/source/media/media_cv610.c
+  s_59dc50c5bf4457::t_a01ad1f1181303 458,473-475
+  s_59dc50c5bf4457::t_55c52f94faff4f 73,338-372,472,535,843-854,1070,1092,1095-1116,1118-1119
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_23e152217ef233 9-12
+  s_59dc50c5bf4457::t_a9ee2124584572 13-16
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_23e152217ef233 54
+  s_59dc50c5bf4457::t_a9ee2124584572 98
+apps/cv610_ev_board/references/companion_terminal/docs/主人权限设计.md
+  s_59dc50c5bf4457::t_a9ee2124584572 138-139
+apps/cv610_ev_board/references/companion_terminal/testkit/audio_lifecycle_test.c
+  s_59dc50c5bf4457::t_a5c0390d3005f7 29-31,353-355,396-420,548-574,623
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "62ac81667c07863b8e3d094f99c7d97539adf0f5",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
