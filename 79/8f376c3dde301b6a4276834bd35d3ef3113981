@@ -1,0 +1,20 @@
+base64_codec.c
+  s_78f341b2847f51::t_a4cddd4b33759a 1-56
+  s_78f341b2847f51::t_b2cfc5010cebaf 57-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "798f376c3dde301b6a4276834bd35d3ef3113981",
+  "prompts": {},
+  "sessions": {
+    "s_78f341b2847f51": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a622c182-3a5e-495b-a8ee-91ae9ac74674",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

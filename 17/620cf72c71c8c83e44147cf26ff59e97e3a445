@@ -1,0 +1,14 @@
+ledger.py
+  h_08a0af6875fcd5 1-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "17620cf72c71c8c83e44147cf26ff59e97e3a445",
+  "prompts": {},
+  "humans": {
+    "h_08a0af6875fcd5": {
+      "author": "chenruilong <MousyCat>"
+    }
+  }
+}

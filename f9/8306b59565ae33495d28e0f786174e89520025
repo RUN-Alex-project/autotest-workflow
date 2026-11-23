@@ -1,0 +1,19 @@
+rpn.c
+  s_381618cc9d0127::t_89517c0c248e62 1-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f98306b59565ae33495d28e0f786174e89520025",
+  "prompts": {},
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "DeepSeek-V4.1-Flash__dev"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

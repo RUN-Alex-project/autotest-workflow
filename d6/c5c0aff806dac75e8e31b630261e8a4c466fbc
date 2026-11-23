@@ -1,0 +1,14 @@
+bin_diff.py
+  h_eca1d7a35f1172 1-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "d6c5c0aff806dac75e8e31b630261e8a4c466fbc",
+  "prompts": {},
+  "humans": {
+    "h_eca1d7a35f1172": {
+      "author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
