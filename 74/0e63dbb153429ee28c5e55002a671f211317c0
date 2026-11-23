@@ -1,0 +1,21 @@
+references/cloud_agent/rootfs/rootfs_priv/etc/init.d/S92plat
+  s_ac89f3195eb9df::t_bbf424b6735629 4-30
+references/cloud_agent/rootfs/rootfs_priv/etc/init.d/S93wifi
+  s_ac89f3195eb9df::t_bbf424b6735629 4-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "740e63dbb153429ee28c5e55002a671f211317c0",
+  "prompts": {},
+  "sessions": {
+    "s_ac89f3195eb9df": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a207eb-5713-7ec3-88af-a1de853b8648",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
