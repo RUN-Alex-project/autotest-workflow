@@ -1,0 +1,16 @@
+references/home_robot/rootfs/CMakeLists.txt
+  h_1f0f78ccc37a27 365-369
+references/home_robot/rootfs/rootfs_priv/root/wifi_event_handler.sh
+  h_1f0f78ccc37a27 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "687b3d8dfe7d7bf23a7caaf2d75a168b7f1194dd",
+  "prompts": {},
+  "humans": {
+    "h_1f0f78ccc37a27": {
+      "author": "fuhaowen <noreply.gitcode.com>"
+    }
+  }
+}
