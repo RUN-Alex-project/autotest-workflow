@@ -1,0 +1,14 @@
+references/intelligent_communication/README.md
+  h_c1031c0b6221ac 80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "608d0af2e68a64fc0c0d2c5053adb778a82b1111",
+  "prompts": {},
+  "humans": {
+    "h_c1031c0b6221ac": {
+      "author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

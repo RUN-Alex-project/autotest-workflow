@@ -1,0 +1,14 @@
+"README copy 2.md"
+  h_ccd75302f144a7 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "99cd2bccfc8212911e722f661ac897d8aaea81d4",
+  "prompts": {},
+  "humans": {
+    "h_ccd75302f144a7": {
+      "author": "ziguachaichong <wangcongrong2@h-partners.com>"
+    }
+  }
+}

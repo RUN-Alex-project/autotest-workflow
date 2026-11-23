@@ -1,0 +1,25 @@
+demo.py
+  h_4e82796433fd68 11-19
+  s_a6b12228d3c6a4::t_8694157a9979b7 1,3,5-10,20-108,112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cf065db48b107f85c4f9bb7caacc1c7bf11a54a4",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_a6b12228d3c6a4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e92ce03-6584-431f-8c1f-5bd614ff9282",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

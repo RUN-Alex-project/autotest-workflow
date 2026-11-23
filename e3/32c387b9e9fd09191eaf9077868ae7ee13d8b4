@@ -1,0 +1,21 @@
+cases_gtest/framework_jpeg_evidence.h
+  s_e2ca91e9a91a88::t_c2cfbbcb6b9dcc 22-23,30,263-265,305
+  s_e2ca91e9a91a88::t_18412382270d69 6,253-257,266-272
+  s_e2ca91e9a91a88::t_84328840b70329 27-28,258-262,302-303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e332c387b9e9fd09191eaf9077868ae7ee13d8b4",
+  "prompts": {},
+  "sessions": {
+    "s_e2ca91e9a91a88": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e983-6122-7d62-8f36-bde413496162",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}

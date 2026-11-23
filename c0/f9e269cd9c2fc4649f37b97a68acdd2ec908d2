@@ -1,0 +1,19 @@
+ledger.c
+  s_691f5651bd150c::t_75a50827a8b930 1-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c0f9e269cd9c2fc4649f37b97a68acdd2ec908d2",
+  "prompts": {},
+  "sessions": {
+    "s_691f5651bd150c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "510c95f6-6b5e-4343-a307-dadc514f2d7e",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "chenruilong <MousyCat>"
+    }
+  }
+}
