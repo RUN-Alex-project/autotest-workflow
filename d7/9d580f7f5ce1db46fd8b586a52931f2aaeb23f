@@ -1,0 +1,21 @@
+tictactoe.py
+  s_bb5c3d9384b9d3::t_6f76bf62a9ce4e 1-2,4-8,11,19,21-23,26-32,34-35,38,40-48,51-63,66,68-69,71-99,101
+  s_bb5c3d9384b9d3::t_7df34ab28150a2 102-104
+  s_bb5c3d9384b9d3::t_57388bdb9f10eb 105-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d79d580f7f5ce1db46fd8b586a52931f2aaeb23f",
+  "prompts": {},
+  "sessions": {
+    "s_bb5c3d9384b9d3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0cf2b6c0-ba85-4c95-907a-f303f8f5f9a4",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}

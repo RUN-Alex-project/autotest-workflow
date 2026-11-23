@@ -1,0 +1,11 @@
+base64_codec_100.py
+  s_f4ead56dcda76c::t_b5ff5c9ae8d80d 61
+  s_f4ead56dcda76c::t_b5113ad0110a4b 1-60,62-77,81-100
+  s_f4ead56dcda76c::t_84b4f6ec98727a 78-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d63c6393dc9a8e282774739ed5520e496369ce4a",
+  "prompts": {}
+}

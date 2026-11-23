@@ -1,0 +1,20 @@
+pre-push.sh
+  h_eca1d7a35f1172 4,7-9,13-15,19-21,126-160,163-174,176,178-190,192,196-197,199-202,204,206-235,237-281,284-295,297-300
+setup-member.ps1
+  h_eca1d7a35f1172 495-496,504-505
+setup-member.sh
+  h_eca1d7a35f1172 518-519,527-528
+version.json
+  h_eca1d7a35f1172 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "53e172773e48b6a33b6c9e9db77b3498d96c1c77",
+  "prompts": {},
+  "humans": {
+    "h_eca1d7a35f1172": {
+      "author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
