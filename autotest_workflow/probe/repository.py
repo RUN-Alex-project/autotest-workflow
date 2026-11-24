@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import ast
 import configparser
+import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import threading
 import time
@@ -36,6 +38,26 @@ from .evidence import (
     mask_remote_url,
     read_bounded_text,
 )
+
+
+def _path_is_link_like(path: Path) -> bool:
+    try:
+        metadata = os.lstat(path)
+    except FileNotFoundError:
+        return False
+    except OSError:
+        return True
+    if stat.S_ISLNK(metadata.st_mode):
+        return True
+    if os.name == "nt" and (
+        getattr(metadata, "st_file_attributes", 0)
+        & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    ):
+        return True
+    try:
+        return is_link_like(path)
+    except (OSError, RuntimeError):
+        return True
 
 
 _EXCLUDED_DIRECTORIES = {
@@ -179,7 +201,72 @@ _HWTEST_F_NODE_RE = re.compile(
 _HCPPTEST_SUITE_RE = re.compile(
     r"\bhcpptest_suite[ \t]*\([ \t]*\"([^\"]+)\""
 )
+_HYPIUM_DESCRIBE_RE = re.compile(
+    r"\bdescribe[ \t]*\([ \t]*['\"]([^'\"\r\n]{1,180})['\"]"
+)
+_HYPIUM_IT_RE = re.compile(
+    r"\bit[ \t]*\([ \t]*['\"]([^'\"\r\n]{1,180})['\"]"
+)
+_HYPIUM_DEPENDENCY_RE = re.compile(
+    r"[\"']@ohos/hypium[\"'][ \t]*:[ \t]*[\"']([^\"']+)[\"']"
+)
+_HYPIUM_MODULE_NAME_RE = re.compile(
+    r"[\"']name[\"'][ \t]*:[ \t]*[\"']([^\"']+)[\"']"
+)
+_HYPIUM_TEST_ABILITY_RE = re.compile(
+    r"[\"']mainElement[\"'][ \t]*:[ \t]*[\"']([^\"']+)[\"']"
+)
+_HYPIUM_JS_SUITE_TARGET_RE = re.compile(
+    r"\bohos_js_app_suite[ \t]*\([ \t]*\"([^\"]+)\""
+)
+_REFERENCE_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_GIT_REVISION_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+_HYPIUM_VERSION = "1.0.11"
+_HYPIUM_BUNDLE_NAME = "com.uitest.acts"
+_HYPIUM_MODULE_NAME = "entry_test"
+_HYPIUM_TEST_ABILITY = "TestAbility"
+_HYPIUM_TEST_RUNNER = "OpenHarmonyTestRunner"
+_HYPIUM_DRIVER_TYPE = "OHJSUnitTest"
+_HYPIUM_BUILD_TARGET = "ActsUiTest"
+_HYPIUM_REFERENCE_SOURCE_ROOT = (
+    "/home/jiangsongrun/aiottest2/openharmony"
+)
+_HYPIUM_REFERENCE_SOURCE_HOST = "192.168.81.180"
+_HYPIUM_CASE_NODE = (
+    "uitestUiWindowTest#testApi9_UiWindow_getBundleName"
+)
+_HYPIUM_EXPECTED_BUNDLE = "com.uitestScene.acts"
+_HYPIUM_SOURCE_REL = (
+    "test/xts/acts/testfwk/uitest/entry/src/ohosTest/ets/test/"
+    "UitestUiWindow.test.ets"
+)
+_HYPIUM_BUILD_SCRIPT_REL = "build.sh"
+_HYPIUM_BUILD_SCRIPT_SHA256 = (
+    "510f780f85f68d105292d054791c4fbb"
+    "854ab55bd6d9c67481eeb5e83401f04f"
+)
+_HYPIUM_HAP_NAMES = (
+    "ActsUiTest.hap",
+    "ActsUiTestScene.hap",
+    "ActsUiTestEntry.hap",
+)
+_HYPIUM_REFERENCE_MODULE = "test/xts/acts/testfwk/uitest"
+_HYPIUM_REFERENCE_FILES = (
+    _HYPIUM_BUILD_SCRIPT_REL,
+    "test/testfwk/xdevice/plugins/ohos/src/ohos/drivers/"
+    "oh_jsunit_driver.py",
+    f"{_HYPIUM_REFERENCE_MODULE}/BUILD.gn",
+    f"{_HYPIUM_REFERENCE_MODULE}/oh-package.json5",
+    f"{_HYPIUM_REFERENCE_MODULE}/Test.json",
+    f"{_HYPIUM_REFERENCE_MODULE}/entry/src/ohosTest/module.json5",
+    f"{_HYPIUM_REFERENCE_MODULE}/entry/src/ohosTest/ets/"
+    "testability/TestAbility.ets",
+    f"{_HYPIUM_REFERENCE_MODULE}/entry/src/ohosTest/ets/"
+    "testrunner/OpenHarmonyTestRunner.ts",
+    _HYPIUM_SOURCE_REL,
+)
 _XDEVICE_README = "test/testfwk/xdevice/README_zh.md"
+_UNKNOWN_REFERENCE_SOURCES_NO_GIT = "UNKNOWN-REFERENCE-SOURCES-NO-GIT"
 _PROFILE_TOKENS: Mapping[str, tuple[str, ...]] = {
     "pytest": ("pytest", "conftest", "test_"),
     "gtest": ("gtest", "gmock", "googletest"),
@@ -246,6 +333,7 @@ class GitSnapshot:
     remote_masked: str | None
     head_error: str | None
     status_error: str | None
+    explicit_reference: bool = False
 
     @property
     def has_head(self) -> bool:
@@ -289,6 +377,19 @@ class NodeCandidate:
     fixture_name: str | None = None
     suite_name: str | None = None
     execution_target: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class HypiumCandidate:
+    file: TextFileRecord
+    describe: str
+    it: str
+    body: str
+    ui_operation: str
+
+    @property
+    def node_id(self) -> str:
+        return f"{self.describe}#{self.it}"
 
 
 @dataclass(slots=True)
@@ -423,7 +524,7 @@ def probe_repository(
     issues = list(scan.issues)
     issue_sequence = len(issues)
 
-    if not initial_git.has_head:
+    if not initial_git.has_head and not initial_git.explicit_reference:
         issues.append(
             ProbeIssue(
                 sequence=issue_sequence,
@@ -433,7 +534,7 @@ def probe_repository(
             )
         )
         issue_sequence += 1
-    if not initial_git.has_status:
+    if not initial_git.has_status and not initial_git.explicit_reference:
         issues.append(
             ProbeIssue(
                 sequence=issue_sequence,
@@ -663,7 +764,7 @@ def _scan_repository(
                     continue
 
             try:
-                link_like = is_link_like(entry_path)
+                link_like = _path_is_link_like(entry_path)
             except OSError:
                 link_like = True
             if link_like:
@@ -928,7 +1029,7 @@ def _parse_package_json(relative_path: str, text: str) -> dict[str, Any] | None:
         return None
     try:
         value = json.loads(text)
-    except (json.JSONDecodeError, ValueError):
+    except (json.JSONDecodeError, ValueError, RecursionError):
         return None
     return value if isinstance(value, dict) else None
 
@@ -1055,6 +1156,37 @@ def _capture_git(
     *,
     include_branch_and_remote: bool,
 ) -> GitSnapshot:
+    if _is_explicit_reference_root(root):
+        provenance_path = root / "reference-provenance.json"
+        identity = _sha256_path(provenance_path)
+        if identity is None:
+            identity = _UNKNOWN_REFERENCE_SOURCES_NO_GIT.encode("utf-8")
+        return GitSnapshot(
+            head=None,
+            branch=None,
+            status_digest=sha256_bytes(identity),
+            dirty=False,
+            remote_masked=None,
+            head_error=None,
+            status_error=None,
+            explicit_reference=True,
+        )
+    if _looks_like_reference_root(root) and not (root / ".git").exists():
+        message = (
+            "bounded reference root does not have a content-valid "
+            "provenance marker or a no-Git guarantee"
+        )
+        return GitSnapshot(
+            head=None,
+            branch=None,
+            status_digest=sha256_bytes(message.encode("utf-8")),
+            dirty=False,
+            remote_masked=None,
+            head_error=message,
+            status_error=message,
+            explicit_reference=False,
+        )
+
     head_result = _run_git(root, ("rev-parse", "HEAD"), deadline)
     head = _decode_git_text(head_result[1]) if head_result[0] == 0 else None
     head_error = (
@@ -1107,6 +1239,165 @@ def _capture_git(
         remote_masked=remote_masked,
         head_error=head_error,
         status_error=status_error,
+    )
+
+
+def _sha256_path(path: Path) -> bytes | None:
+    try:
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return digest.hexdigest().encode("ascii")
+    except OSError:
+        return None
+
+
+def _reference_marker_files_valid(
+    root: Path,
+    files: object,
+) -> bool:
+    if not isinstance(files, Mapping):
+        return False
+    normalized: dict[str, str] = {}
+    for relative, expected_hash in files.items():
+        if not isinstance(relative, str) or not relative:
+            return False
+        pure = PurePosixPath(relative)
+        if pure.is_absolute() or ".." in pure.parts:
+            return False
+        if (
+            not isinstance(expected_hash, str)
+            or re.fullmatch(r"[0-9a-f]{64}", expected_hash) is None
+        ):
+            return False
+        try:
+            candidate = (root / pure.as_posix()).resolve(strict=True)
+        except (OSError, RuntimeError):
+            return False
+        if not candidate.is_relative_to(root) or not candidate.is_file():
+            return False
+        actual = _sha256_path(candidate)
+        if actual is None or actual.decode("ascii") != expected_hash:
+            return False
+        normalized[pure.as_posix()] = expected_hash
+    return all(relative in normalized for relative in _HYPIUM_REFERENCE_FILES)
+
+
+def _reference_supporting_evidence_valid(
+    root: Path,
+    supporting: object,
+) -> bool:
+    if not isinstance(supporting, Mapping) or not supporting:
+        return False
+    evidence_root = root.parent / "reference-evidence"
+    try:
+        if _path_is_link_like(evidence_root):
+            return False
+        resolved_evidence_root = evidence_root.resolve(strict=True)
+    except (OSError, RuntimeError):
+        return False
+    if not resolved_evidence_root.is_dir():
+        return False
+    for relative, expected_hash in supporting.items():
+        if (
+            not isinstance(relative, str)
+            or not relative
+            or not isinstance(expected_hash, str)
+            or re.fullmatch(r"[0-9a-f]{64}", expected_hash) is None
+        ):
+            return False
+        pure = PurePosixPath(relative.replace("\\", "/"))
+        if (
+            pure.is_absolute()
+            or not pure.parts
+            or ".." in pure.parts
+            or re.fullmatch(r"[A-Za-z]:", pure.parts[0]) is not None
+        ):
+            return False
+        try:
+            candidate = (
+                resolved_evidence_root / pure.as_posix()
+            ).resolve(strict=True)
+        except (OSError, RuntimeError):
+            return False
+        if (
+            not candidate.is_relative_to(resolved_evidence_root)
+            or not candidate.is_file()
+        ):
+            return False
+        actual = _sha256_path(candidate)
+        if actual is None or actual.decode("ascii") != expected_hash:
+            return False
+    return True
+
+
+def _is_explicit_reference_root(root: Path) -> bool:
+    if (root / ".git").exists():
+        return False
+    provenance_path = root / "reference-provenance.json"
+    if not provenance_path.is_file() or _path_is_link_like(provenance_path):
+        return False
+    try:
+        provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+    except (
+        OSError,
+        UnicodeDecodeError,
+        json.JSONDecodeError,
+        ValueError,
+        RecursionError,
+    ):
+        return False
+    if not isinstance(provenance, Mapping):
+        return False
+    revision = provenance.get("source_revision")
+    return (
+        set(provenance)
+        == {
+            "schema_version",
+            "reference_kind",
+            "execution_identity",
+            "source_repository",
+            "source_revision",
+            "source_root",
+            "source_host",
+            "module",
+            "case_node",
+            "captured_at",
+            "files",
+            "supporting_evidence",
+            "git_metadata_included",
+        }
+        and
+        provenance.get("schema_version") == "1.0"
+        and provenance.get("reference_kind")
+        == "bounded_openharmony_reference_copy"
+        and provenance.get("execution_identity")
+        == _UNKNOWN_REFERENCE_SOURCES_NO_GIT
+        and provenance.get("source_repository") == "test/xts/acts"
+        and isinstance(revision, str)
+        and revision == "37cc613a2dfb0d5517bd03f9483f767d6f5eddea"
+        and provenance.get("source_root") == _HYPIUM_REFERENCE_SOURCE_ROOT
+        and provenance.get("source_host") == _HYPIUM_REFERENCE_SOURCE_HOST
+        and provenance.get("module") == _HYPIUM_REFERENCE_MODULE
+        and provenance.get("case_node") == _HYPIUM_CASE_NODE
+        and isinstance(provenance.get("captured_at"), str)
+        and _REFERENCE_DATE_RE.fullmatch(provenance["captured_at"]) is not None
+        and _reference_supporting_evidence_valid(
+            root,
+            provenance.get("supporting_evidence"),
+        )
+        and _reference_marker_files_valid(root, provenance.get("files"))
+        and provenance.get("git_metadata_included") is False
+    )
+
+
+def _looks_like_reference_root(root: Path) -> bool:
+    if (root / "reference-provenance.json").exists():
+        return True
+    return (
+        (root / _HYPIUM_SOURCE_REL).is_file()
+        and (root / _HYPIUM_BUILD_SCRIPT_REL).is_file()
     )
 
 
@@ -1282,7 +1573,7 @@ def _build_capability(
     assessment.declaration = declaration
     status = _finalize_status(adapter_id, context, assessment)
     evidence_refs = _collect_assessment_refs(assessment)
-    return {
+    capability = {
         "adapter_id": adapter_id,
         "adapter_version": adapter_version,
         "support_status": status,
@@ -1295,6 +1586,34 @@ def _build_capability(
         "conflicting": _unique_strings(assessment.conflicting),
         "evidence_refs": evidence_refs,
     }
+    if adapter_id == "hypium_ui":
+        capability["readiness"] = {
+            "discovery": {
+                "status": "ready" if status == "ready" else "not_ready",
+                "reason_codes": (
+                    []
+                    if status == "ready"
+                    else ["hypium_static_discovery_incomplete"]
+                ),
+            },
+            "build": {
+                "status": "not_ready",
+                "reason_codes": [
+                    "hypium_product_sdk",
+                    "hypium_signing_permission_config",
+                ],
+            },
+            "run": {
+                "status": "not_ready",
+                "reason_codes": [
+                    "hypium_build_artifacts",
+                    "hypium_device",
+                    "hypium_hdc_transport",
+                    "hypium_result_backend",
+                ],
+            },
+        }
+    return capability
 
 
 def _finalize_status(
@@ -1302,6 +1621,13 @@ def _finalize_status(
     context: _AnalysisContext,
     assessment: Assessment,
 ) -> str:
+    if adapter_id == "hypium_ui" and not context.initial_git.explicit_reference:
+        if not (context.initial_git.has_head and context.initial_git.has_status):
+            assessment.hint = "unknown"
+            assessment.conflicting.append(
+                "real Git identity requires an available HEAD and stable status"
+            )
+            assessment.evidence_refs.extend(context.issue_refs)
     if not context.scan.collection_complete:
         assessment.hint = "unknown"
         assessment.missing.append(
@@ -1977,52 +2303,436 @@ def _assess_arkts(context: _AnalysisContext) -> Assessment:
 
 def _assess_hypium_ui(context: _AnalysisContext) -> Assessment:
     files = context.scan.files
-    hypium_files = [
-        item
-        for item in files
-        if _contains_any(item.lower_text, ("hypium", "@ohos/hypium", "arkxtest"))
-    ]
-    candidates = _arkts_test_candidates(files, require_ui=True)
-    selected = _ordered_candidates(candidates, context.preferred_nodes)[:2]
-    sample_paths = {candidate.file.relative_path for candidate in selected}
-    implementation = [
-        item
-        for item in files
-        if item.suffix in {".ets", ".ts"}
-        and item.relative_path not in sample_paths
-        and _contains_any(
-            item.lower_text,
-            ("hypium", "uidriver", "uitest", "driver"),
-        )
-    ]
-    execution = _marked_script_execution_entries(
-        files,
-        markers=("hdc", "hypium", "uidriver", "uitest", "xdevice"),
-        framework="hypium_ui",
-        context=context,
+    candidates = _hypium_ui_candidates(files)
+    requested = _ordered_hypium_candidates(
+        candidates,
+        context.preferred_nodes,
     )
-    assessment = Assessment(hint="unknown")
-    assessment.implementation = _file_records(implementation[:2])
-    assessment.samples = [_sample_record(candidate) for candidate in selected]
-    assessment.execution = execution
-    assessment.device = _runner_device_evidence(execution, context)
-    assessment.evidence_refs = _profile_relevant_evidence(context, "hypium_ui")
-    assessment.evidence_refs.extend(item.evidence_ref for item in hypium_files)
-    assessment.evidence_refs.extend(candidate.file.evidence_ref for candidate in selected)
-    assessment.evidence_refs.extend(item.evidence_ref for item in implementation)
+    duplicate_nodes = sorted(
+        {
+            candidate.node_id
+            for candidate in requested
+            if sum(
+                item.node_id == candidate.node_id
+                for item in requested
+            )
+            > 1
+        }
+    )
+    selected = (
+        []
+        if duplicate_nodes
+        else [
+            candidate
+            for candidate in requested
+            if candidate.file.relative_path == _HYPIUM_SOURCE_REL
+        ][:1]
+    )
+    candidate = selected[0] if selected else None
+    source = candidate.file if candidate is not None else None
 
-    if not hypium_files:
-        assessment.missing.append("Hypium UI configuration or import evidence")
-    if not implementation:
-        assessment.missing.append("Hypium UI implementation/helper source")
-    if not selected:
+    test_json_item, test_json_document = _hypium_test_json(files, source)
+    suite_root = (
+        PurePosixPath(test_json_item.relative_path).parent
+        if test_json_item is not None
+        else None
+    )
+    dependency_item = _hypium_dependency(files, source)
+    hypium_version = (
+        _hypium_dependency_version(dependency_item)
+        if dependency_item is not None
+        else None
+    )
+    module_item = _hypium_module(files, source)
+    module_json_name = (
+        _first_regex_group(_HYPIUM_MODULE_NAME_RE, module_item.text)
+        if module_item is not None
+        else None
+    )
+    ability_item = next(
+        (
+            item
+            for item in files
+            if item.name.casefold() == "testability.ets"
+            and "Hypium.hypiumTest" in item.text
+            and _hypium_under_suite(item, suite_root)
+        ),
+        None,
+    )
+    runner_item = next(
+        (
+            item
+            for item in files
+            if item.name.casefold() == "openharmonytestrunner.ts"
+            and "@ohos.application.testRunner" in item.text
+            and _hypium_under_suite(item, suite_root)
+        ),
+        None,
+    )
+    build_item = next(
+        (
+            item
+            for item in files
+            if item.name.casefold() == "build.gn"
+            and _HYPIUM_JS_SUITE_TARGET_RE.search(item.text)
+            and _hypium_under_suite(item, suite_root)
+        ),
+        None,
+    )
+    driver_item = next(
+        (
+            item
+            for item in files
+            if item.relative_path
+            == (
+                "test/testfwk/xdevice/plugins/ohos/src/ohos/drivers/"
+                "oh_jsunit_driver.py"
+            )
+            and "class OHJSUnitTestDriver" in item.text
+        ),
+        None,
+    )
+
+    driver_config = (
+        test_json_document.get("driver")
+        if isinstance(test_json_document, Mapping)
+        and isinstance(test_json_document.get("driver"), Mapping)
+        else {}
+    )
+    bundle_name = _mapping_string(driver_config.get("bundle-name"))
+    driver_module_name = _mapping_string(driver_config.get("module-name"))
+    module_name = driver_module_name or module_json_name
+    driver_type = _mapping_string(driver_config.get("type"))
+    test_ability = (
+        _first_regex_group(_HYPIUM_TEST_ABILITY_RE, module_item.text)
+        if module_item is not None
+        else None
+    )
+    test_runner = "OpenHarmonyTestRunner" if runner_item is not None else None
+    build_target = (
+        _first_regex_group(_HYPIUM_JS_SUITE_TARGET_RE, build_item.text)
+        if build_item is not None
+        else None
+    )
+    hap_names = _hypium_hap_names(test_json_item, test_json_document)
+    has_dump_layout = _hypium_has_dump_layout(test_json_document)
+    ui_operation = candidate.ui_operation if candidate is not None else ""
+    conflicting: list[str] = []
+    if duplicate_nodes:
+        conflicting.append("hypium_duplicate_node_id_conflict")
+    if dependency_item is not None and hypium_version != _HYPIUM_VERSION:
+        conflicting.append("hypium_dependency_version_conflict")
+    if test_json_item is not None and bundle_name != _HYPIUM_BUNDLE_NAME:
+        conflicting.append("hypium_bundle_name_conflict")
+    if module_item is not None and (
+        module_json_name != _HYPIUM_MODULE_NAME
+        or driver_module_name not in {None, _HYPIUM_MODULE_NAME}
+    ):
+        conflicting.append("hypium_module_name_conflict")
+    if build_item is not None and build_target != _HYPIUM_BUILD_TARGET:
+        conflicting.append("hypium_build_target_conflict")
+    if test_json_item is not None and tuple(hap_names) != _HYPIUM_HAP_NAMES:
+        conflicting.append("hypium_install_artifacts_conflict")
+    if test_json_item is not None and driver_type != _HYPIUM_DRIVER_TYPE:
+        conflicting.append("hypium_xdevice_driver_type_conflict")
+    if module_item is not None and test_ability != _HYPIUM_TEST_ABILITY:
+        conflicting.append("hypium_test_ability_conflict")
+    if runner_item is not None and test_runner != _HYPIUM_TEST_RUNNER:
+        conflicting.append("hypium_test_runner_conflict")
+
+    dependency_record = (
+        _hypium_evidence(
+            dependency_item,
+            "dependency",
+            dependency_name="@ohos/hypium",
+            dependency_version=hypium_version,
+        )
+        if dependency_item is not None
+        else None
+    )
+    module_record = (
+        _hypium_evidence(
+            module_item,
+            "module_config",
+            bundle_name=bundle_name,
+            module_name=module_name,
+            test_ability=test_ability,
+        )
+        if module_item is not None
+        else None
+    )
+    build_record = (
+        _hypium_evidence(
+            build_item,
+            "build_config",
+            build_target=build_target,
+            install_artifacts=hap_names,
+        )
+        if build_item is not None
+        else None
+    )
+    test_json_record = (
+        _hypium_evidence(
+            test_json_item,
+            "test_config",
+            bundle_name=bundle_name,
+            module_name=module_name,
+            driver_type=driver_type,
+            install_artifacts=hap_names,
+        )
+        if test_json_item is not None
+        else None
+    )
+    ability_record = (
+        _hypium_evidence(
+            ability_item,
+            "test_ability",
+            test_ability=test_ability,
+            hypium_api="Hypium.hypiumTest",
+        )
+        if ability_item is not None
+        else None
+    )
+    runner_record = (
+        _hypium_evidence(
+            runner_item,
+            "test_runner",
+            test_runner=test_runner,
+            test_ability=test_ability,
+        )
+        if runner_item is not None
+        else None
+    )
+    driver_record = (
+        _hypium_evidence(
+            driver_item,
+            "xdevice_driver",
+            driver_type=driver_type,
+            driver_class="OHJSUnitTestDriver",
+            report_convention=(
+                f"reports/<run-id>/result/{module_name}.xml"
+                if module_name
+                else None
+            ),
+        )
+        if driver_item is not None
+        else None
+    )
+    records = [
+        item
+        for item in (
+            dependency_record,
+            module_record,
+            build_record,
+            test_json_record,
+            ability_record,
+            runner_record,
+            driver_record,
+        )
+        if item is not None
+    ]
+
+    sample = (
+        {
+            "evidence_id": source.evidence_ref["evidence_id"],
+            "relative_path": source.relative_path,
+            "sha256": source.sha256,
+            "node_id": candidate.node_id,
+            "describe": candidate.describe,
+            "it": candidate.it,
+            "framework": "hypium",
+            "test_surface": "ui",
+            "execution_target": "device",
+            "runtime": "openharmony_standard",
+            "bundle_name": bundle_name,
+            "module_name": module_name,
+            "hypium_version": hypium_version,
+            "test_ability": test_ability,
+            "test_runner": test_runner,
+            "xdevice_driver_type": driver_type,
+            "ui_operation": ui_operation,
+            "install_artifacts": hap_names,
+        }
+        if source is not None and candidate is not None
+        else None
+    )
+
+    execution: list[dict[str, Any]] = []
+    if (
+        candidate is not None
+        and test_json_item is not None
+        and test_json_record is not None
+        and driver_item is not None
+        and driver_record is not None
+        and runner_item is not None
+        and build_target is not None
+        and not conflicting
+    ):
+        execution.append(
+            {
+                **test_json_record,
+                "kind": "execution",
+                "execution_kind": "hypium_ui_automation",
+                "framework": "hypium",
+                "runner": "UiDriver+hdc",
+                "driver_type": driver_type,
+                "bundle_name": bundle_name,
+                "module_name": module_name,
+                "case_node": candidate.node_id,
+                "argv": [
+                    "python",
+                    "-m",
+                    "xdevice",
+                    "run",
+                    "acts",
+                    "-l",
+                    build_target,
+                    "-ta",
+                    f"class:{candidate.node_id}",
+                    "-sn",
+                    "<validated-device-sn>",
+                    "-rp",
+                    "<run-id>",
+                ],
+                "cwd": ".",
+                "executed": False,
+                "runtime_availability": "not_verified",
+                "artifacts": hap_names,
+                "source_evidence_refs": [
+                    evidence_ref(item.evidence_ref)
+                    for item in (
+                        test_json_item,
+                        runner_item,
+                        driver_item,
+                    )
+                ],
+            }
+        )
+        execution.append(
+            {
+                **driver_record,
+                "kind": "xdevice_driver",
+                "framework": "hypium",
+                "runner": "UiDriver+hdc",
+                "driver_type": driver_type,
+                "driver_class": "OHJSUnitTestDriver",
+                "executed": False,
+                "runtime_availability": "not_verified",
+            }
+        )
+
+    runtime = [
+        {
+            **record,
+            "runtime": "openharmony_standard",
+            "framework": "hypium",
+            "availability": "not_verified",
+        }
+        for record in (ability_record, runner_record)
+        if record is not None
+    ]
+    device = (
+        [
+            {
+                **test_json_record,
+                "kind": "static_device_runner",
+                "driver_type": driver_type,
+                "transport": "hdc",
+                "availability": "not_verified",
+                "execution_claim": "static_registration_only",
+            }
+        ]
+        if test_json_record is not None
+        else []
+    )
+
+    assessment = Assessment(hint="unknown")
+    assessment.implementation = records
+    assessment.samples = [sample] if sample is not None else []
+    assessment.execution = execution
+    assessment.runtime = runtime
+    assessment.device = _runner_device_evidence(execution, context)
+    if device:
+        assessment.device = device
+    assessment.evidence_refs = _profile_relevant_evidence(context, "hypium_ui")
+    assessment.evidence_refs.extend(
+        item.evidence_ref
+        for item in (
+            source,
+            dependency_item,
+            module_item,
+            build_item,
+            test_json_item,
+            ability_item,
+            runner_item,
+            driver_item,
+        )
+        if item is not None
+    )
+
+    if candidate is None:
         assessment.missing.append("Hypium UiDriver executable UI sample")
+    if dependency_item is None or hypium_version is None:
+        assessment.missing.append("real @ohos/hypium dependency")
+    elif hypium_version != _HYPIUM_VERSION:
+        assessment.missing.append("exact @ohos/hypium 1.0.11 dependency")
+    if module_item is None or module_name is None:
+        assessment.missing.append("OpenHarmony test module configuration")
+    if build_item is None or build_target is None:
+        assessment.missing.append("OpenHarmony BUILD.gn suite target")
+    if test_json_item is None or not (
+        bundle_name
+        and module_name
+        and driver_type
+        and hap_names
+        and tuple(hap_names) == _HYPIUM_HAP_NAMES
+        and has_dump_layout
+    ):
+        assessment.missing.append("xDevice Test.json driver and install artifacts")
+    if not has_dump_layout:
+        assessment.missing.append("ShellKit uitest dumpLayout command")
+    if ability_item is None:
+        assessment.missing.append("Hypium TestAbility")
+    if runner_item is None:
+        assessment.missing.append("OpenHarmonyTestRunner")
+    if driver_item is None or driver_type != _HYPIUM_DRIVER_TYPE:
+        assessment.missing.append("real OHJSUnitTest xDevice driver")
+    if bundle_name not in {None, _HYPIUM_BUNDLE_NAME}:
+        assessment.missing.append("expected com.uitest.acts bundle identity")
+    if module_name not in {None, _HYPIUM_MODULE_NAME}:
+        assessment.missing.append("expected entry_test module identity")
+    if build_target not in {None, _HYPIUM_BUILD_TARGET}:
+        assessment.missing.append("expected ActsUiTest build target")
     if not execution:
-        assessment.missing.append("statically supported Hypium UI device runner")
-    if hypium_files and implementation and selected and execution:
+        assessment.missing.append("Hypium UI automation execution evidence")
+    if not runtime:
+        assessment.missing.append("Hypium runtime registration evidence")
+    if not device:
+        assessment.missing.append("hdc device runner registration evidence")
+
+    if (
+        candidate is not None
+        and dependency_item is not None
+        and module_item is not None
+        and build_item is not None
+        and test_json_item is not None
+        and ability_item is not None
+        and runner_item is not None
+        and driver_item is not None
+        and execution
+        and runtime
+        and device
+        and not assessment.missing
+        and not assessment.conflicting
+        and not conflicting
+    ):
+        assessment.conflicting.extend(conflicting)
         assessment.hint = "ready"
-    elif assessment.evidence_refs or hypium_files or implementation or selected:
+    elif assessment.evidence_refs or assessment.samples:
+        assessment.conflicting.extend(conflicting)
         assessment.hint = "skeleton"
+    else:
+        assessment.conflicting.extend(conflicting)
     return assessment
 
 
@@ -2679,6 +3389,445 @@ def _arkts_test_candidates(
     return candidates
 
 
+def _hypium_ui_candidates(
+    files: Sequence[TextFileRecord],
+) -> list[HypiumCandidate]:
+    candidates: list[HypiumCandidate] = []
+    for item in files:
+        if item.suffix not in {".ets", ".ts"}:
+            continue
+        lower = item.lower_text
+        if not _contains_any(lower, ("@ohos/hypium", "hypium")):
+            continue
+        masked = _mask_js_noncode(item.text)
+        describes: list[tuple[re.Match[str], tuple[int, int]]] = []
+        for match in _HYPIUM_DESCRIBE_RE.finditer(item.text):
+            if _match_is_masked(masked, match):
+                continue
+            span = _hypium_call_span(masked, match.start())
+            if span is not None:
+                describes.append((match, span))
+        if not describes:
+            continue
+        for match in _HYPIUM_IT_RE.finditer(item.text):
+            if _match_is_masked(masked, match):
+                continue
+            it_span = _hypium_call_span(masked, match.start())
+            if it_span is None:
+                continue
+            owners = [
+                (owner, span)
+                for owner, span in describes
+                if span[0] < match.start() < span[1]
+            ]
+            if not owners:
+                continue
+            owner_match, owner_span = max(
+                owners,
+                key=lambda value: value[0].start(),
+            )
+            body = _hypium_it_body(item.text, masked, it_span)
+            if body is None:
+                continue
+            scope = item.text[owner_span[0] : match.start()]
+            ui_operation = _hypium_ui_operation_text(body, scope)
+            if ui_operation is None:
+                continue
+            candidates.append(
+                HypiumCandidate(
+                    file=item,
+                    describe=owner_match.group(1),
+                    it=match.group(1),
+                    body=body,
+                    ui_operation=ui_operation,
+                )
+            )
+    candidates.sort(
+        key=lambda item: (
+            item.file.relative_path,
+            item.describe,
+            item.it,
+        )
+    )
+    return candidates
+
+
+def _mask_js_noncode(text: str) -> str:
+    masked = list(text)
+    state = "code"
+    quote = ""
+    escaped = False
+    index = 0
+    while index < len(text):
+        character = text[index]
+        following = text[index + 1] if index + 1 < len(text) else ""
+        if state == "line_comment":
+            if character == "\n":
+                state = "code"
+            else:
+                masked[index] = " "
+        elif state == "block_comment":
+            if character == "*" and following == "/":
+                masked[index] = " "
+                masked[index + 1] = " "
+                state = "code"
+                index += 1
+            elif character != "\n":
+                masked[index] = " "
+        elif state == "string":
+            if character == "\n":
+                state = "code"
+                quote = ""
+            elif escaped:
+                if character != "\n":
+                    masked[index] = " "
+                escaped = False
+            elif character == "\\":
+                masked[index] = " "
+                escaped = True
+            elif character == quote:
+                masked[index] = " "
+                state = "code"
+                quote = ""
+            elif character != "\n":
+                masked[index] = " "
+        elif character == "/" and following == "/":
+            masked[index] = " "
+            masked[index + 1] = " "
+            state = "line_comment"
+            index += 1
+        elif character == "/" and following == "*":
+            masked[index] = " "
+            masked[index + 1] = " "
+            state = "block_comment"
+            index += 1
+        elif character in {"'", '"', "`"}:
+            masked[index] = " "
+            state = "string"
+            quote = character
+        index += 1
+    return "".join(masked)
+
+
+def _match_is_masked(masked: str, match: re.Match[str]) -> bool:
+    return not any(
+        character.isalpha() for character in masked[match.start() : match.end()]
+    )
+
+
+def _hypium_call_span(masked: str, start: int) -> tuple[int, int] | None:
+    open_index = masked.find("(", start)
+    if open_index < 0:
+        return None
+    depth = 0
+    for index in range(open_index, len(masked)):
+        character = masked[index]
+        if character == "(":
+            depth += 1
+        elif character == ")":
+            depth -= 1
+            if depth == 0:
+                return start, index + 1
+    return None
+
+
+def _hypium_it_body(
+    original: str,
+    masked: str,
+    span: tuple[int, int],
+) -> str | None:
+    start, end = span
+    body_start = masked.find("{", start, end)
+    if body_start < 0:
+        return None
+    depth = 0
+    for index in range(body_start, end):
+        character = masked[index]
+        if character == "{":
+            depth += 1
+        elif character == "}":
+            depth -= 1
+            if depth == 0:
+                return original[body_start + 1 : index]
+    return None
+
+
+def _js_string_literals(
+    text: str,
+) -> list[tuple[int, int, str]]:
+    literals: list[tuple[int, int, str]] = []
+    index = 0
+    state = "code"
+    while index < len(text):
+        character = text[index]
+        following = text[index + 1] if index + 1 < len(text) else ""
+        if state == "line_comment":
+            if character == "\n":
+                state = "code"
+            index += 1
+            continue
+        if state == "block_comment":
+            if character == "*" and following == "/":
+                state = "code"
+                index += 2
+            else:
+                index += 1
+            continue
+        if character == "/" and following == "/":
+            state = "line_comment"
+            index += 2
+            continue
+        if character == "/" and following == "*":
+            state = "block_comment"
+            index += 2
+            continue
+        if character not in {"'", '"'}:
+            index += 1
+            continue
+        quote = character
+        start = index
+        index += 1
+        value: list[str] = []
+        escaped = False
+        while index < len(text):
+            character = text[index]
+            if escaped:
+                value.append(character)
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == quote:
+                literals.append((start, index + 1, "".join(value)))
+                index += 1
+                break
+            elif character == "\n":
+                break
+            else:
+                value.append(character)
+            index += 1
+    return literals
+
+
+def _hypium_ui_operation_text(body: str, scope: str) -> str | None:
+    visible = _mask_js_noncode(body)
+    visible_scope = _mask_js_noncode(scope)
+    literals = _js_string_literals(body)
+    operations: list[str] = []
+    if re.search(r"\bDriver\s*\.\s*create\s*\(", visible_scope) is not None:
+        operations.append("Driver.create")
+    find_window = False
+    for match in re.finditer(r"\bfindWindow\s*\(", visible):
+        span = _hypium_call_span(visible, match.start())
+        if span is None:
+            continue
+        for literal_start, _literal_end, value in literals:
+            if (
+                not span[0] < literal_start < span[1]
+                or value != _HYPIUM_EXPECTED_BUNDLE
+            ):
+                continue
+            prefix = visible[span[0] : literal_start]
+            if re.search(r"\bbundleName\s*:\s*$", prefix) is not None:
+                find_window = True
+                break
+        if find_window:
+            break
+    if find_window:
+        operations.append("findWindow")
+    if re.search(r"\.\s*getBundleName\s*\(\s*\)", visible) is not None:
+        operations.append("getBundleName")
+    assertion = False
+    for match in re.finditer(r"\bexpect\s*\(", visible):
+        span = _hypium_call_span(visible, match.start())
+        if (
+            span is None
+            or re.match(
+                r"\s*\.\s*assertTrue\s*\(",
+                visible[span[1] : span[1] + 80],
+            )
+            is None
+        ):
+            continue
+        for literal_start, _literal_end, value in literals:
+            if (
+                not span[0] < literal_start < span[1]
+                or value != _HYPIUM_EXPECTED_BUNDLE
+            ):
+                continue
+            prefix = visible[span[0] : literal_start]
+            if re.search(
+                r"\b[A-Za-z_$][\w$]*\s*===?\s*$",
+                prefix,
+            ) is not None:
+                assertion = True
+                break
+        if assertion:
+            break
+    if (
+        operations
+        != ["Driver.create", "findWindow", "getBundleName"]
+        or not assertion
+    ):
+        return None
+    return "/".join(operations)
+
+
+def _ordered_hypium_candidates(
+    candidates: Sequence[HypiumCandidate],
+    preferred_nodes: Sequence[str],
+) -> list[HypiumCandidate]:
+    preferred: list[str] = []
+    for value in preferred_nodes:
+        normalized = value.replace("\\", "/").strip()
+        while normalized.startswith("./"):
+            normalized = normalized[2:]
+        if "::" in normalized:
+            normalized = normalized.rsplit("::", 1)[-1]
+        if normalized and normalized not in preferred:
+            preferred.append(normalized)
+    selected = preferred or [_HYPIUM_CASE_NODE]
+    return [
+        candidate
+        for node_id in selected
+        for candidate in candidates
+        if candidate.node_id == node_id
+    ]
+
+
+def _hypium_test_json(
+    files: Sequence[TextFileRecord],
+    source: TextFileRecord | None,
+) -> tuple[TextFileRecord | None, Mapping[str, Any]]:
+    for item in files:
+        if item.name.casefold() != "test.json":
+            continue
+        if not _hypium_under_suite(source, PurePosixPath(item.relative_path).parent):
+            continue
+        try:
+            document = json.loads(item.text)
+        except (json.JSONDecodeError, ValueError, RecursionError):
+            continue
+        if not isinstance(document, Mapping):
+            continue
+        driver = document.get("driver")
+        if not isinstance(driver, Mapping) or driver.get("type") != "OHJSUnitTest":
+            continue
+        return item, document
+    return None, {}
+
+
+def _hypium_dependency(
+    files: Sequence[TextFileRecord],
+    source: TextFileRecord | None,
+) -> TextFileRecord | None:
+    for item in files:
+        if item.name.casefold() != "oh-package.json5":
+            continue
+        if _HYPIUM_DEPENDENCY_RE.search(item.text) is None:
+            continue
+        if source is None or _hypium_under_suite(
+            source,
+            PurePosixPath(item.relative_path).parent,
+        ):
+            return item
+    return None
+
+
+def _hypium_dependency_version(item: TextFileRecord) -> str | None:
+    return _first_regex_group(_HYPIUM_DEPENDENCY_RE, item.text)
+
+
+def _hypium_module(
+    files: Sequence[TextFileRecord],
+    source: TextFileRecord | None,
+) -> TextFileRecord | None:
+    for item in files:
+        if item.name.casefold() != "module.json5":
+            continue
+        if "TestAbility" not in item.text:
+            continue
+        if source is None or _hypium_under_suite(
+            source,
+            PurePosixPath(item.relative_path).parent,
+        ):
+            return item
+    return None
+
+
+def _hypium_under_suite(
+    item: TextFileRecord | None,
+    suite_root: PurePosixPath | None,
+) -> bool:
+    if item is None or suite_root is None:
+        return False
+    try:
+        PurePosixPath(item.relative_path).relative_to(suite_root)
+    except ValueError:
+        return False
+    return True
+
+
+def _hypium_evidence(
+    item: TextFileRecord,
+    kind: str,
+    **extra: Any,
+) -> dict[str, Any]:
+    record = {
+        "evidence_id": item.evidence_ref["evidence_id"],
+        "relative_path": item.relative_path,
+        "sha256": item.sha256,
+        "size_bytes": item.size_bytes,
+        "kind": kind,
+        "executed": False,
+        **extra,
+    }
+    return record
+
+
+def _hypium_hap_names(
+    item: TextFileRecord | None,
+    document: Mapping[str, Any],
+) -> list[str]:
+    if item is None:
+        return []
+    kits = document.get("kits")
+    if not isinstance(kits, list):
+        return []
+    app_kits = [
+        kit
+        for kit in kits
+        if isinstance(kit, Mapping) and kit.get("type") == "AppInstallKit"
+    ]
+    if len(app_kits) != 1:
+        return []
+    values = app_kits[0].get("test-file-name")
+    if not isinstance(values, list):
+        return []
+    return [value for value in values if isinstance(value, str)]
+
+
+def _hypium_has_dump_layout(document: Mapping[str, Any]) -> bool:
+    kits = document.get("kits")
+    if not isinstance(kits, list):
+        return False
+    return any(
+        isinstance(kit, Mapping)
+        and kit.get("type") == "ShellKit"
+        and isinstance(kit.get("run-command"), list)
+        and "uitest dumpLayout" in kit["run-command"]
+        for kit in kits
+    )
+
+
+def _first_regex_group(pattern: re.Pattern[str], text: str) -> str | None:
+    match = pattern.search(text)
+    return match.group(1) if match is not None else None
+
+
+def _mapping_string(value: object) -> str | None:
+    return value if isinstance(value, str) and value else None
+
+
 def _generic_ui_candidates(
     files: Sequence[TextFileRecord],
     markers: Sequence[str],
@@ -2791,7 +3940,7 @@ def _cpptestlite_device_label(
             continue
         try:
             document = json.loads(item.text)
-        except (json.JSONDecodeError, ValueError):
+        except (json.JSONDecodeError, ValueError, RecursionError):
             continue
         environments = (
             document.get("environment") if isinstance(document, dict) else None
