@@ -683,3 +683,18 @@ bounded capture only as historical evidence.
 Every `describe` match must pass the same comment/string mask check as the
 selected `it` match. A comment-only describe followed by an executable `it`
 cannot become a golden UI case.
+
+## Seventh Review Corrections
+
+The declared runtime floor remains Python 3.11. On Windows, every link-like
+guard in all three production files must inspect `os.lstat(path)` and reject
+`stat.FILE_ATTRIBUTE_REPARSE_POINT`; `Path.is_junction()` is only an optional
+additional check, never the sole junction detector. Missing attributes on a
+non-Windows platform are not errors, but an `lstat` failure fails closed.
+Run the actual junction matrix on Python 3.11 as well as the current runtime.
+
+XML outcome counters reject oversized decimal strings before integer
+conversion and return the existing schema-shaped invalid-summary result.
+Malformed capture XML catches `xml.etree.ElementTree.ParseError` in
+`_xml_run_interval()` and at the CLI error boundary, producing deterministic
+exit 2 with no dump or capture manifest.
