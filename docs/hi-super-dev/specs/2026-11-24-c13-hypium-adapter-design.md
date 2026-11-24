@@ -314,7 +314,7 @@ python -m autotest_workflow.adapters.hypium_evidence capture
 ```
 
 `stage` validates a real OpenHarmony root (including `.gn`,
-`build/hb/main.py`, `build/scripts/tools_checker.py`, and `prebuilts/`) and
+`build/hb/main.py`, `build/scripts/tools_checker.py`, and `build.sh`) and
 copies it into an isolated run source root. The L2 positive fixture uses the
 real server source root, never the bounded sample directory. This keeps build
 output outside the real repository.
@@ -353,3 +353,52 @@ containment-checked before any L3 plan is emitted.
 - `verification_plan(case)` uses the same execution-context envelope as the
   existing C09-C12 adapters. The base Protocol accepts `JsonObject`; no second
   parameter or alternate case-only planner is introduced.
+
+## Third Review Corrections
+
+The third review found the remaining build/evidence containment issues.
+
+### Build Execution And Exit Binding
+
+Add `python -m autotest_workflow.adapters.hypium_evidence build` to the
+executor. It runs the real staged `build.sh` with the approved argv, captures
+stdout/stderr into `logs/build.log`, records the actual process exit code, and
+writes the HAP/build manifests only when that exit code is zero and all three
+HAPs exist with current bytes.
+
+`build-manifest` alone never asserts success. The manifest contains the actual
+build argv, cwd, log hash, exit code, output root, and HAP identities. Output
+root and staged source root must both be inside the isolated run root. The
+real server root structure is checked separately by SE; no bounded sample is
+claimed as a buildable root.
+
+### Output Containment
+
+Every output parent and final output file is checked before writing. Reject
+symlink/junction parents, a final-file symlink, and any resolved path outside
+the run root. This includes manifests, raw dump JSON, capture metadata, build
+logs, and staged output. Tests cover linked `artifacts/`, `captures/`, and the
+raw dump file itself.
+
+### Real xDevice Device Encoding
+
+The XML device parser accepts both plain JSON and the real escaped-CDATA form:
+
+```text
+<![CDATA[[{"sn":"local_COM12", ...}]]]>
+```
+
+After XML unescaping, the parser removes only the outer CDATA markers before
+JSON decoding. The captured `ActsBootstrapTest.xml` shape is used in a positive
+normalization test with current-run timestamps and the expected device SN.
+
+### Remaining Evidence And Producer Rules
+
+- `supporting_evidence` files are opened and hashed in both producer and
+  adapter, with paths contained in the sibling `reference-evidence` directory.
+- UI argument/assertion literals are extracted only from executable code,
+  never from comments. Comment-only literals cannot bind a UI case.
+- `tests/fixtures/hypium/.gitattributes` is part of the final candidate and
+  clean-checkout verification, so CRLF cannot change reference hashes.
+- `docs/testing/2026-11-24-c13-hypium-adapter-verification.md` is created
+  before commit with exact-byte evidence and all NOT_RUN boundaries.
