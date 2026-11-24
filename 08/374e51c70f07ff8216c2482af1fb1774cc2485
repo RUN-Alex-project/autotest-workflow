@@ -1,0 +1,19 @@
+references/cloud_agent/rootfs/rootfs_priv/app/ai_agent_demo/qwen_config/config.json
+  s_16c063cd97b5cc::t_d73643a97efb50 2-4,14,21-22,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "08374e51c70f07ff8216c2482af1fb1774cc2485",
+  "prompts": {},
+  "sessions": {
+    "s_16c063cd97b5cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2079b-6944-7470-9886-a9a1933d0d8d",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
