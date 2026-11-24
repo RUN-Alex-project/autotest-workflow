@@ -67,6 +67,13 @@ No schema or registry version changes are allowed. `adapter_id` remains
 `hypium_ui`; runtime is `openharmony_standard`; framework is `hypium`; runner is
 `UiDriver+hdc`; dependency mode is `real`.
 
+C08 compatibility rule: when `support_status` is `ready`, the capability's
+`missing` list must be empty. Discovery/build/run input gaps are represented
+only by `readiness.*.reason_codes` and the adapter's `required_inputs()`.
+`missing` is reserved for discovery evidence that prevents static readiness;
+using it for later SDK/device inputs would make C08 downgrade the route to
+`unknown`.
+
 ### Adapter
 
 `autotest_workflow/adapters/hypium_adapter.py` implements:
