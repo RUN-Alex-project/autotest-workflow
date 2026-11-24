@@ -198,3 +198,83 @@ screenshots, and CV610 execution remain `NOT_RUN`.
 
 Commit occurs only after final acceptance. Push requires separate user
 authorization.
+
+## Final Review Corrections
+
+The first independent review showed that parts of the initial downstream
+contract were fixture-invented. The following decisions replace those invented
+forms and are binding for the revised tests and implementation.
+
+### Real xDevice Command And Report
+
+The only supported L3 command shape is:
+
+```text
+python -m xdevice run acts -l ActsUiTest \
+  -ta class:uitestUiWindowTest#testApi9_UiWindow_getBundleName \
+  -sn <validated-device-sn> -rp <run-id>
+```
+
+`-l` and `-tc` are mutually exclusive and must not be combined. `-sn` is the
+device selector; `-d` is not accepted. The class filter uses `-ta class:`.
+
+The xDevice report root is `<run_root>/reports/<run-id>/`, and the result XML
+is `reports/<run-id>/result/entry_test.xml`. The L3 plan also declares
+stdout/stderr, task logs, HAP manifest, and raw dumpLayout artifacts. Result
+normalization validates the exact argv, cwd, device, report root, and backend.
+
+### Real Build Entry
+
+L2 uses the actual OpenHarmony build entry and grammar:
+
+```text
+./build.sh --product-name <approved-product> --build-target ActsUiTest
+```
+
+The script must exist inside an approved isolated build root. No arbitrary
+wrapper, `--product`, `--target`, `--output-root`, or `--sdk-fingerprint`
+arguments are accepted. Output and logs belong to a dedicated run directory,
+not a real source repository. HAP paths and hashes are computed after the
+build and carried into L3 through a validated build manifest.
+
+### Real xDevice XML
+
+The result parser accepts xDevice XML, not an assumed standard-JUnit variant.
+The successful case has `status="run"` and `result="completed"`. Root or suite
+`skipped` may be absent; when present it must be zero. Failures, errors,
+disabled, ignored, unavailable, and skipped outcomes are rejected, whether
+represented by attributes or result values. Summary counts must be consistent
+and exactly one selected case is allowed.
+
+The backend identity is `xdevice_result_xml`, not a misleading generic JUnit
+label. Tests include a real captured xDevice XML shape and its negative
+variants.
+
+### Real dumpLayout
+
+The raw `uitest dumpLayout` output is parsed as an object with `attributes`
+and `children`; each window child has `attributes.bundleName`. The raw output
+does not contain run/device/case metadata, so those bindings live in a
+separate validated capture manifest. A capture/conversion step or approved
+result backend is required in the L3 plan. No custom wrapper is presented as
+the raw command output.
+
+### Normalization And Protocol
+
+- L3 normalization revalidates `_plan_context_valid()`, golden sample source,
+  xDevice driver, capability identity, L2 build manifest, and approved result
+  backend.
+- Loaded route/probe files must equal their in-memory mappings exactly.
+- All six public methods expose exactly one argument as in the existing
+  adapter protocol; no optional second parameters are added.
+- Valid attempts are `1..100`; validated dumpLayout attachments and the actual
+  observed bundle are retained in the normalized result.
+- Real Git identity requires `git_available=true`, exact current HEAD, and a
+  stable status. The bounded reference requires an exact evidence-root grammar,
+  no local `.git`, and a matching `reference-provenance.json` marker.
+- Producer candidate parsing checks the selected `it` body for the UI operation
+  and assertion, not just UI imports elsewhere in the file. Discovery requires
+  exact Hypium version, bundle/module/target, three HAPs, AppInstallKit, and
+  `uitest dumpLayout` in Test.json.
+- Tests include path/symlink escapes and a dynamic parent-HEAD check instead of
+  a hard-coded old parent revision.
