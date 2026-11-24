@@ -710,3 +710,12 @@ XML encodings return schema-shaped non-pass results or controlled CLI exit 2
 without a traceback/artifact. Catch `ValueError` from oversized numeric JSON
 in `_json_file_mapping()` and the raw dumpLayout parser, returning the existing
 stable non-pass reason without changing global interpreter limits.
+
+## Ninth Review Corrections
+
+Convert `RecursionError` from deeply nested JSON into the existing stable
+malformed/stale/blocked outcomes at every JSON boundary: manifest loaders,
+probe/route context JSON, xDevice `devices`, raw dumpLayout, capture task-log
+extraction, and the CLI fail-safe. Apply the same boundary to recursive dump
+node validation. Do not change global recursion or integer limits, and do not
+permit a traceback or capture artifact from this malformed evidence class.
