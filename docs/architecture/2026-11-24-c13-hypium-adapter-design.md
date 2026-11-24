@@ -616,3 +616,70 @@ consists of:
 
 Record those six known locations and the scoped command in the verification
 document. No unscoped whitespace error is silently ignored.
+
+## Sixth Review Corrections
+
+The sixth review closed all fifth-review findings and exposed four remaining
+runtime/evidence boundaries and three smaller consistency gaps.
+
+### Case Outcome Attributes
+
+At the selected testcase, `failures`, `errors`, `failure`, and `error`
+attributes may be absent or numeric zero only. Malformed, negative, or nonzero
+values fail even when root and suite summary counters are zero. Apply the same
+rule to singular/plural attributes if they appear on root or suite.
+
+### Bounded Process-Tree Timeout
+
+Replace the bare `subprocess.run(timeout=...)` lifecycle with an explicit
+`Popen` process-tree owner.
+
+On Windows, create the direct process suspended, create and configure a Job
+Object with `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`, assign the process before
+resuming it, and then resume the initial process/thread. On timeout, terminate
+the Job Object, wait for the direct process, and wait until the Job reports
+zero active processes before hashing the log. Failure to establish the Job or
+to reap the tree fails closed without a success manifest. Close the Job and
+parent log handles only after those guarantees.
+
+On POSIX, use a new session/process group and terminate that group on timeout,
+then reap the direct process. In both cases, normal completion also requires
+the owned process tree and all inherited log writers to be gone before current
+log hashing and manifest creation.
+
+The controlled timeout test must include a direct child and a grandchild that
+attempts a late write. Verify both processes are gone and the log hash remains
+stable after a bounded observation interval; a direct-only child is not enough.
+
+### Timeout Identity And Reused Runs
+
+`approved_inputs.build.timeout_seconds` is required and is exactly `3600` for
+the C13 plan. Plan, CLI/API, successful receipt, build manifest, and L3
+normalization all carry and compare the same value. A successful receipt using
+60, 0.2, or a larger value is invalid. Short explicit timeouts remain valid
+only for isolated timeout tests, never for an approved L3 success.
+
+Before process launch, HAP and build manifest paths must be absent. A reused
+staged run cannot retain an old success manifest after a new failed or timed
+out build.
+
+### Marker-Line Task Timestamp
+
+The task-log timestamp grammar accepts full date-time values with optional
+fraction and optional `Z` or RFC3339 offset. Naive values use the approved
+offset; aware values retain their own offset.
+
+The `uitest dumpLayout` marker line must contain exactly one timestamp used
+for `captured_at`. Do not scan backward and select an earlier unrelated line.
+Missing, multiple, malformed, or out-of-run marker-line timestamps fail.
+Positive controls cover aware `Z` and non-UTC offset values.
+
+### Plan And Producer Consistency
+
+Update the implementation plan to include `hypium_evidence.py`, its tests,
+tracked fixture roots, and all three production files. Preserve the original
+bounded capture only as historical evidence.
+
+Every `describe` match must pass the same comment/string mask check as the
+selected `it` match. A comment-only describe followed by an executable `it`
+cannot become a golden UI case.

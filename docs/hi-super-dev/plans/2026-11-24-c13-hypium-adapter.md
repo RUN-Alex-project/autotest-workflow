@@ -10,7 +10,9 @@
 
 ## Global Constraints
 
-- Only `autotest_workflow/probe/repository.py` and `autotest_workflow/adapters/hypium_adapter.py` may change in production.
+- Production changes are limited to `autotest_workflow/probe/repository.py`,
+  `autotest_workflow/adapters/hypium_adapter.py`, and
+  `autotest_workflow/adapters/hypium_evidence.py`.
 - Tests and test evidence belong to the independent test owner; SE owns design, review, and final acceptance.
 - Use the real `ActsUiTest` baseline and `uitestUiWindowTest#testApi9_UiWindow_getBundleName` from `37cc613a2dfb0d5517bd03f9483f767d6f5eddea`.
 - Keep static discovery, SDK/build readiness, and device/L3 readiness separate.
@@ -33,8 +35,11 @@
 
 Record the real source revision, selected case, Hypium `1.0.11`, bundle
 `com.uitest.acts`, module `entry_test`, three HAP names, and current SHA-256
-values in the baseline README. Store the bounded copy only under
-`.hi-super-dev/sdd/evidence/2026-11-24/c13/reference/`.
+values in the baseline README. Preserve the original bounded capture under
+`.hi-super-dev/sdd/evidence/2026-11-24/c13/reference/` for audit history, and
+use `tests/fixtures/hypium/reference/` plus
+`tests/fixtures/hypium/reference-evidence/` as the authoritative tracked test
+fixtures.
 
 - [ ] **Step 2: Write producer RED tests**
 
@@ -71,7 +76,9 @@ Expected: all pass without schema changes.
 
 **Files:**
 - Create: `autotest_workflow/adapters/hypium_adapter.py`
+- Create: `autotest_workflow/adapters/hypium_evidence.py`
 - Create: `tests/adapters/test_hypium_adapter.py`
+- Create: `tests/adapters/test_hypium_evidence.py`
 
 **Interfaces:** Implement the same `Adapter` Protocol used by the existing adapters, with exact `L3`, `native`, `single`, `hypium_ui_automation`, and `reports/result/<module>.xml` contracts.
 
@@ -122,7 +129,7 @@ Run all C13 tests, all C10-C12 tests, C07 pure/boundary/schema groups, and C08
 
 - [ ] **Step 2: Compile and check the complete diff**
 
-Run `python -B -m py_compile` on the two production files and a temporary-index
+Run `python -B -m py_compile` on all three production files and a temporary-index
 `git diff --cached --check` that includes every new file.
 
 - [ ] **Step 3: Perform independent final review**
