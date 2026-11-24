@@ -1,0 +1,193 @@
+# C13 Hypium UI Adapter Design
+
+Date: 2026-11-24
+
+Status: `APPROVED_FOR_IMPLEMENTATION`
+
+## Goal And Scope
+
+Implement C13 only: an OpenHarmony Hypium UI adapter that distinguishes module
+discovery, static validation, build planning, and real-device execution. The
+adapter must implement the existing six-method, no-argument, stateless adapter
+protocol. It must not infer CV610 support from a standard-system sample.
+
+This task includes the S11 evidence baseline needed by the adapter. It does not
+start C14, install an SDK, build a HAP, invoke hdc, access a device, or publish.
+
+## Real Evidence Baseline
+
+The real sample is OpenHarmony `test/xts/acts/testfwk/uitest` at repository
+revision `37cc613a2dfb0d5517bd03f9483f767d6f5eddea`.
+
+| Fact | Value |
+|---|---|
+| Case node | `uitestUiWindowTest#testApi9_UiWindow_getBundleName` |
+| Source | `entry/src/ohosTest/ets/test/UitestUiWindow.test.ets` |
+| Hypium dependency | `@ohos/hypium` `1.0.11` |
+| Bundle / module | `com.uitest.acts` / `entry_test` |
+| Test runner | `OpenHarmonyTestRunner` and `Hypium.hypiumTest` |
+| xDevice driver type | `OHJSUnitTest` |
+| UI operation | `Driver.create()` and `findWindow({bundleName: ...})` |
+| Assertion | returned bundle name is `com.uitestScene.acts` |
+| Install evidence | `ActsUiTest.hap`, `ActsUiTestScene.hap`, `ActsUiTestEntry.hap` |
+
+The selected case exercises a real UI window query. The enum-only sample and
+Hilog unit-test sample are not accepted as substitutes for UI evidence.
+
+The remote source and its Git worktree remain read-only. A bounded reference
+copy is stored under `.hi-super-dev/sdd/evidence/2026-11-24/c13/reference/`
+for local probe and contract tests. The copy has no Git metadata, so its
+execution identity uses `UNKNOWN-REFERENCE-SOURCES-NO-GIT`; the original
+OpenHarmony revision is recorded separately in the baseline document.
+
+## Alternatives Considered
+
+1. Recommended: evidence-level adapter with a real baseline and controlled
+   positive fixtures. This supports the complete six-method protocol without
+   inventing a device or SDK.
+2. Gap-only adapter: smaller, but would not satisfy build planning or L3 result
+   normalization requirements.
+3. Immediate build/run planning against an assumed product: rejected because no
+   matching product SDK, HAP, device, permissions, or CV610 runtime was proven.
+
+## Architecture
+
+### Producer
+
+`autotest_workflow/probe/repository.py` gains only Hypium-specific corrections
+needed to consume the real module:
+
+- parse `describe(...)` and `it(...)` into `<describe>#<it>` nodes;
+- read Hypium dependency, TestAbility/runner, module, BUILD.gn, and Test.json;
+- emit a real `OHJSUnitTest` execution entry and static device/runtime records;
+- preserve every selected file's own path and SHA-256;
+- keep static `ready` separate from runtime `not_verified` and L3 `NOT_RUN`.
+
+No schema or registry version changes are allowed. `adapter_id` remains
+`hypium_ui`; runtime is `openharmony_standard`; framework is `hypium`; runner is
+`UiDriver+hdc`; dependency mode is `real`.
+
+### Adapter
+
+`autotest_workflow/adapters/hypium_adapter.py` implements:
+
+```python
+match(case, repository) -> AdapterMatch
+probe(repository) -> AdapterCapability
+required_inputs(case) -> list[RequiredInput]
+implementation_rules() -> ImplementationRules
+verification_plan(context) -> list[VerificationStep]
+normalize_result(raw) -> AdapterResult
+```
+
+`probe()` deep-copies exactly one matching capability. Planning never rescans a
+repository, imports an OpenHarmony module, invokes subprocess, builds, installs,
+or accesses hdc/device state.
+
+The adapter has one internal evidence audit that distinguishes:
+
+- discovery: real sample, module, runner, and configuration are present;
+- build readiness: approved product/SDK/build inputs are additionally present;
+- run readiness: device, HAP artifacts, authorization, and result backend are
+  additionally present.
+
+`match()` may report discovery readiness while reporting missing build/run
+inputs in `reason_codes` and `required_inputs()`. `verification_plan()` emits
+only steps whose prerequisites exist. Missing prerequisites never produce a
+placeholder build or device command.
+
+## Level Contract
+
+### L0 Discovery
+
+Require the real case node, source hash, Hypium dependency, module config,
+TestAbility/runner, BUILD.gn, Test.json, and xDevice driver. Static ready means
+these facts exist, not that the runtime works.
+
+### L1 Static Validation
+
+Require an approved product SDK declaration, module/bundle identity, signing
+and permission configuration, and source evidence. L1 is a static contract
+check, not an ArkTS compilation claim.
+
+### L2 Build Planning
+
+Require an approved product name, build root, SDK fingerprint, and isolated run
+output. A data-only plan may invoke the repository's actual build entry for
+`ActsUiTest`. L2 artifacts must include all three HAPs with current paths and
+SHA-256. Build success alone never proves the UI case passed.
+
+### L3 Device Result
+
+Require an authorized device, hdc transport, current HAP bytes, module/bundle,
+case filter, run ID, xDevice result XML, stdout/stderr, and `dumpLayout` JSON.
+The report path follows the real xDevice convention
+`reports/result/<module>.xml`.
+
+The UI evidence must tie the window query and assertion to the same case,
+device, run, and current UI tree. Screenshot-only, console-only, stale XML,
+summary-only, or self-reported backend records cannot pass.
+
+## Result Normalization
+
+A passing L3 result requires all of the following:
+
+- exact coordinates `L3`, `native`, `single`, and valid attempt;
+- exact `execution_kind=hypium_ui_automation` and integer exit code zero;
+- exact case `uitestUiWindowTest#testApi9_UiWindow_getBundleName`;
+- matching bundle/module, Hypium version, product, device, and HAP hashes;
+- current design/probe/route source hashes and repository identity;
+- current run IDs on every required artifact;
+- safe JUnit XML with exact case, no failures/errors/skips/disabled entries,
+  and consistent summary counts;
+- completed asynchronous execution evidence;
+- current `dumpLayout` with the expected window/bundle observation;
+- valid timestamps and environment fingerprint.
+
+Missing evidence returns `not_run` or `blocked`. Malformed JSON types return a
+schema-shaped result, never an exception. Contradictory classifications and
+artifact substitutions cannot produce `passed`.
+
+## Required Inputs
+
+Stable blocking codes are:
+
+- `hypium_product_sdk`;
+- `hypium_signing_permission_config`;
+- `hypium_build_artifacts`;
+- `hypium_device`;
+- `hypium_hdc_transport`;
+- `hypium_result_backend`.
+
+No code or command is generated when these inputs are missing. The real
+baseline is a discovery example, not a CV610 build or device acceptance claim.
+
+## Implementation Files
+
+- Create `autotest_workflow/adapters/hypium_adapter.py`.
+- Modify only the Hypium-specific path in
+  `autotest_workflow/probe/repository.py` if the real probe requires it.
+- Create `tests/adapters/test_hypium_adapter.py`.
+- Create `tests/integration/test_c13_hypium_probe_adapter.py`.
+- Create `docs/architecture/2026-11-24-c13-hypium-adapter-design.md` by moving
+  this approved specification without changing its decisions.
+- Create `docs/testing/pilots/hypium-baseline/README.md`.
+- Create `docs/testing/2026-11-24-c13-hypium-adapter-verification.md` after
+  final verification.
+
+## Verification Strategy
+
+1. Independent test Agent writes RED tests for the protocol, real producer,
+   level boundaries, plan commands, result bindings, malformed inputs, and
+   false-pass paths. Production files do not exist before this RED.
+2. Development Agent implements only the two allowed production files.
+3. SE verifies real probe-to-adapter behavior and exact source hashes.
+4. Final gates include C13 tests, all C10-C12 tests, C07 pure/boundary/schema,
+   C08 71 tests, Python compile, and full diff checks.
+5. A fresh independent review must close all Critical/Important findings.
+
+All real HAP builds, hdc operations, device installation, UI actions,
+screenshots, and CV610 execution remain `NOT_RUN`.
+
+Commit occurs only after final acceptance. Push requires separate user
+authorization.
