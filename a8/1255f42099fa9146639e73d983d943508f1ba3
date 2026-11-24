@@ -1,0 +1,14 @@
+"base64_codec copy.c"
+  h_4e82796433fd68 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a81255f42099fa9146639e73d983d943508f1ba3",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

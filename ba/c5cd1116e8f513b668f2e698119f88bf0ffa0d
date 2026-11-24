@@ -1,0 +1,22 @@
+gitai/version.txt
+  h_eca1d7a35f1172 1
+pre-push.sh
+  h_eca1d7a35f1172 4,13-56
+setup-member.ps1
+  h_eca1d7a35f1172 143
+setup-member.sh
+  h_eca1d7a35f1172 193
+version.json
+  h_eca1d7a35f1172 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bac5cd1116e8f513b668f2e698119f88bf0ffa0d",
+  "prompts": {},
+  "humans": {
+    "h_eca1d7a35f1172": {
+      "author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}

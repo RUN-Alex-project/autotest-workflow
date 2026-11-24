@@ -1,0 +1,14 @@
+dup_finder.py
+  h_4e82796433fd68 1-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.8",
+  "base_commit_sha": "43f88be00f7f886a579342abfaf7f10e15a69821",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
