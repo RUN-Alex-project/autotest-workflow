@@ -1,2 +1,13 @@
 reference/** -text
 reference-evidence/** -text
+
+# These upstream files were captured with CRLF bytes. Preserve their exact
+# platform encoding instead of normalizing them to LF on checkout.
+reference/test/xts/acts/testfwk/uitest/oh-package.json5 text eol=crlf
+reference/test/xts/acts/testfwk/uitest/Test.json text eol=crlf
+reference/test/xts/acts/testfwk/uitest/entry/oh-package.json5 text eol=crlf
+reference/test/xts/acts/testfwk/uitest/entry/src/main/module.json5 text eol=crlf
+reference/test/xts/acts/testfwk/uitest/entry/src/ohosTest/module.json5 text eol=crlf
+reference/test/xts/acts/testfwk/uitest/entry/src/ohosTest/ets/testability/TestAbility.ets text eol=crlf
+reference/test/xts/acts/testfwk/uitest/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ts text eol=crlf
+reference-evidence/ActsBootstrapTest.xml text eol=crlf
