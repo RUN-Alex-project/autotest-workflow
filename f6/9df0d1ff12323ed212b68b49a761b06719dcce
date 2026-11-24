@@ -1,5 +1,7 @@
 .gitignore
   s_35f6d5c0bdc5c1::t_5a6caf03fdf89d 65
+frontend/src/views/exec/styles/dialog.css
+  s_35f6d5c0bdc5c1::t_3b51592ff8e499 132,135,145,147-149,177-181,185-188,190-191,201-202,431
 ---
 {
   "schema_version": "authorship/3.0.0",
