@@ -1,0 +1,20 @@
+references/cloud_agent/source/src/demo_rtc_ai.c
+  s_16c063cd97b5cc::t_fcd09c466b2902 20-22,35-38,49-130,134-135,139-151,154-161,167-170,174-177,181-189,191,193,198-199,201,211,213-218,220-245,249-258
+  s_16c063cd97b5cc::t_415e6c8f0198bf 152-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ddf8fc1256558b7ad2383e825c0ee84c6860b217",
+  "prompts": {},
+  "sessions": {
+    "s_16c063cd97b5cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2079b-6944-7470-9886-a9a1933d0d8d",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
