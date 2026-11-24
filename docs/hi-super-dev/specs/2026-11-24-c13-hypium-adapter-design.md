@@ -278,3 +278,78 @@ the raw command output.
   `uitest dumpLayout` in Test.json.
 - Tests include path/symlink escapes and a dynamic parent-HEAD check instead of
   a hard-coded old parent revision.
+
+## Second Review Corrections
+
+The second review exposed remaining producer/executor gaps. These decisions
+replace the earlier incomplete chain.
+
+### Tracked Fixtures And Reference Identity
+
+All required reference files now live under
+`tests/fixtures/hypium/reference/` and
+`tests/fixtures/hypium/reference-evidence/`. No test depends on ignored
+`.hi-super-dev` content for correctness.
+
+Reference identity is content-bound, not path-bound. The
+`reference-provenance.json` marker declares every required source file and its
+SHA-256. Both producer and adapter must validate the marker, all declared file
+hashes, and absence of local `.git`. A copied marker without matching source
+bytes is not sufficient. Real Git identity still requires an available stable
+Git repository and exact current HEAD.
+
+### Evidence Executor
+
+Add `autotest_workflow/adapters/hypium_evidence.py` as the controlled evidence
+executor. `hypium_adapter.py` remains responsible for matching, planning, and
+normalization; the executor owns actual file staging and conversion when a
+later authorized runner invokes the plan. It is never executed during planning.
+
+The executor exposes these commands:
+
+```text
+python -m autotest_workflow.adapters.hypium_evidence stage
+python -m autotest_workflow.adapters.hypium_evidence build-manifest
+python -m autotest_workflow.adapters.hypium_evidence capture
+```
+
+`stage` validates a real OpenHarmony root (including `.gn`,
+`build/hb/main.py`, `build/scripts/tools_checker.py`, and `prebuilts/`) and
+copies it into an isolated run source root. The L2 positive fixture uses the
+real server source root, never the bounded sample directory. This keeps build
+output outside the real repository.
+
+`build.sh --product-name <product> --build-target ActsUiTest` runs only in the
+staged source root. `build-manifest` computes the three HAP paths and hashes
+after the build and writes the manifest consumed by L3.
+
+### Real Task Log And UI Capture
+
+The task log path is the real
+`reports/<run-id>/log/task_log.log`, not `logs/xdevice.task.log`.
+
+After xDevice completes, `capture` reads the real task log, extracts the raw
+`uitest dumpLayout` JSON object, writes the raw JSON and a separate capture
+manifest, and binds the case/device/run/timestamp/source hash. This is the only
+approved dumpLayout conversion path. Tests execute this helper only on
+controlled files, never on a device.
+
+### Time And Path Binding
+
+The xDevice XML root `starttime`, `endtime`, `timestamp`, and testcase
+timestamps must all lie inside the current run interval. Old XML cannot pass by
+rewriting run IDs or artifact hashes. Positive fixtures use current-run
+timestamps instead of preserving the captured September dates.
+
+`run_id` must match `^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$`. Report roots are
+containment-checked before any L3 plan is emitted.
+
+### Producer And Protocol
+
+- The selected `it` analysis masks string literals as well as comments, so UI
+  text inside a log string cannot create a UI case.
+- Producer readiness requires the exact C13 source path and rejects duplicate
+  node IDs instead of silently selecting the first file.
+- `verification_plan(case)` uses the same execution-context envelope as the
+  existing C09-C12 adapters. The base Protocol accepts `JsonObject`; no second
+  parameter or alternate case-only planner is introduced.

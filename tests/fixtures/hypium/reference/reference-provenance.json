@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "reference_kind": "bounded_openharmony_reference_copy",
+  "execution_identity": "UNKNOWN-REFERENCE-SOURCES-NO-GIT",
+  "source_repository": "test/xts/acts",
+  "source_revision": "37cc613a2dfb0d5517bd03f9483f767d6f5eddea",
+  "source_root": "/home/jiangsongrun/aiottest2/openharmony",
+  "source_host": "192.168.81.180",
+  "module": "test/xts/acts/testfwk/uitest",
+  "case_node": "uitestUiWindowTest#testApi9_UiWindow_getBundleName",
+  "captured_at": "2026-11-24",
+  "files": {
+    "build.sh": "510f780f85f68d105292d054791c4fbb854ab55bd6d9c67481eeb5e83401f04f",
+    "test/testfwk/xdevice/plugins/ohos/src/ohos/drivers/oh_jsunit_driver.py": "5d339ccb24221a3e58e218c5cbb6e375283584aa9e249bed9b7989ab9a07898c",
+    "test/xts/acts/testfwk/uitest/BUILD.gn": "aa439f3fd3525474d777519df0659d76fe355ea04f055d7b8d46ba6a509b9946",
+    "test/xts/acts/testfwk/uitest/oh-package.json5": "fcda7e9839ea8c8b37527109b2684554b9067de4b7e7f787522ecc9d334ca234",
+    "test/xts/acts/testfwk/uitest/Test.json": "5b785334cad3931143295c509b66cd4a6526904648b413ea8fc42921fa402234",
+    "test/xts/acts/testfwk/uitest/entry/oh-package.json5": "4ab5bf021a11b5a1240d518bc8996b3df14df97692b26ce8f95508ff8130cc6c",
+    "test/xts/acts/testfwk/uitest/entry/src/main/module.json5": "7d8908067be59d611a629e614697e710fc9ea16cb7cec1ad5448b81b33e1a448",
+    "test/xts/acts/testfwk/uitest/entry/src/ohosTest/module.json5": "03014f8f98572669bb6cae7fdc1b0def868694f556c94946d3ee4fd4191dad43",
+    "test/xts/acts/testfwk/uitest/entry/src/ohosTest/syscap.json": "a9456fef3e2d4758a9c6eaddf61357407a652635ac7f27e88094a311da228578",
+    "test/xts/acts/testfwk/uitest/entry/src/ohosTest/ets/test/List.test.ets": "aa75a02d9924c8b821bc7d39cb30d2b8e3a836419890243da2af9d84a6fdb210",
+    "test/xts/acts/testfwk/uitest/entry/src/ohosTest/ets/test/UitestEnum.test.ets": "3680950e6b91f87f80a1d4c2caf9d6ef9f9684c243f294736369c9893e2581cb",
+    "test/xts/acts/testfwk/uitest/entry/src/ohosTest/ets/test/UitestUiWindow.test.ets": "7062bf7925a26f806568a2938cece424556fedc2cecdc03b335a6af4a78e48f5",
+    "test/xts/acts/testfwk/uitest/entry/src/ohosTest/ets/testability/TestAbility.ets": "e2c891e8deb83eb912cb3302810b257fdfb5bce68f4ba72b52790131d3b63d33",
+    "test/xts/acts/testfwk/uitest/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ts": "0e5dcbe2d8d6171cca4bb1d02d8f5234e0977ede367811f95aacc3013d3db779"
+  },
+  "supporting_evidence": {
+    "ActsBootstrapTest.xml": "6ba9162cbe17f167122adaf97133f739843923ff4b5ee6d3a969539fe1fb1b0a",
+    "ui_driver_test.cpp": "c0edb73577e1510a25e486b8fc60f6c621e6a69218bc92cc045f696b1d9c55c8"
+  },
+  "git_metadata_included": false
+}
