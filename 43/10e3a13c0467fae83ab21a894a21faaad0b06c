@@ -1,0 +1,20 @@
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_59dc50c5bf4457::t_c0dcb9268dd1b9 3,7
+  s_59dc50c5bf4457::t_520ce65ec081d5 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4310e3a13c0467fae83ab21a894a21faaad0b06c",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
