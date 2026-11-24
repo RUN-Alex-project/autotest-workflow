@@ -517,3 +517,102 @@ CR-V3-1 closed before this correction passes independent review. After tests
 and documents are frozen, regenerate the candidate and complete diff. No
 document or code edit is allowed during the final re-review; any subsequent
 change requires a new candidate and review.
+
+## Fifth Review Corrections
+
+The fifth review found boundary gaps after the receipt-chain correction. These
+rules extend, rather than weaken, the fourth-review contract.
+
+### Git Checkouts And Canonical Source Trees
+
+A normal Git checkout or linked worktree is an eligible isolated source input.
+Do not reject `build_root/.git` merely because it exists. The existing
+`source_root == build_root`, approved-input, and shared-test-repository checks
+remain binding.
+
+Canonical tree hashing and stage copying must both exclude `.git`, whether it
+is a directory or a regular file. Add positive plan/stage controls for both
+forms. A shared test repository or mismatched source/build roots remains
+invalid.
+
+The original approved source root must not contain a top-level `out` directory
+at stage time. Stage computes the original digest without build-output
+exclusions and therefore records a source-only tree. Build recomputes that
+same digest before launch.
+
+After the child runs, source-only revalidation excludes the top-level `out`
+directory but includes every other non-`.git` file. The resulting digest and
+file count must equal the stage manifest immediately before manifest
+projection and again during L3 normalization. Any new, removed, or changed
+non-output source file fails. Controlled test markers belong under the run
+root, not the staged source root.
+
+### Exact HAP Identity
+
+HAP paths are canonical run-root-relative POSIX paths. Absolute paths are
+invalid even when they resolve inside the approved output root. Each record
+must satisfy all of:
+
+- `name` equals the required basename;
+- the lexical path equals `<approved-output-root-relative>/<name>`;
+- no path component is a symlink or junction;
+- the lexical final path is an existing regular file;
+- resolved parent, current SHA-256, current size, and run ID match.
+
+Same-root links, role swaps with byte-identical content, renamed copies, and
+absolute-inside-root paths must all fail.
+
+### Closed XML Vocabulary And Time Interval
+
+The accepted pass XML vocabulary is exactly `testsuites`, `testsuite`, and
+`testcase`. Reject every namespaced element and every other element anywhere
+in the document before counting suites or outcomes. The root has exactly one
+direct and total suite, and the suite has exactly one direct and total selected
+case. Namespaced failure/skipped elements and nested suites cannot bypass the
+checks.
+
+xDevice timestamps must match a full date-time grammar with seconds, optional
+fraction, and either a space or `T` separator. Date-only values are invalid.
+Aware values may use `Z` or an RFC3339 offset; naive values use the approved
+offset. Apply the same full-date-time rule in capture. Require root
+`starttime < endtime`, in addition to the existing current-run bounds, for
+both separator forms.
+
+### Non-Contradictory Classification
+
+`adapter_classification` has exactly `kind`, `failure_class`, and
+`reason_code`. A pass requires kind `hypium_ui_passed` and null failure/reason
+fields. Top-level raw `verdict` may be absent or `passed`; top-level
+`failure_class` and `reason_code` may be absent or null. Every contradictory
+value fails instead of being normalized into a pass.
+
+Execution-evidence `stdout_path`, `stderr_path`, `task_log_path`, `xml_path`,
+`dump_layout_path`, and `capture_manifest_path` must equal both their
+top-level counterparts and the canonical artifact roles.
+
+### Build Timeout
+
+The L2 build timeout is 3600 seconds by default and is passed to
+`subprocess.run(timeout=...)`. A timeout is logged and returns exit code 124
+with a failed, incomplete receipt containing the timeout value and
+`timed_out=true`; no successful HAP or build manifest is emitted. Successful
+receipts carry `timed_out=false` and the same timeout used by the plan.
+Controlled timeout tests use a short explicit test timeout, not a real build.
+
+### Documentation And Whitespace Gate
+
+Update the historical 361 count to 435, distinguish the original bounded
+evidence copy from the tracked fixture, and keep review-status wording valid
+both before and after the final verdict.
+
+The six upstream fixture trailing-whitespace locations are intentional bytes
+protected by provenance hashes. Do not normalize them. The complete diff gate
+consists of:
+
+1. `git diff --check` over every non-reference path;
+2. exact path-scoped exclusion of `tests/fixtures/hypium/reference/**` and
+   `tests/fixtures/hypium/reference-evidence/**`;
+3. verification of every declared fixture and supporting-evidence hash.
+
+Record those six known locations and the scoped command in the verification
+document. No unscoped whitespace error is silently ignored.
