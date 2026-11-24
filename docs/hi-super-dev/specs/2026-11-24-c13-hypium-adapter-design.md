@@ -402,3 +402,118 @@ normalization test with current-run timestamps and the expected device SN.
   clean-checkout verification, so CRLF cannot change reference hashes.
 - `docs/testing/2026-11-24-c13-hypium-adapter-verification.md` is created
   before commit with exact-byte evidence and all NOT_RUN boundaries.
+
+## Fourth Review Corrections
+
+The fourth review demonstrated that an executor receipt is insufficient when
+the staged script can change after staging and when L3 does not consume the
+stage/build receipts. The following rules are binding for the correction.
+
+### Approved Source Identity
+
+`approved_inputs.build.source_tree_sha256` is required. Stage receives it as
+`--expected-tree-sha256`; it is not inferred from a mutable source directory
+after copying.
+
+The canonical tree digest covers every regular file below the source root,
+excluding any `.git` directory. Sort by the UTF-8 relative POSIX path and hash
+the concatenation of:
+
+```text
+<relative-path-utf8> NUL <decimal-file-size> NUL <lowercase-file-sha256> LF
+```
+
+Symlinks and junctions remain forbidden. Stage verifies the original digest,
+copies the tree, verifies the staged digest again, and records the approved
+digest and file count in `stage-manifest.json`. Before process launch, build
+revalidates the same staged tree digest and requires the real approved
+`build.sh` SHA-256. The script hash is checked again before manifest creation.
+
+The synthetic source tree used by controlled tests is only a process harness;
+it is not evidence that a real OpenHarmony product tree was staged or built.
+The real static producer remains bound to the separate ActsUiTest reference.
+
+### Fresh Build Products And Receipt Order
+
+The exact staged output directory
+`source-root/out/<product>/packages/phone` must not exist before the build.
+Build refuses a pre-populated output rather than deleting or reusing it. A
+zero exit code is not enough: all three required HAPs must appear below that
+new directory.
+
+The successful order is:
+
+1. Run the unchanged approved script and capture its actual combined log and
+   exit code.
+2. On exit zero, validate the three new HAPs and write `hap-manifest.json`
+   once, including byte size, SHA-256, path, and run ID.
+3. Write `build-execution.json` with the stage manifest path/hash, source tree
+   digest, exact argv/cwd, approved script hash, log path/hash, absolute
+   contained output root, HAP manifest path/hash, exit code, and completion.
+4. Write `build-manifest.json` as a projection of the existing HAP manifest
+   and receipt, including both hashes. Never rewrite the HAP manifest after
+   the receipt is emitted.
+
+The separate post-build `build-manifest` step is removed from the verification
+plan. The helper command may remain only as a manifest projection that
+validates the existing receipt and HAP manifest; it cannot create a new HAP
+identity or self-attest a build.
+
+### L3 Receipt Consumption
+
+`stage_manifest` and `build_receipt` join the required artifact roles. Their
+canonical paths are `artifacts/stage-manifest.json` and
+`artifacts/build-execution.json`. Raw execution evidence, approved build
+inputs, artifact bindings, attachments where applicable, and
+`evidence_paths` must bind their current bytes.
+
+L3 normalization must open and validate both documents, not merely check
+their names. It requires:
+
+- the approved source root and tree digest;
+- an existing contained staged source directory and the exact build cwd;
+- the approved script, log, stage manifest, HAP manifest, and receipt hashes;
+- identical run/product/target/argv and a zero, completed build;
+- one resolved output root shared by approved inputs, receipt, build manifest,
+  HAP manifest, and every HAP parent directory.
+
+The positive L3 fixture must feed actual `stage_source()` and
+`execute_build()` outputs into `normalize_result()`. A controlled test may
+substitute only the process argv at the existing `_process_build_argv()` seam
+while running a real child process. It must not replace the staged
+`build.sh`, rewrite receipts, or hand-build a success manifest. Removing or
+altering either receipt, changing the output root, replacing a HAP after the
+receipt, or using a pre-existing output must fail.
+
+### Explicit Naive Timestamp Offset
+
+`run.result_backend.naive_timestamp_offset` is required and accepts only `Z`
+or an RFC3339 `+HH:MM` / `-HH:MM` offset. It describes the host timezone for
+timezone-naive xDevice XML and task-log timestamps; aware values keep their
+own offset. The execution backend must carry the same value.
+
+The capture command receives `--naive-timestamp-offset` and applies it to the
+XML run interval and task-log capture time before converting `captured_at` to
+UTC. L3 XML validation uses the same approved offset. Positive controls must
+cover a non-UTC offset and both space-separated and `T`-separated naive forms.
+
+### XML, Evidence List, And HAP Size
+
+Require exactly one total `testsuite` below the `testsuites` root and exactly
+one selected testcase. Nested suites are rejected, so an inner failure or
+skipped summary cannot be hidden from root/direct-suite validation.
+
+Before any pass check, `evidence_paths` must be a list of unique, non-empty
+strings. Membership checks use that validated list. A scalar string, mixed
+list, duplicate entry, or sanitized empty list cannot satisfy artifact roles.
+
+Every HAP record requires a non-boolean integer `size_bytes` equal to the
+current file size in both build and run record validation.
+
+### Verification Freeze
+
+The verification report must use the corrected test hashes and must not claim
+CR-V3-1 closed before this correction passes independent review. After tests
+and documents are frozen, regenerate the candidate and complete diff. No
+document or code edit is allowed during the final re-review; any subsequent
+change requires a new candidate and review.
