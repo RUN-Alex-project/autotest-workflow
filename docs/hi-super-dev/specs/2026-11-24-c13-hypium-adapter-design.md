@@ -698,3 +698,15 @@ conversion and return the existing schema-shaped invalid-summary result.
 Malformed capture XML catches `xml.etree.ElementTree.ParseError` in
 `_xml_run_interval()` and at the CLI error boundary, producing deterministic
 exit 2 with no dump or capture manifest.
+
+## Eighth Review Corrections
+
+Every XML outcome counter has an independent maximum of 18 decimal digits,
+checked before `int()` regardless of Python's `int_max_str_digits` setting.
+Oversized all-zero and nonzero values fail at root, suite, and testcase.
+
+Include `LookupError` in adapter and capture XML error boundaries so unknown
+XML encodings return schema-shaped non-pass results or controlled CLI exit 2
+without a traceback/artifact. Catch `ValueError` from oversized numeric JSON
+in `_json_file_mapping()` and the raw dumpLayout parser, returning the existing
+stable non-pass reason without changing global interpreter limits.
