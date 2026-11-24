@@ -719,3 +719,19 @@ probe/route context JSON, xDevice `devices`, raw dumpLayout, capture task-log
 extraction, and the CLI fail-safe. Apply the same boundary to recursive dump
 node validation. Do not change global recursion or integer limits, and do not
 permit a traceback or capture artifact from this malformed evidence class.
+
+## Tenth Review Corrections
+
+`_safe_identifier()` preserves its existing deterministic invalid-ID format
+for ordinary values but converts `RecursionError` during digest generation to
+a stable invalid identifier. Public `normalize_result()` has a final
+`RecursionError` guard returning the existing schema-shaped
+`hypium_result_coordinates_malformed` result. Deep `case_id`, `contract_id`,
+and `vector_id` values are covered on both runtimes without global limit
+changes.
+
+The producer's four JSON boundaries (`reference-provenance.json`, C13
+`Test.json`, `package.json`, and CppTestLite `Test.json`) catch
+`RecursionError` and return their existing malformed/non-ready outcomes:
+`False`, no configuration match, or `None` as appropriate. No public probe or
+producer parser exposes a recursion traceback.
