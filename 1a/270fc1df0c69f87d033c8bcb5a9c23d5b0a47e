@@ -1,0 +1,27 @@
+.dockerignore
+  s_a1ed7198bde0fd::t_884e2f123303e6 41-42
+open_source/codegraph/offline-bundles/README.md
+  s_a1ed7198bde0fd::t_884e2f123303e6 1-20
+open_source/codegraph/scripts/npm-shim.js
+  s_a1ed7198bde0fd::t_884e2f123303e6 11,13-16,23-25,31,34,36-38,72-88,99-186
+open_source/codegraph/__tests__/npm-shim.test.ts
+  s_a1ed7198bde0fd::t_cc9d315b238f9d 2-3,5-7,14,16,19-21,24-30,35-42,46,48,51-62,65-74,77-80,86-88,95-97,100-102,104-106,109-110,112-114,116-118,121-122,124-125,127-130,133-134,137,139-148,150-153,156,158-166,169,171-173,175,177-184,186-189,191-194,196-197,199-217,219-227
+open_source/codegraph/offline-bundles/v1.5.0/SHA256SUMS
+  s_a1ed7198bde0fd::t_884e2f123303e6 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1a270fc1df0c69f87d033c8bcb5a9c23d5b0a47e",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

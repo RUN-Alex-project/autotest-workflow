@@ -1,0 +1,20 @@
+services/ims/input_event_hub.cpp
+  h_a4b61d61faf553 18-28,48,64-66,69-73,75-117,119-196,198-202,205-218,223-229,275,277-281,285-291,299-300,334-339,341-344,346
+services/ims/input_event_hub.h
+  h_a4b61d61faf553 20-24,71-82
+services/ims/input_manager_service.cpp
+  h_a4b61d61faf553 84
+services/wms/lite_wm.cpp
+  h_a4b61d61faf553 608,610,676-678,680-681
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e84350a536f691e890449f8d369d66eae4ac2ca9",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}

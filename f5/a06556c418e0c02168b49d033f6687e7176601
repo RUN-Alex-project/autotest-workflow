@@ -1,0 +1,19 @@
+a.txt
+  s_f802522a002968::t_d4e35c36691b14 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f5a06556c418e0c02168b49d033f6687e7176601",
+  "prompts": {},
+  "sessions": {
+    "s_f802522a002968": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795432605038736600",
+        "model": "unknown"
+      },
+      "human_author": "t <t@t>"
+    }
+  }
+}
