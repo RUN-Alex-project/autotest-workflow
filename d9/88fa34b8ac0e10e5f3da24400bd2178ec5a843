@@ -1,0 +1,19 @@
+references/cloud_agent/rootfs/CMakeLists.txt
+  s_16c063cd97b5cc::t_3b5383feaebd84 120-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d988fa34b8ac0e10e5f3da24400bd2178ec5a843",
+  "prompts": {},
+  "sessions": {
+    "s_16c063cd97b5cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2079b-6944-7470-9886-a9a1933d0d8d",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
