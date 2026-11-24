@@ -1,0 +1,137 @@
+apps/cv610_ev_board/references/companion_terminal/testkit/media_fixture.c
+  s_59dc50c5bf4457::t_97768c34afd8ae 16,148,167,444-464
+apps/cv610_ev_board/references/companion_terminal/docs/持续对话与视觉工具设计.md
+  s_59dc50c5bf4457::t_c74cf48a766bfe 111
+apps/cv610_ev_board/references/companion_terminal/testkit/gesture_fake.c
+  s_59dc50c5bf4457::t_b69298379aea2d 21,71,103
+  s_59dc50c5bf4457::t_fd3c9d87bd2138 20,72-73,100-102,104,106-108
+apps/cv610_ev_board/references/companion_terminal/testkit/gesture_test.c
+  s_59dc50c5bf4457::t_fd3c9d87bd2138 254-255,257-258,260-265,269-270
+  s_59dc50c5bf4457::t_2ec388468efda2 256,259,266-268
+apps/cv610_ev_board/references/companion_terminal/source/media/media.h
+  s_59dc50c5bf4457::t_97768c34afd8ae 32-34
+apps/cv610_ev_board/references/companion_terminal/source/media/media_host.c
+  s_59dc50c5bf4457::t_97768c34afd8ae 211-219
+apps/cv610_ev_board/references/companion_terminal/docs/preview/README.md
+  s_59dc50c5bf4457::t_d4329d17bd0f32 90,94
+  s_59dc50c5bf4457::t_56e3f652d1ec7d 89,91-93
+apps/cv610_ev_board/references/companion_terminal/cmake/gesture.cmake
+  s_59dc50c5bf4457::t_29a33d1b9640ec 108-109
+  s_59dc50c5bf4457::t_144f69a412218a 117-118
+apps/cv610_ev_board/references/companion_terminal/testkit/identity_test.c
+  s_59dc50c5bf4457::t_515d98ea5f7972 198-213,244
+apps/cv610_ev_board/references/companion_terminal/testkit/gesture_README.md
+  s_59dc50c5bf4457::t_c5b984bf8e30d1 36
+apps/cv610_ev_board/references/companion_terminal/testkit/dialog_test.py
+  s_59dc50c5bf4457::t_4251007fa8b5d9 316-317,321-323,327
+  s_59dc50c5bf4457::t_a1dfe8aa27638d 318-320,324-326
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_56e3f652d1ec7d 12
+  s_59dc50c5bf4457::t_c5b984bf8e30d1 16
+  s_59dc50c5bf4457::t_c74cf48a766bfe 17
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  s_59dc50c5bf4457::t_5eafb4ba8b6b58 3335-3337
+  s_59dc50c5bf4457::t_70a82ede3b204b 3256-3258
+  s_59dc50c5bf4457::t_3b71a81ffe7c21 1261,1269-1271,1280-1281
+  s_59dc50c5bf4457::t_11b683443e8ed9 2827-2834,2843,2855,2857,2875,2878,2883-2884,2887,2889
+  s_59dc50c5bf4457::t_1df9db69488a43 1129
+  s_59dc50c5bf4457::t_6a0e813620b84e 1241-1243
+  s_59dc50c5bf4457::t_aa7ca4f7fd78f8 1211-1212
+  s_59dc50c5bf4457::t_ccfde6eabc3c99 3070
+  s_59dc50c5bf4457::t_6347ed7ce5da16 195
+  s_59dc50c5bf4457::t_d10fd3c18a30d9 1051-1055
+  s_59dc50c5bf4457::t_c11334c6be1f84 3282
+  s_59dc50c5bf4457::t_28d17d7cf5b11c 1124-1128,1131-1132
+  s_59dc50c5bf4457::t_6162d1825f0245 3452-3456
+  s_59dc50c5bf4457::t_691cf252da25b3 2971-2986
+  s_59dc50c5bf4457::t_ddf35d522cd85a 4145-4174
+  s_59dc50c5bf4457::t_9cfaf84e8af8cf 278-289,1130
+  s_59dc50c5bf4457::t_2e5f0cddd397b1 3450-3451,3457,3464,3471-3474,3476-3502
+  s_59dc50c5bf4457::t_76045943e7992f 1282,4924-4925,4963-4970
+  s_59dc50c5bf4457::t_eb2df7235e6d66 1171,1174,1178,1181-1182,1184-1187,1191
+  s_59dc50c5bf4457::t_70ed1b7755bec3 3475
+  s_59dc50c5bf4457::t_872521abd1be84 339,464
+  s_59dc50c5bf4457::t_a7c787dee0e42a 134
+apps/cv610_ev_board/references/companion_terminal/testkit/gesture_npu_fault_test.c
+  s_59dc50c5bf4457::t_7f089cf472d6c9 12
+  s_59dc50c5bf4457::t_144f69a412218a 35,109-114,337-372,393-394
+apps/cv610_ev_board/references/companion_terminal/source/identity/identity.c
+  s_59dc50c5bf4457::t_515d98ea5f7972 75-79
+apps/cv610_ev_board/references/companion_terminal/docs/手势喇叭控制.md
+  s_59dc50c5bf4457::t_56e3f652d1ec7d 43
+  s_59dc50c5bf4457::t_a91908370ff0c0 44
+  s_59dc50c5bf4457::t_c5b984bf8e30d1 47-49
+apps/cv610_ev_board/references/companion_terminal/testkit/audio_lifecycle_test.c
+  s_59dc50c5bf4457::t_97768c34afd8ae 523,570
+  s_59dc50c5bf4457::t_0e76c96b1effaf 565-568
+apps/cv610_ev_board/references/companion_terminal/source/interaction/screen.h
+  s_59dc50c5bf4457::t_d1fd90b67e909e 26,85,143
+apps/cv610_ev_board/references/companion_terminal/source/gesture/gesture.c
+  s_59dc50c5bf4457::t_bbb861ab44776b 5,8,15,17-23,36,58-81,86-154,157-161,163-164,167,169-170,172-175,265,394,400,415,435
+apps/cv610_ev_board/references/companion_terminal/testkit/screen_test.c
+  s_59dc50c5bf4457::t_1e93b901cab881 591-601,610
+  s_59dc50c5bf4457::t_8ac7a66f53b327 628-629
+  s_59dc50c5bf4457::t_9f178e3f15e940 484,602-609,613-614
+  s_59dc50c5bf4457::t_6a6cf47dbdaa8b 586-590
+  s_59dc50c5bf4457::t_4f0b3d495d18d8 615,619
+  s_59dc50c5bf4457::t_48f8cfe8ff75a0 611-612
+apps/cv610_ev_board/references/companion_terminal/source/core/settings.h
+  s_59dc50c5bf4457::t_3b91f1da831ee2 17
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_59dc50c5bf4457::t_24cdc27869b015 263-264,268-269
+  s_59dc50c5bf4457::t_c74cf48a766bfe 267
+  s_59dc50c5bf4457::t_3209c4ff2ac415 266
+apps/cv610_ev_board/references/companion_terminal/source/identity/identity.h
+  s_59dc50c5bf4457::t_515d98ea5f7972 57-58
+apps/cv610_ev_board/references/companion_terminal/source/core/settings.c
+  s_59dc50c5bf4457::t_3b91f1da831ee2 283-288
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_59dc50c5bf4457::t_46adb4552ecb34 169,202
+  s_59dc50c5bf4457::t_a91908370ff0c0 194
+  s_59dc50c5bf4457::t_c74cf48a766bfe 168,237
+  s_59dc50c5bf4457::t_56e3f652d1ec7d 204
+  s_59dc50c5bf4457::t_8b8ec39c1b08ec 203
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_c74cf48a766bfe 93
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_1323fcf0dd7daa 16-31
+apps/cv610_ev_board/references/companion_terminal/source/interaction/screen.c
+  s_59dc50c5bf4457::t_deb82a357d4e31 2732
+  s_59dc50c5bf4457::t_586e74adfc5702 2746,2756,2758-2760,2763-2764,2766-2767,2769-2770,2773-2774
+  s_59dc50c5bf4457::t_a6f10c0ee180bd 630,638-640,671,680
+  s_59dc50c5bf4457::t_88b9c7e6a9a721 245
+  s_59dc50c5bf4457::t_4116ee221cd92e 2591
+  s_59dc50c5bf4457::t_7aa6dd60ae14db 672-678
+  s_59dc50c5bf4457::t_55cef30e367597 2724-2731,2757
+  s_59dc50c5bf4457::t_bfa43fb4459866 3565-3566
+  s_59dc50c5bf4457::t_d1fd90b67e909e 29-30,117
+  s_59dc50c5bf4457::t_a0eaa77be10ee9 2472-2505,2723
+  s_59dc50c5bf4457::t_4945f0ef303223 2722
+  s_59dc50c5bf4457::t_41eed3a42621c7 65-66
+  s_59dc50c5bf4457::t_effeee9a8fa16d 3621
+  s_59dc50c5bf4457::t_20dc3d2289948e 1246-1247
+  s_59dc50c5bf4457::t_8f192e9f4fc8cf 1790-1802,3620
+apps/cv610_ev_board/references/companion_terminal/source/media/media_cv610.c
+  s_59dc50c5bf4457::t_97768c34afd8ae 71,785-794,797,898,902,909,960,962,1018,1514-1540
+  s_59dc50c5bf4457::t_21614895c7c228 1541-1543
+apps/cv610_ev_board/references/companion_terminal/source/gesture/gesture_backend.h
+  s_59dc50c5bf4457::t_92a94eb363169a 11
+apps/cv610_ev_board/references/companion_terminal/source/gesture/gesture_npu.c
+  s_59dc50c5bf4457::t_92a94eb363169a 327-331
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6dc901c86395d30654dbdfccbd82dd2fb08464f8",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
