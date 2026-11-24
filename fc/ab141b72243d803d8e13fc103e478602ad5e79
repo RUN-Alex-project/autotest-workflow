@@ -1,0 +1,21 @@
+quick_50.py
+  s_2ed5678c7f1dd1::t_efa8c3d540bd51 1-41,43,45-50
+  s_2ed5678c7f1dd1::t_c272c44a34f2ae 42,44
+  s_2ed5678c7f1dd1::t_1a902844b86327 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fcab141b72243d803d8e13fc103e478602ad5e79",
+  "prompts": {},
+  "sessions": {
+    "s_2ed5678c7f1dd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ca97-bc17-7b33-a820-857313c2d44a",
+        "model": "deepseek-flash"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}

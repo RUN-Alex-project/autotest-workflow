@@ -1,0 +1,19 @@
+vendor/hisilicon/tv_hi3751v670/patch/foundation/multimedia/drm_framework/0001-drm-framework-ut-err-convertor.patch
+  s_ba46e71fb831c4::t_9063efd8cc45eb 1-554
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "26be323e47453910d85117fdeb05671c57038378",
+  "prompts": {},
+  "sessions": {
+    "s_ba46e71fb831c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8a178df-f39b-4719-8107-319bb3fb46ac",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "dongming <3062660734@qq.com>"
+    }
+  }
+}
