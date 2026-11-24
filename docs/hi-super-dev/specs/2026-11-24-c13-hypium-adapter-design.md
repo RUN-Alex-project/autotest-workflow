@@ -735,3 +735,20 @@ The producer's four JSON boundaries (`reference-provenance.json`, C13
 `RecursionError` and return their existing malformed/non-ready outcomes:
 `False`, no configuration match, or `None` as appropriate. No public probe or
 producer parser exposes a recursion traceback.
+
+## Eleventh Review Corrections
+
+The invalid-identifier and final public-normalization boundaries catch both
+`ValueError` and `RecursionError`, returning the existing schema-shaped
+malformed result for oversized integer coordinates while preserving the exact
+small-integer digest. Provenance parsing applies the same `ValueError`
+malformed/non-ready rule.
+
+Producer provenance validation requires the exact recorded origin metadata:
+`source_root=/home/jiangsongrun/aiottest2/openharmony` and
+`source_host=192.168.81.180`. This does not constrain the local fixture path;
+it only prevents producer readiness from disagreeing with the adapter.
+
+Windows clean-clone evidence records `git -c core.longpaths=true status
+--short --branch` and its empty change output. The long-path setting is a
+per-command option, not a repository or system configuration change.
