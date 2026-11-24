@@ -1,0 +1,19 @@
+task_list.c
+  s_691f5651bd150c::t_e9785c5777b962 1-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4ecfbedbdeb9891febc7fc2754651d12f6fa0efa",
+  "prompts": {},
+  "sessions": {
+    "s_691f5651bd150c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "510c95f6-6b5e-4343-a307-dadc514f2d7e",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "chenruilong <MousyCat>"
+    }
+  }
+}
