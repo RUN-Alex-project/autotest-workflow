@@ -1,0 +1,16 @@
+display/hal/BUILD.gn
+  h_a4b61d61faf553 17
+display/interfaces/include/display_layer.h
+  h_a4b61d61faf553 776-778,781-789
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7be2f3e6c3b67e616958f9f414ca43ad14cb4037",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+hello.py
+  s_8e1c0115b0aa1a::t_2236195f0ad887 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7ee0601c94453af63a58acac1c1eb367c3c77779",
+  "prompts": {},
+  "sessions": {
+    "s_8e1c0115b0aa1a": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a1f859-82e2-7275-976b-c423aeaea08d",
+        "model": "remote-magpie/codex/gpt-6.2-sol"
+      },
+      "human_author": "d30087781 <gitai-test@example.invalid>"
+    }
+  }
+}
