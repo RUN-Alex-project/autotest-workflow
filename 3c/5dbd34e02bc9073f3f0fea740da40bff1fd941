@@ -1,0 +1,47 @@
+docs/SRC-CODE-GUIDE.md
+  s_a1ed7198bde0fd::t_a6b5b65b16e9ec 40,102
+src/nlq_jobs.py
+  s_a1ed7198bde0fd::t_ea53c9a439375a 13-16,49-50,93,104,106-111,168-169,184,186,198,200,225,245-246,273-279
+  s_a1ed7198bde0fd::t_f940ae293e7440 103,112,303-317
+src/nl_query_server.py
+  s_a1ed7198bde0fd::t_7701acddcfcea2 18,25-27,29,90-95,519-522,525,530-533,552,591,603-606,619-620,658,668-671,681
+tests/test_chip_mcp.py
+  s_a1ed7198bde0fd::t_c5ec7b6d4c440d 10-13,27-31,95-96,401,406-410
+src/nlq_command.py
+  s_a1ed7198bde0fd::t_ea53c9a439375a 1-6,9-13,22-120
+  s_a1ed7198bde0fd::t_a6b5b65b16e9ec 7-8,14-21
+src/entrypoint.sh
+  s_a1ed7198bde0fd::t_7701acddcfcea2 295,312
+tests/test_nl_server.py
+  s_a1ed7198bde0fd::t_c5ec7b6d4c440d 18,22-24,226-227,253-259,261-262
+src/mcp_stdio_bridge.py
+  s_a1ed7198bde0fd::t_7701acddcfcea2 24,26,42-44,260-272,280,352,545,551,553
+Dockerfile
+  s_a1ed7198bde0fd::t_7701acddcfcea2 92,102-103
+tools/codegraph_client.py
+  s_a1ed7198bde0fd::t_c5ec7b6d4c440d 20,22-23,36,44-45,47-48
+docs/API.md
+  s_a1ed7198bde0fd::t_f940ae293e7440 605,609-611,615-616
+  s_a1ed7198bde0fd::t_03e8c1cb55446d 617
+tests/test_command_validation.py
+  s_a1ed7198bde0fd::t_f940ae293e7440 1-30,33-154,178-205,208-227
+  s_a1ed7198bde0fd::t_4218d672b2baba 31-32
+  s_a1ed7198bde0fd::t_c27c14e425dba4 206-207
+  s_a1ed7198bde0fd::t_a6b5b65b16e9ec 155-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3c5dbd34e02bc9073f3f0fea740da40bff1fd941",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+BUILD.gn
+  h_a4b61d61faf553 124-126
+frameworks/hals/hi_fbdev.cpp
+  h_a4b61d61faf553 70-88
+interfaces/innerkits/hals/hi_fbdev.h
+  h_a4b61d61faf553 54-61
+interfaces/kits/gfx_utils/graphic_types.h
+  h_a4b61d61faf553 193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8bed6dec85efecefd4ed9a1b4d9ec3e1d154b465",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}

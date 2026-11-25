@@ -1,0 +1,16 @@
+setup-member.ps1
+  h_eca1d7a35f1172 1-492
+setup-member.sh
+  h_eca1d7a35f1172 1-536
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "56f0ceb21829b1f3beb2c0ff40f2114c04654ab1",
+  "prompts": {},
+  "humans": {
+    "h_eca1d7a35f1172": {
+      "author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
