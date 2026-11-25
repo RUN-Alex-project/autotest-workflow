@@ -1,0 +1,32 @@
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_59dc50c5bf4457::t_73853a1c136039 290-295
+apps/cv610_ev_board/references/companion_terminal/docs/issues/README.md
+  s_59dc50c5bf4457::t_b545a2a0aab793 11-12
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_03bf0eeeb7653d 124-143
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_b545a2a0aab793 21-25
+apps/cv610_ev_board/references/companion_terminal/docs/issues/004-qq-tool-protocol-leak.md
+  s_59dc50c5bf4457::t_03bf0eeeb7653d 64-72
+  s_59dc50c5bf4457::t_b545a2a0aab793 1-63,73-77
+apps/cv610_ev_board/references/companion_terminal/docs/issues/005-display-touch-unresponsive.md
+  s_59dc50c5bf4457::t_b545a2a0aab793 1-34
+apps/cv610_ev_board/references/companion_terminal/zeroclaw/patches/0003-companion-dsml-protocol-guard.patch
+  s_59dc50c5bf4457::t_848e8a85c050da 1-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eedf7207cda19ab741bed9f5b86b2b7a77ea689c",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
