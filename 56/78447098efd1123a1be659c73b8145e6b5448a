@@ -1,0 +1,21 @@
+backend/apps/requirement_mgmt/tests/test_permissions.py
+  s_98e11af1f09538::t_f50a8f03024ad6 1-46
+backend/apps/requirement_mgmt/permissions.py
+  s_98e11af1f09538::t_1ffe59e6cc0c1f 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5678447098efd1123a1be659c73b8145e6b5448a",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}
