@@ -1,0 +1,14 @@
+common/hal/display/BUILD.gn
+  h_a4b61d61faf553 175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "906318252006060ba9821924e1adc081cd6951ac",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}
