@@ -1,0 +1,19 @@
+ai_generated_test.py
+  s_3a4f89686be432::t_c5b039fe7998ce 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3216d0eb52c4ed115965e8c0f5bbdaa3151d00ff",
+  "prompts": {},
+  "sessions": {
+    "s_3a4f89686be432": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795489583188641300",
+        "model": "unknown"
+      },
+      "human_author": "qq_60205644 <qq_60205644@gitcode.com>"
+    }
+  }
+}
