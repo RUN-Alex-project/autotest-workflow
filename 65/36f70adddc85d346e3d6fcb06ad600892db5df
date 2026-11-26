@@ -1,0 +1,14 @@
+password_tool.py
+  h_4e82796433fd68 1-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.10",
+  "base_commit_sha": "6536f70adddc85d346e3d6fcb06ad600892db5df",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
