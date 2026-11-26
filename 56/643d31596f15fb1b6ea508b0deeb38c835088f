@@ -1,0 +1,20 @@
+.agents/skills/hi-aiot-skill-review/README.md
+  h_4e82796433fd68 7,9,15,23-24,32-33,45,100
+.agents/skills/hi-aiot-skill-review/SKILL.md
+  h_4e82796433fd68 3-4,28-29,32,71,76,79-84,90-92,162,166-168,179-180,193
+.agents/skills/hi-aiot-skill-review/references/report-template.md
+  h_4e82796433fd68 8,11,30,35-38
+.agents/skills/hi-aiot-skill-review/scripts/check_frontmatter.py
+  h_4e82796433fd68 1-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.9",
+  "base_commit_sha": "56643d31596f15fb1b6ea508b0deeb38c835088f",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

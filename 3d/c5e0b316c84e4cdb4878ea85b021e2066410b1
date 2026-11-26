@@ -1,0 +1,41 @@
+backend/apps/requirement_mgmt/serializers.py
+  s_98e11af1f09538::t_49983bc22a7fb7 1-25,27-50
+  s_98e11af1f09538::t_cb04ef02f8aaeb 26
+backend/apps/requirement_mgmt/services/tree.py
+  s_98e11af1f09538::t_0ce6e6add54b6f 1-99,101-107,109,111-114
+  s_98e11af1f09538::t_3f7cf40829ca1e 100,110
+  s_98e11af1f09538::t_cfbf66d00074ba 108
+backend/apps/requirement_mgmt/tests/test_query_api.py
+  s_98e11af1f09538::t_39d9a0f7bb91b4 167-171
+  s_98e11af1f09538::t_fe7fb8ef2e41d0 82-110,112-141,153-157,163-166,172-216
+  s_98e11af1f09538::t_b785a4d71ba6d4 142-152
+  s_98e11af1f09538::t_2eb30be8c9da68 1-81
+  s_98e11af1f09538::t_8bf8c2f9f3fa01 111
+  s_98e11af1f09538::t_b667ee64286c86 158-162
+backend/apps/requirement_mgmt/views.py
+  s_98e11af1f09538::t_6342e03109d07e 6,11,13,17
+  s_98e11af1f09538::t_71d76b2cc01e76 75,145,151
+  s_98e11af1f09538::t_82de81a089c842 79
+  s_98e11af1f09538::t_f58b6b40de289f 73-74,76-78,80-116,122-144,146-150,152-159
+  s_98e11af1f09538::t_379d7fe71f2c75 117-120
+  s_98e11af1f09538::t_d3d4a1ec3f0b95 121
+  s_98e11af1f09538::t_389c1fe5759ef0 16,18
+backend/apps/requirement_mgmt/urls.py
+  s_98e11af1f09538::t_34aed3725e7eff 4-6,16-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3dc5e0b316c84e4cdb4878ea85b021e2066410b1",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}
