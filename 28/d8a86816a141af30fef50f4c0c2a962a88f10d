@@ -1,0 +1,52 @@
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_977cd6a6514ea6 17
+apps/cv610_ev_board/references/companion_terminal/docs/持续对话与视觉工具设计.md
+  s_59dc50c5bf4457::t_772365b4bc8ca2 83
+  s_59dc50c5bf4457::t_977cd6a6514ea6 67-82,84-88
+apps/cv610_ev_board/references/companion_terminal/source/cloud/tts_cache.h
+  s_59dc50c5bf4457::t_f0c25c9a8625c4 1-28
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_977cd6a6514ea6 71
+apps/cv610_ev_board/references/companion_terminal/source/cloud/tts_cache.c
+  s_59dc50c5bf4457::t_772365b4bc8ca2 27,29,31-32,35,39-42,48
+  s_59dc50c5bf4457::t_f0c25c9a8625c4 1-26,28,33-34,36-38,43-47,49-105,111-154
+  s_59dc50c5bf4457::t_f61548ac094465 30
+  s_59dc50c5bf4457::t_9f3834a6b36bbd 106-110
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  s_59dc50c5bf4457::t_125ea822296021 84,158-161
+apps/cv610_ev_board/references/companion_terminal/docs/issues/002-wake-response-latency.md
+  s_59dc50c5bf4457::t_393723136d2177 44-45
+  s_59dc50c5bf4457::t_977cd6a6514ea6 3,42-43,46-57
+  s_59dc50c5bf4457::t_1d247821ff0de7 58-60
+apps/cv610_ev_board/references/companion_terminal/testkit/tts_cache_test.c
+  s_59dc50c5bf4457::t_399b542b960614 49-50
+  s_59dc50c5bf4457::t_f0c25c9a8625c4 1-4,6-11,14-40,55-57
+  s_59dc50c5bf4457::t_95cfa033323b37 5,41-48,51-53
+  s_59dc50c5bf4457::t_9f3834a6b36bbd 12-13,54
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  s_59dc50c5bf4457::t_42bc0a3b387cfe 313-314,333,340,2918-2920,3290,6018
+  s_59dc50c5bf4457::t_a8c23075e5bf7e 3870
+  s_59dc50c5bf4457::t_bd1b0944840670 250
+  s_59dc50c5bf4457::t_240911ecf05e80 1022-1072
+  s_59dc50c5bf4457::t_f5c95008cff5fd 25,49-50,237-239
+  s_59dc50c5bf4457::t_1de89cbdda131a 3407,3616-3621,3635-3638
+  s_59dc50c5bf4457::t_2c374e139b6c0a 3712-3714
+  s_59dc50c5bf4457::t_b907844a8581cb 3639,4719-4753,4755-4756,4764-4765,4823,4832,4834-4839
+  s_59dc50c5bf4457::t_28f164494d2775 4754,4757-4763,4766-4822,4824-4831,4833
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "28d8a86816a141af30fef50f4c0c2a962a88f10d",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

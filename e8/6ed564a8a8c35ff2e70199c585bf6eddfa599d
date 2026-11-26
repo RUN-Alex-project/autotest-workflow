@@ -1,0 +1,29 @@
+dsh_hook_verify.py
+  s_3c0b9ffa0e218d::t_0030f3b1962f99 1-15
+README.md
+  s_db0a39d411b26f::t_66092aceaee649 209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e86ed564a8a8c35ff2e70199c585bf6eddfa599d",
+  "prompts": {},
+  "sessions": {
+    "s_3c0b9ffa0e218d": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795490062087189300",
+        "model": "unknown"
+      },
+      "human_author": "qq_60205644 <qq_60205644@gitcode.com>"
+    },
+    "s_db0a39d411b26f": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795489911001317800",
+        "model": "unknown"
+      },
+      "human_author": "qq_60205644 <qq_60205644@gitcode.com>"
+    }
+  }
+}
