@@ -1,0 +1,245 @@
+frontend/src/api/agents.js
+  s_7e0de271944073::t_3b3216200efc59 12-33
+frontend/src/views/exec/auto/runs.vue
+  s_7e0de271944073::t_3b3216200efc59 1-731
+backend/apps/automation/apps.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1,3-9
+backend/apps/automation/views/options.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-38
+backend/apps/automation/serializers.py
+  s_7e0de271944073::t_3b3216200efc59 1-418,422-525
+backend/apps/automation/migrations/0001_initial.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-164
+backend/apps/report/migrations/0001_initial.py
+  s_7e0de271944073::t_3b3216200efc59 1-44
+execution-agent/pyproject.toml
+  s_7e0de271944073::t_3b3216200efc59 7,15-17
+backend/apps/automation/services/runs.py
+  s_7e0de271944073::t_3b3216200efc59 1-112,114-116,118-120,122-162,164-171,175-217,219-225,229-385
+frontend/src/views/exec/auto/components/HeaderFilterPanel.vue
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-2,4-110
+backend/apps/report/models.py
+  s_7e0de271944073::t_3b3216200efc59 1-81
+backend/apps/report/serializers.py
+  s_7e0de271944073::t_3b3216200efc59 1-67
+backend/apps/automation/services/agents.py
+  s_7e0de271944073::t_3b3216200efc59 1-128
+execution-agent/agent_service/automation/judge.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-28,31-35,38-43,46-246
+frontend/src/views/exec/auto/templates.vue
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-175,178-405
+frontend/src/views/envmgmt/board/detail.vue
+  s_7e0de271944073::t_3b3216200efc59 321-329,741-745,1240,1541
+backend/apps/automation/views/agent_jobs.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-6,8-11,13-14,17-18,20-21,23-27,29-72
+backend/config/settings/base.py
+  s_7e0de271944073::t_f52b8563b50094 71,289-290
+  s_7e0de271944073::t_3b3216200efc59 82-83,117-181,190-196,291-292,298-302,328-329,336-349,356-369,371-391,395-399
+backend/requirements.txt
+  s_7e0de271944073::t_3b3216200efc59 16-19
+backend/apps/automation/migrations/0005_alter_autorun_status_alter_autotask_task_type.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-23
+CLAUDE.md
+  s_7e0de271944073::t_3b3216200efc59 1-31
+backend/apps/automation/models.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-247
+backend/scripts/verify_report_metrics.py
+  s_7e0de271944073::t_3b3216200efc59 1-163
+README.md
+  s_7e0de271944073::t_3b3216200efc59 16-18,162-211,214-343,357
+backend/apps/report/__init__.py
+  s_7e0de271944073::t_3b3216200efc59 1-4
+execution-agent/agent_service/__init__.py
+  s_7e0de271944073::t_3b3216200efc59 3
+frontend/src/views/report/ReportDownload.vue
+  s_7e0de271944073::t_3b3216200efc59 1-203
+frontend/src/views/envmgmt/agent/EnrollmentTokensDialog.vue
+  s_7e0de271944073::t_3b3216200efc59 1-37,40-52,55-73,77-82,84-87,90-95,97-110,112,114-128,130-132,136-143,145,147-162,166-174,176-182,184,186-190,192-345,347-351,354-359,362-370,372-376,378-391,393-398,400-405,407-411,413-416,419-421,424-434,436
+backend/apps/agentservice/agent_mgmt/models.py
+  s_7e0de271944073::t_3b3216200efc59 1,6,11-15,46-55,73-116
+backend/apps/automation/agent_urls.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-2,4-16
+backend/apps/agentservice/agent_mgmt/services.py
+  s_7e0de271944073::t_3b3216200efc59 1,6,9-15,20,29-83,218-371,412
+backend/apps/agentservice/agent_mgmt/urls.py
+  s_7e0de271944073::t_3b3216200efc59 5-7,17-33
+backend/apps/automation/tests.py
+  s_7e0de271944073::t_3b3216200efc59 1-51
+backend/apps/automation/migrations/0006_autotasktemplate.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1,3-5,7-39
+backend/apps/automation/services/task_template.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-2,4-6,8,11-17,19-131,134-160
+backend/apps/agentservice/agent_mgmt/migrations/0003_agentmachine_auto_python_path_and_more.py
+  s_7e0de271944073::t_3b3216200efc59 1-23
+backend/apps/report/services/report_service.py
+  s_7e0de271944073::t_3b3216200efc59 1-226
+frontend/src/views/envmgmt/board/flash/JobDetail.vue
+  s_7e0de271944073::t_3b3216200efc59 18-39,162-175,210-214
+frontend/src/views/report/ReportSample.vue
+  s_7e0de271944073::t_3b3216200efc59 1-296
+execution-agent/agent_service/automation/__init__.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-3
+backend/apps/agentservice/agent_mgmt/views.py
+  s_7e0de271944073::t_3b3216200efc59 1,5,11-12,14,16-23,32-44,60-64,70,72,74-75,81-82,85-87,101-106,144-235,251-263
+backend/apps/automation/README.md
+  s_7e0de271944073::t_3b3216200efc59 1,3-4,6,8,10,13-25,28,30,32,34-39,41,44-61,64,66,68,70,72-80,82,84-85,87,89-91,93,95,97-100,102,104,106,108,110,112,114-117,119,121,123,125,127,129-137,139,141-142,144,146-151,153,155-167,169,171-172,174,176,178-183,185,187-198,201,203,205-206,208,210,212,214,216-218,220,222,224,226,228,230-232,234,236,238-245,247,249,251,253-256,258,261-263,266,268,270-277,279,281,283,285-293,295,297,299,301-304,306,308,310-317,320,322,324,326,328-337,339,341,343-345,347,349,351-357,359,361-363,365,367,369,371,373-377,379,381-383,385-387,389-390,392-393,395-397,400,402,404-409,411,413,415,418,420,422-428,430,432,434-442,444,446,448-451
+docker-compose.yml
+  s_7e0de271944073::t_3b3216200efc59 21-28,65-69,71,83-87,90-111
+backend/apps/agentservice/board_flash/services.py
+  s_7e0de271944073::t_3b3216200efc59 84-92,158-159,161-164,167-168,171-172,227-229,243-244,256-262,274,281-298,425-447,529-531,545,547,564-566,630-631,671-672
+execution-agent/build-exe.ps1
+  s_7e0de271944073::t_3b3216200efc59 11-15,42,62-64,72-73,83,85
+backend/apps/automation/constants.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-62
+backend/apps/automation/services/agent_jobs.py
+  s_7e0de271944073::t_3b3216200efc59 1-259
+execution-agent/agent_service/automation/worker.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-152
+backend/apps/report/services/collector.py
+  s_7e0de271944073::t_3b3216200efc59 1-42,45-113,117-147,151-180,182-188,192-227,229-265,267-273,277-303,305-342,344-400
+frontend/src/api/report.js
+  s_7e0de271944073::t_3b3216200efc59 2,4-34
+backend/apps/report/apps.py
+  s_7e0de271944073::t_3b3216200efc59 1-7
+frontend/src/views/exec/auto/auto.css
+  s_7e0de271944073::t_3b3216200efc59 1-55,57-293,295-321,323-348,351-352,355,357,359,361-366,368-375,377-383,385-387,389-401,403-410,412-435,438-512,514-515,517-521,523-531,533-538,540-545,547-551,553-558,560-579,582-589,592-618,620-621,623-629,631-636,638-643,645-650,652-660,662-668,670-677,679-684,686-693,695-703,705-713,715-721,724-726,728-729,731-745,747-750,752-759,761-764,766-768,770-904,906-960,962-970,972-988,990-998,1000-1002,1004-1021,1023-1096,1099-1542
+backend/apps/agentservice/board_flash/serializers.py
+  s_7e0de271944073::t_3b3216200efc59 19-21,78-80,86,95
+backend/apps/automation/services/task_list.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-3,5-6,8-10,12-15,19-61,63-112,114-116,119-139,141-147,149-153,155-168,170-182,184-191,193-202,204-229
+backend/apps/agentservice/agent_mgmt/migrations/0002_agentenrollmenttoken.py
+  s_7e0de271944073::t_3b3216200efc59 1-40
+backend/apps/agentservice/agent_mgmt/tests.py
+  s_7e0de271944073::t_3b3216200efc59 2,6-8,11-17,60-222
+execution-agent/agent_service/runtime.py
+  s_7e0de271944073::t_3b3216200efc59 74-75,82-100,103-113
+backend/apps/automation/migrations/0003_autorun_board_hdc_autorun_board_id_and_more.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1,3,5-28
+backend/apps/report/tests.py
+  s_7e0de271944073::t_3b3216200efc59 1-77
+board-flash/README.md
+  s_7e0de271944073::t_3b3216200efc59 30
+backend/apps/automation/migrations/0007_autoruncase_detail.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-18
+backend/apps/automation/views/templates.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-117
+frontend/src/router/index.js
+  s_7e0de271944073::t_3b3216200efc59 142-160
+execution-agent/agent_service/board_flash/executor.py
+  s_7e0de271944073::t_3b3216200efc59 27-28,42-85,353,385-386,437,537-544,570-571,575-579
+frontend/src/views/report/report.css
+  s_7e0de271944073::t_3b3216200efc59 1-165
+backend/apps/automation/services/task_batch.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-2,4-6,9,11-106
+frontend/src/layouts/MainLayout.vue
+  s_7e0de271944073::t_3b3216200efc59 59-68,135,147
+backend/apps/automation/urls.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-2,4-72
+backend/apps/report/tasks.py
+  s_7e0de271944073::t_3b3216200efc59 1-81
+backend/apps/agentservice/board_flash/package_validation.py
+  s_7e0de271944073::t_3b3216200efc59 74-80,96-105,173,184-186
+frontend/src/views/report/ReportGenerate.vue
+  s_7e0de271944073::t_3b3216200efc59 1-257
+execution-agent/automation-workspace/demo_case.py
+  s_7e0de271944073::t_f52b8563b50094 1-49
+backend/apps/automation/services/task_create.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-392
+execution-agent/agent_service/automation/tp_autotest.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1,3-5,7-158
+backend/apps/automation/migrations/0004_autoruncase_analysis_note_autoruncase_round_no_and_more.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-28
+execution-agent/agent_service/board_flash/capabilities.py
+  s_7e0de271944073::t_3b3216200efc59 7,26-27,35-36,80-85,95,102-103
+backend/apps/agentservice/agent_mgmt/serializers.py
+  s_7e0de271944073::t_3b3216200efc59 43-96
+frontend/src/api/automation.js
+  s_7e0de271944073::t_3b3216200efc59 2,4-120
+frontend/src/api/request.js
+  s_7e0de271944073::t_3b3216200efc59 57-62,64,67-80,102-113
+execution-agent/agent_service/inventory.py
+  s_7e0de271944073::t_3b3216200efc59 6,35-36
+execution-agent/agent_service/automation/paths.py
+  s_7e0de271944073::t_3b3216200efc59 1-95,97-102
+backend/apps/report/constants.py
+  s_7e0de271944073::t_3b3216200efc59 1,3-6,8-9,11-12,14-15,17-18
+backend/apps/report/services/pdf_renderer.py
+  s_7e0de271944073::t_3b3216200efc59 1-64,67-282
+frontend/src/views/report/ReportTreeNode.vue
+  s_7e0de271944073::t_3b3216200efc59 1,3-4,6-71
+backend/apps/report/urls.py
+  s_7e0de271944073::t_3b3216200efc59 1,3-18
+frontend/src/views/envmgmt/agent/detail.vue
+  s_7e0de271944073::t_3b3216200efc59 8,11-12,23,29-32,89-131,159-165,173-213,301-377,699-781,920-921,966-978,980-981
+backend/apps/report/views.py
+  s_7e0de271944073::t_3b3216200efc59 1-167
+backend/apps/automation/tasks.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-54
+backend/apps/automation/services/case_tree.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-2,4-18,20-77,79-84
+frontend/src/views/envmgmt/agent/index.vue
+  s_7e0de271944073::t_3b3216200efc59 7,12,15,20-23,277-286,472-473,645-657,791
+backend/apps/automation/migrations/0002_autotask_board.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-20
+frontend/src/views/exec/auto/detail.vue
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-631
+execution-agent/agent_service/automation/test_paths.py
+  s_7e0de271944073::t_3b3216200efc59 1-114
+execution-agent/agent_service/automation/runner.py
+  s_7e0de271944073::t_3b3216200efc59 1-605
+frontend/src/views/exec/auto/result.vue
+  s_7e0de271944073::t_3b3216200efc59 1-13,15-19,21,23-25,27-28,30-31,33-38,41-59,62-92,94,97-108,112-118,121-124,127-136,139-141,144,146-150,152,155-163,166-169,171-175,177,179-181,184-187,189-192,194,197-253,255,257-270,273-277,280-283,285,287-288,290-291,293-295,298-301,304-314,316,319-328,331-332,335-337,339-341,343-346,348-351,353-355,357-368,370-372,374-377,379-381,383-390,392-394,396-402,404-411,413-415,417-421,423-428,431-434,436-466,468-481,483,485-1106
+frontend/src/views/envmgmt/board/flash/FlashDialog.vue
+  s_7e0de271944073::t_3b3216200efc59 65-69,71-78,80-83,85-98,102-106,126-131,212,375,384,386
+frontend/src/views/exec/auto/index.vue
+  s_7e0de271944073::t_ea5d495d9c4f4c 1,3-7,9-37,40-55,57-107,109-120,123-127,129-132,134-137,139-141,144-168,170-178,181-189,192-201,204-224,226-650
+backend/apps/automation/CHANGES.md
+  s_7e0de271944073::t_ea5d495d9c4f4c 1,3-5,7,9,11,13-17,19,21,23,25,27-37,39,41-51,53-56,58,60-66,68,70,72,74-77,80,82,84,86,88,90-91,93-96,98-104,107,109,111-115,117,119,121,123-129,131,133,135-142,144,146,148,150-152,155,157,159,161,163-168,171,173,175,177,179-180,182,184,186-189,192,194,196,198,200,202,204,206-212,214,216,218,220,222-230,232,234,236,238-240,242-243,245-246,248-250,253,255-258,260-262,264,266,268,270-276,278,280,282-305,307-313,316-320,322-333,335-338,340
+frontend/src/views/exec/auto/components/AutoTh.vue
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-14,16-17,19-33,35,37-38,40-94
+backend/apps/automation/services/scope.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-43,45-99
+backend/config/settings/dev.py
+  s_7e0de271944073::t_3b3216200efc59 15-21
+execution-agent/README.md
+  s_7e0de271944073::t_3b3216200efc59 24-25,30,44,47,49,51-60,67,69,75-79,90,152,188-195,198,200,202
+.gitignore
+  s_7e0de271944073::t_3b3216200efc59 64-67
+backend/apps/automation/views/tasks.py
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-211
+backend/apps/automation/views/runs.py
+  s_7e0de271944073::t_3b3216200efc59 1-76,79-80,82,84-109,112-115,117-121,124-125,127,129-134,136-192
+frontend/src/views/exec/auto/components/CreateTaskWizard.vue
+  s_7e0de271944073::t_ea5d495d9c4f4c 1-56,59-87,90-91,94-107,110-113,115-117,119-121,123-127,129-167,169-174,176-186,188-189,191-192,194-195,197-201,204-212,215-218,220-248,250-257,259-275,277-284,286-298,300-316,319-335,337-358,360-376,379-396,398-408,410-411,414,416-418,421-447,449-451,454-456,459-460,463-473,476-507,509-787
+execution-agent/agent_service/config.py
+  s_7e0de271944073::t_3b3216200efc59 52,57,64-69
+execution-agent/agent_service/board_flash/script_adapter.py
+  s_7e0de271944073::t_3b3216200efc59 4,229-238,240
+execution-agent/agent_service/board_flash/package_artifacts.py
+  s_7e0de271944073::t_3b3216200efc59 112-124,151-156
+backend/config/urls.py
+  s_7e0de271944073::t_3b3216200efc59 44-45
+  s_7e0de271944073::t_f52b8563b50094 27-30
+execution-agent/.env.example
+  s_7e0de271944073::t_c39a45dc9b1fdc 4-5,14,16-22,53-59
+execution-agent/agent_service/board_flash/vendor/__init__.py
+  s_7e0de271944073::t_cc9170458088de 1
+execution-agent/agent_service/board_flash/vendor/auto_flash.py
+  s_7e0de271944073::t_657a2c8c42ae46 1-552
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9b05fcb9e4b5d7f471fb520e628bd09a2f630a8e",
+  "prompts": {},
+  "sessions": {
+    "s_7e0de271944073": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d3d672b-03ea-4aeb-bdaa-245f59a03b44",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}

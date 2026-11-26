@@ -1,0 +1,19 @@
+a.txt
+  s_f84d7b9578e820::t_0e0f2185f5fd53 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5a515c189e9cd6c6b12f63bded4941607807d305",
+  "prompts": {},
+  "sessions": {
+    "s_f84d7b9578e820": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0147da6-0f80-436b-a020-9d0a08d07e1d",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "verify <test@lab.internal>"
+    }
+  }
+}
