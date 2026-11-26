@@ -1,0 +1,87 @@
+frontend/src/views/requirement/ReqTree.vue
+  s_98e11af1f09538::t_bfb9153c1f2a3a 52-53,128-129,344
+  s_98e11af1f09538::t_81626f593e848c 274-338
+backend/apps/requirement_mgmt/models.py
+  s_98e11af1f09538::t_1e1ca96afb9dbe 27-30
+  s_98e11af1f09538::t_d496b48593d075 70-107
+backend/apps/requirement_mgmt/views.py
+  s_98e11af1f09538::t_67c074803c3271 181-225
+  s_98e11af1f09538::t_9624ba042cad0d 151-154
+  s_98e11af1f09538::t_580413e6b53ef7 236-263
+  s_98e11af1f09538::t_bb610ace8daf29 264-274
+  s_98e11af1f09538::t_4d73bff4bbb640 226-235
+  s_98e11af1f09538::t_ac59e16f60ba6f 19
+frontend/src/views/requirement/requirement.css
+  s_98e11af1f09538::t_8d550fca3cf6d5 212-215,992-995,1041,1158-1159
+  s_98e11af1f09538::t_334af5415e60fd 244-253,990,1043
+  s_98e11af1f09538::t_7d54814f02902c 349-355,361-364,366,369-372,374,387,391-392,397-405,951-989,991,996-1035,1038-1040,1044-1045,1048-1049,1053,1064-1157,1160-1161,1163-1190
+  s_98e11af1f09538::t_2a2eb48f41fadf 356-360,365,367-368,373,375-386,388-390,393-396,617-618
+  s_98e11af1f09538::t_6b1e76a222f84b 315-317
+  s_98e11af1f09538::t_255a09d2da4a78 302,309-311,1162,1191
+  s_98e11af1f09538::t_f12260a029863d 1050-1051
+  s_98e11af1f09538::t_e3c2b73f68ecef 312-314
+  s_98e11af1f09538::t_6e5c8c3cb7d2af 1046-1047,1052,1054-1063
+  s_98e11af1f09538::t_9fe9ed9d5a636d 1192-1236
+  s_98e11af1f09538::t_2ac3110aa2b6d8 1036-1037,1042
+frontend/src/views/requirement/index.vue
+  s_98e11af1f09538::t_2807aaf5664557 315
+  s_98e11af1f09538::t_e1c832ed5cd081 29,310-314,317
+  s_98e11af1f09538::t_8160210f4c6a72 451,478-480
+  s_98e11af1f09538::t_94315f580370a6 64-65,774
+  s_98e11af1f09538::t_8423ded28f23f7 22
+  s_98e11af1f09538::t_0a9baf0faf324d 91,95,98
+  s_98e11af1f09538::t_59dc68f22c4ad8 289-290,292,394
+  s_98e11af1f09538::t_312a19e9c0ae9c 27,30,36,41,56,58-63,66,70-77,127-141,143,257,262,264-270,279-288,293-299,358-362,367-393,395-430,484-515,643-684,767-773,775-791,802-811
+  s_98e11af1f09538::t_1c7d1935ff3bcb 25,33,67-69,431-450,452-477,481-483
+  s_98e11af1f09538::t_c7e71729b3134a 291
+  s_98e11af1f09538::t_b814342c3027d7 92-94,96-97,258,316
+backend/apps/requirement_mgmt/services/importer.py
+  s_98e11af1f09538::t_3364a2b30b0d40 102-114,477,531
+backend/apps/requirement_mgmt/services/tree.py
+  s_98e11af1f09538::t_4dd60dbf7176ff 197-201
+  s_98e11af1f09538::t_78c1a3ed26dd16 207-211,219
+  s_98e11af1f09538::t_35a8f390be7d76 18
+  s_98e11af1f09538::t_6ae94482e8e4d7 150-160
+  s_98e11af1f09538::t_478c1f450a65cb 122
+  s_98e11af1f09538::t_60f5d1e9b1eaae 239-240,258-261
+  s_98e11af1f09538::t_61784cac3970e4 212-213,221-226
+  s_98e11af1f09538::t_ba70d7f4032bb1 70-75,78,86,88-91,95-104
+  s_98e11af1f09538::t_9c41b238aed367 32-68,130-149,161-172,176-179,190-191,202-206,238,241-257,262
+  s_98e11af1f09538::t_e1fe2e3c193a57 192-196
+backend/apps/requirement_mgmt/tests/test_query_api.py
+  s_98e11af1f09538::t_52f7415b2034bf 164-167
+  s_98e11af1f09538::t_5254c53dec12f6 38-42,45,47-48,50-55
+  s_98e11af1f09538::t_e078cab8aa681a 43-44,46,49,95-96,147,150-163,191-192
+backend/apps/requirement_mgmt/serializers.py
+  s_98e11af1f09538::t_478c1f450a65cb 16,32,51-58
+  s_98e11af1f09538::t_580413e6b53ef7 59-67
+frontend/src/views/requirement/ReqTreeNode.vue
+  s_98e11af1f09538::t_ae3939aca42914 30-35,46-48,61-69,115-116,118,129
+backend/apps/requirement_mgmt/urls.py
+  s_98e11af1f09538::t_4d73bff4bbb640 24-33
+  s_98e11af1f09538::t_bb610ace8daf29 35-36
+  s_98e11af1f09538::t_580413e6b53ef7 22-23
+frontend/src/api/requirement.js
+  s_98e11af1f09538::t_9fe9ed9d5a636d 67-70
+  s_98e11af1f09538::t_b44155491ff898 63-66
+  s_98e11af1f09538::t_4dc46ca1fca914 53-62
+  s_98e11af1f09538::t_00a09dba304ce5 71-73
+backend/apps/requirement_mgmt/tests/test_import_api.py
+  s_98e11af1f09538::t_e342eb727f43a2 120-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4114b5329e6bc7265ef4d00c086679fd12a2e8f6",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}
