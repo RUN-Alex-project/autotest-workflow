@@ -1,0 +1,40 @@
+frontend/src/views/requirement/requirement.css
+  s_98e11af1f09538::t_81c68e635a20ec 161-203
+  s_98e11af1f09538::t_8d27937b48bc1d 269-271
+frontend/src/views/requirement/ReqTreeNode.vue
+  s_98e11af1f09538::t_81f1064367b504 1-81,92-96,98-101,104-106,108-114,116-128
+  s_98e11af1f09538::t_19ea33d193b339 83-91
+  s_98e11af1f09538::t_f16fc15696da72 115
+  s_98e11af1f09538::t_e4eb76f33d99bd 97,102-103
+  s_98e11af1f09538::t_69a52696975b35 107
+  s_98e11af1f09538::t_bf018d0c3deda4 82
+frontend/src/views/requirement/ReqTree.vue
+  s_98e11af1f09538::t_fed302e1d38904 1-23,25-26,28-35,39-44,48-49,51-56,63-74,81-137,141,143-209,227-285,289-290,292-293,295-318
+  s_98e11af1f09538::t_3f9e9233e240e2 75-80
+  s_98e11af1f09538::t_5f29c79bf35b3d 138-140,142
+  s_98e11af1f09538::t_a0a2575bcd8cc8 36-38
+  s_98e11af1f09538::t_e4b389f2070d3d 210-226
+  s_98e11af1f09538::t_210e27b41ffe33 286-288,291
+  s_98e11af1f09538::t_6ef3dc5593789e 24
+  s_98e11af1f09538::t_dfed686aed2baf 294
+  s_98e11af1f09538::t_973c5f95074c67 27
+  s_98e11af1f09538::t_182b72eabb84fe 45-47,50,57-62
+frontend/src/views/requirement/index.vue
+  s_98e11af1f09538::t_b8cb2c68e561ce 3,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "50a4f6af95d8bfa206ac1f1897d56be8a85befa6",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}

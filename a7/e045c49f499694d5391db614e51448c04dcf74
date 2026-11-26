@@ -1,0 +1,14 @@
+readme.txt
+  h_872c0895cd8e76 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a7e045c49f499694d5391db614e51448c04dcf74",
+  "prompts": {},
+  "humans": {
+    "h_872c0895cd8e76": {
+      "author": "GitAI Smoke Test <smoke@local>"
+    }
+  }
+}
