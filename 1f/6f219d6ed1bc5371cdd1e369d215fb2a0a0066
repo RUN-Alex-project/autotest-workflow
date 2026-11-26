@@ -1,0 +1,30 @@
+frontend/src/views/requirement/ImportDialog.vue
+  s_98e11af1f09538::t_66084cf39a1071 266
+  s_98e11af1f09538::t_7730ff7dc2c376 400
+  s_98e11af1f09538::t_e932020b12ef3f 1-94,105-261,264-265,267-399,401-420
+  s_98e11af1f09538::t_102cb56353c5c0 95-104
+  s_98e11af1f09538::t_7d859008dc48f0 262-263
+frontend/src/views/requirement/requirement.css
+  s_98e11af1f09538::t_75b13e6933054d 734-747,754-787,806-848,856-870
+frontend/src/views/requirement/index.vue
+  s_98e11af1f09538::t_62ea17c017d64f 68-70
+  s_98e11af1f09538::t_9db8cba15e4a0f 30
+  s_98e11af1f09538::t_7abe8cf7131f82 311-312,316
+  s_98e11af1f09538::t_185e7162377bad 496-502
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1f6f219d6ed1bc5371cdd1e369d215fb2a0a0066",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}
