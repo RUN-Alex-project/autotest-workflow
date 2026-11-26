@@ -1,0 +1,14 @@
+README.md
+  h_f0e26f7fd0c855 208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b17341e20ad89ecc4ff714cf6864984e7bd7eb3b",
+  "prompts": {},
+  "humans": {
+    "h_f0e26f7fd0c855": {
+      "author": "qq_60205644 <qq_60205644@gitcode.com>"
+    }
+  }
+}
