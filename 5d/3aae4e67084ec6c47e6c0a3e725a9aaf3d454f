@@ -1,0 +1,31 @@
+backend/config/settings/base.py
+  s_98e11af1f09538::t_f06fa597aeb76f 82-83
+backend/apps/requirement_mgmt/migrations/0001_initial.py
+  s_98e11af1f09538::t_23f9457de19ba4 1-212
+backend/apps/requirement_mgmt/tests/test_models.py
+  s_98e11af1f09538::t_a08046be9f7f7b 1-40
+backend/apps/requirement_mgmt/constants.py
+  s_98e11af1f09538::t_26124c1688279b 1-40
+backend/apps/requirement_mgmt/apps.py
+  s_98e11af1f09538::t_5e28565772c28e 1-7
+backend/apps/requirement_mgmt/models.py
+  s_98e11af1f09538::t_777dcf40d6833b 1-65
+backend/apps/requirement_mgmt/admin.py
+  s_98e11af1f09538::t_36796c98a4bb75 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5d3aae4e67084ec6c47e6c0a3e725a9aaf3d454f",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}

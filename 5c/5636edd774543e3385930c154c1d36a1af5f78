@@ -1,0 +1,14 @@
+frameworks/components/root_view.cpp
+  h_a4b61d61faf553 594
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5c5636edd774543e3385930c154c1d36a1af5f78",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}

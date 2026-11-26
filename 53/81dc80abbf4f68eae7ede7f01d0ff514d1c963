@@ -1,0 +1,25 @@
+.dockerignore
+  s_a1ed7198bde0fd::t_55ae3024e909f9 41-42
+open_source/codegraph/offline-bundles/README.md
+  s_a1ed7198bde0fd::t_55ae3024e909f9 1-18
+open_source/codegraph/offline-bundles/v1.5.0/SHA256SUMS
+  s_a1ed7198bde0fd::t_5e84d90dd99c02 1-6
+open_source/codegraph/scripts/npm-shim.js
+  s_a1ed7198bde0fd::t_b285b91952cd34 14-16,37-38,72,100-104,106-116,118-120,122-124,126-127,129,131,133,137,142-143,145-146,148,167,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5381dc80abbf4f68eae7ede7f01d0ff514d1c963",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+watcher.py
+  s_b4d4585b5092f5::t_4a29b5695eaba0 1-77
+  s_b4d4585b5092f5::t_597bc805ba793c 78-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ef88112fd268801874b9abe8271515750215015d",
+  "prompts": {},
+  "sessions": {
+    "s_b4d4585b5092f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "82ba8725-45d8-44b8-af6d-15d8b54f2bcf",
+        "model": "unknown"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
