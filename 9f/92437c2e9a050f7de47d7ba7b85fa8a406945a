@@ -1,0 +1,21 @@
+frontend/src/views/envmgmt/agent/detail.vue
+  s_35f6d5c0bdc5c1::t_1df14fb6fd86bb 340-341
+frontend/src/router/index.js
+  s_35f6d5c0bdc5c1::t_8282948ae60973 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9f92437c2e9a050f7de47d7ba7b85fa8a406945a",
+  "prompts": {},
+  "sessions": {
+    "s_35f6d5c0bdc5c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aeccf33b-57f1-4d4c-8abb-3b362d912e67",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+明日心情.txt
+  h_08a0af6875fcd5 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6d1a8d3881c95835b626195a8a1868998c6b46d1",
+  "prompts": {},
+  "humans": {
+    "h_08a0af6875fcd5": {
+      "author": "chenruilong <MousyCat>"
+    }
+  }
+}
