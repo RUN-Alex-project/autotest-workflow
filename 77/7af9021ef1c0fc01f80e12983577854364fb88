@@ -1,0 +1,19 @@
+hello.py
+  s_4ca111c85d045d::t_e23227caeb1667 19-28,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "777af9021ef1c0fc01f80e12983577854364fb88",
+  "prompts": {},
+  "sessions": {
+    "s_4ca111c85d045d": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795749968812828900",
+        "model": "unknown"
+      },
+      "human_author": "2301_78966676 <lingbintong@h-partners.com>"
+    }
+  }
+}
