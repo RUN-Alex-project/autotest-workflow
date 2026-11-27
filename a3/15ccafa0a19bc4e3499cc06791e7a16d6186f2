@@ -18,7 +18,7 @@ samples/handgesture_detect_sample/source/src/gesture_model.c
     },
     "s_7bdc228925c658": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795747026900740508",
         "model": "unknown"
       },
