@@ -1,0 +1,11 @@
+union_find_100.py
+  s_f4ead56dcda76c::t_ddce820248360c 49-50
+  s_f4ead56dcda76c::t_b7c60461efa2fd 1-48,51-100
+  s_f4ead56dcda76c::t_d39696f6305768 101-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3b85c700d91a683f48457908cd168d02b5c7c10c",
+  "prompts": {}
+}

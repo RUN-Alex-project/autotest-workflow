@@ -1,0 +1,22 @@
+bloom.py
+  s_42a4fdd00d6a55::t_6b337b1e680924 72-88,90-91
+  s_42a4fdd00d6a55::t_21a7279670cd56 1-71,92-111,113-128
+  s_42a4fdd00d6a55::t_135afa45e88412 112
+  s_42a4fdd00d6a55::t_73ce70fa1c2197 89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "960bac0f5ce6a3cb7c59aa2c25d58646361f7448",
+  "prompts": {},
+  "sessions": {
+    "s_42a4fdd00d6a55": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93629713-4554-4fdc-a15d-e3ae389cc935",
+        "model": "glm-5.3"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+dsh_hook_verify.py
+  s_5267cebb0e84cf::t_91f1da1b0a3d57 17-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e6bbea6df7ec6fd103073122a4357658b493ef74",
+  "prompts": {},
+  "sessions": {
+    "s_5267cebb0e84cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "dsh-1795490654939",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "qq_60205644 <qq_60205644@gitcode.com>",
+      "custom_attributes": {
+        "agent": "dsh",
+        "model": "deepseek-v4.1-flash"
+      }
+    }
+  }
+}

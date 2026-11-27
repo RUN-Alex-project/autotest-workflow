@@ -1,0 +1,20 @@
+lint_c_smells.py
+  s_1323db6c954124::t_b09504037df102 1-104
+  s_1323db6c954124::t_26a88899a9463c 105-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "712060c15ae54d8d73f422a70d94915c96faea48",
+  "prompts": {},
+  "sessions": {
+    "s_1323db6c954124": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "08043244-b612-43da-825d-9e03096756e3",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
