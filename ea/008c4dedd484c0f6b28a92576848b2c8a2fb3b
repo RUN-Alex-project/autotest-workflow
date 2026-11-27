@@ -1,0 +1,31 @@
+.gitignore
+  s_35f6d5c0bdc5c1::t_35e4a5c3f2fc27 68-69,141-143
+backend/apps/dashboard/services/activity.py
+  s_2a9f8ec209fe4b::t_232adbdf487ae6 142-146
+backend/apps/dashboard/services/metrics.py
+  s_2a9f8ec209fe4b::t_1c50acf64a206c 235-283,289,304-316
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ea008c4dedd484c0f6b28a92576848b2c8a2fb3b",
+  "prompts": {},
+  "sessions": {
+    "s_2a9f8ec209fe4b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19c4f20f-6674-40fe-9870-8193b5111e6b",
+        "model": "unknown"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    },
+    "s_35f6d5c0bdc5c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aeccf33b-57f1-4d4c-8abb-3b362d912e67",
+        "model": "unknown"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}

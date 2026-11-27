@@ -1,0 +1,21 @@
+frontend/src/views/exec/components/CreateTaskDialog.vue
+  s_35f6d5c0bdc5c1::t_fccff18655fc4d 335-344
+frontend/src/views/exec/styles/dialog.css
+  s_35f6d5c0bdc5c1::t_99396e6f22f677 18,227-251,253
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3f5bdcce9b98f1dc9f4e2718cbc51f1d9765deb3",
+  "prompts": {},
+  "sessions": {
+    "s_35f6d5c0bdc5c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aeccf33b-57f1-4d4c-8abb-3b362d912e67",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}
