@@ -1,0 +1,21 @@
+README.md
+  s_e2ca91e9a91a88::t_cf4045a8b768a2 18-19,155-160
+scripts/test-offline.sh
+  s_e2ca91e9a91a88::t_dc5af205471b4b 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4c5d15f153ba09da5757d622372170bb0261fc29",
+  "prompts": {},
+  "sessions": {
+    "s_e2ca91e9a91a88": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e983-6122-7d62-8f36-bde413496162",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}

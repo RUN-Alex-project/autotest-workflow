@@ -1,0 +1,19 @@
+quick_gen.py
+  s_381618cc9d0127::t_6f14a4a542d8c4 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3fd5416fa750a609472bc808b1b47623d50152b5",
+  "prompts": {},
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "DeepSeek-V4.1-Flash__dev"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}

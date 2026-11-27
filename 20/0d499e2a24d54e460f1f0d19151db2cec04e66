@@ -1,0 +1,19 @@
+cron_explain.py
+  s_ef76047055fc5e::t_88456c768f2121 1-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "200d499e2a24d54e460f1f0d19151db2cec04e66",
+  "prompts": {},
+  "sessions": {
+    "s_ef76047055fc5e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "676d58ac-95fe-42ba-b9a4-4878600f6709",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+maze.py
+  s_75698b42a84db3::t_fdd408476a72ae 1
+  s_75698b42a84db3::t_72513a3808a3f2 54-58
+  s_75698b42a84db3::t_00463e749c5225 2-4,6-53,59-91,93-100
+  s_75698b42a84db3::t_33dea4e6e2abdd 92
+  s_75698b42a84db3::t_5feb79ec901c2d 5
+  s_75698b42a84db3::t_6a25020cfc14a9 101-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "021edb8b8999370bfecd2836dfb9ee44ff171adc",
+  "prompts": {},
+  "sessions": {
+    "s_75698b42a84db3": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6ae8766cf4a3f040c38946c9",
+        "model": "trae"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}
