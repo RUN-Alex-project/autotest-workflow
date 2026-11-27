@@ -9,7 +9,7 @@ hello.py
   "sessions": {
     "s_4ca111c85d045d": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795749968812828900",
         "model": "unknown"
       },
