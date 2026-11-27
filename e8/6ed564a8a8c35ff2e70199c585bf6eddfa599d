@@ -11,7 +11,7 @@ README.md
   "sessions": {
     "s_3c0b9ffa0e218d": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795490062087189300",
         "model": "unknown"
       },
