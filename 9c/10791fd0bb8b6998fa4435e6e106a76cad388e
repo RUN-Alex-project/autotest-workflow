@@ -1,0 +1,20 @@
+BUILD.gn
+  h_a4b61d61faf553 284-287
+frameworks/engines/gfx/hi3516/hi3516_engine.cpp
+  h_a4b61d61faf553 19-20,31-45
+frameworks/engines/gfx/hi3516/hi3516_engine.h
+  h_a4b61d61faf553 24
+test/uitest/test_arc_label/ui_test_arc_label.cpp
+  h_a4b61d61faf553 156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9c10791fd0bb8b6998fa4435e6e106a76cad388e",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}

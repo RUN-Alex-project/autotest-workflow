@@ -1,0 +1,20 @@
+dir_stat.py
+  s_a09fca7fc088df::t_e0ba87988b69b8 1-107
+  s_a09fca7fc088df::t_79bd350c905421 108-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "354ba8d47d2f67981d0dd8fea408fc072ce918ef",
+  "prompts": {},
+  "sessions": {
+    "s_a09fca7fc088df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "07a047d5-cbd8-4302-a3b1-ea4406367635",
+        "model": "unknown"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}

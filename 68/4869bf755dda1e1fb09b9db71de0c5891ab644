@@ -1,0 +1,25 @@
+mdstats.py
+  h_4e82796433fd68 14-19
+  s_4e27758e1ea6c3::t_caeabc50ec9f72 1-13,20-134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "684869bf755dda1e1fb09b9db71de0c5891ab644",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_4e27758e1ea6c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4969e2ee-73fd-44bf-863f-d5eb5ba1c554",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

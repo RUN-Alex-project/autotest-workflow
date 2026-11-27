@@ -1,0 +1,41 @@
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_7a5dd63cdc43bd::t_8804330b55cfc3 400
+  s_7a5dd63cdc43bd::t_6571d04d376842 471-486
+apps/cv610_ev_board/references/companion_terminal/docs/应用升级与回退.md
+  s_7a5dd63cdc43bd::t_cbbdf954c70eec 26-27,40-42
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_7a5dd63cdc43bd::t_7354f41554339d 17
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_f7559ae3293641 9-10
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_e05bc0a1add93a 16-35,37-70
+  s_7a5dd63cdc43bd::t_71b132e8a6eea8 36
+apps/cv610_ev_board/references/companion_terminal/rootfs/app_package.py
+  s_7a5dd63cdc43bd::t_5c5f6d67ed022e 11,22-34,92,95-114
+  s_7a5dd63cdc43bd::t_60a0b2fc57ba7c 93-94
+  s_7a5dd63cdc43bd::t_4aa0bb4c25781c 179-191,252
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  s_7a5dd63cdc43bd::t_f59efbc1eaf4d7 28-34
+apps/cv610_ev_board/references/companion_terminal/rootfs/CMakeLists.txt
+  s_7a5dd63cdc43bd::t_2b86cca231ee5c 19
+apps/cv610_ev_board/references/companion_terminal/rootfs/package_image.py
+  s_7a5dd63cdc43bd::t_2b86cca231ee5c 81,300,329
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_7a5dd63cdc43bd::t_57b5d9886f0f98 90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "926e9f16e23adeeb12a35bc0dbe5d216a2442756",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
