@@ -1,0 +1,23 @@
+samples/panel/dual_gc9a01a_240_240_128_50M/README.md
+  s_f62becfba06583::t_18ca4bae7c14c2 40-44,49-50
+samples/panel/jd9853_240_320_28_50M/README.md
+  s_f62becfba06583::t_5935727bae7609 56-57
+samples/panel/st7789_240_320_32_25M/README.md
+  s_f62becfba06583::t_0649e34b0040b8 54-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e4319eb0ae4f9cdfda8bef423d6fc5cd6b54eb4c",
+  "prompts": {},
+  "sessions": {
+    "s_f62becfba06583": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ad80336-a53b-4d2f-93f0-b331b8a7cbae",
+        "model": "unknown"
+      },
+      "human_author": "Noxus_Traveler <Noxus_Traveler@noreply.gitcode.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+collector/app/login_page.py
+  s_ac70b0e7ea4895::t_5749bbd2b82e27 227-228
+collector/app/main.py
+  s_ac70b0e7ea4895::t_5749bbd2b82e27 291-325,1526-1530,1534-1538,1652-1656,1661,1675-1681
+collector/app/profile_page.py
+  s_ac70b0e7ea4895::t_5749bbd2b82e27 100-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d13fd240ee326fa7f70eab7520c3fe7b5c76646d",
+  "prompts": {},
+  "sessions": {
+    "s_ac70b0e7ea4895": {
+      "agent_id": {
+        "tool": "codebuddy",
+        "id": "t_5749bbd2b82e27",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wangxing_star <wangxing_star@noreply.gitcode.com>"
+    }
+  }
+}
