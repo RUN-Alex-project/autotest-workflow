@@ -9,7 +9,7 @@ ai_generated_test.py
   "sessions": {
     "s_3a4f89686be432": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795489583188641300",
         "model": "unknown"
       },
