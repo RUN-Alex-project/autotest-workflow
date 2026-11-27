@@ -1,0 +1,19 @@
+hashmap.c
+  s_381618cc9d0127::t_58d88fff8d61ba 1-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "13747cee5d6bd3305167ff9a5cf26744eab5a282",
+  "prompts": {},
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "DeepSeek-V4.1-Flash__dev"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

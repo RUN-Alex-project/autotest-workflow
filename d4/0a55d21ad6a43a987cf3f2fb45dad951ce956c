@@ -1,0 +1,23 @@
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_1199b6e9a23141 199-200,202-203,215-216,220
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_59dc50c5bf4457::t_1199b6e9a23141 7,13
+apps/cv610_ev_board/references/companion_terminal/docs/issues/006-qq-daemon-supervision.md
+  s_59dc50c5bf4457::t_1199b6e9a23141 66-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d40a55d21ad6a43a987cf3f2fb45dad951ce956c",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

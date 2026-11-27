@@ -1,0 +1,28 @@
+backend/apps/requirement_mgmt/tests/test_import_api.py
+  s_98e11af1f09538::t_b648b25e88b572 173-175,180
+  s_98e11af1f09538::t_3b733fd231ab05 169-172,176-179,181
+backend/apps/requirement_mgmt/services/template.py
+  s_98e11af1f09538::t_b1157efac84fda 1-145
+backend/apps/requirement_mgmt/urls.py
+  s_98e11af1f09538::t_2adddfc3634608 13-15
+backend/apps/requirement_mgmt/views.py
+  s_98e11af1f09538::t_7a6c7b73fd8df0 45-58
+  s_98e11af1f09538::t_9d5e256ee85cf0 7,19,22
+  s_98e11af1f09538::t_fe1de3e620b571 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e0886da308546391fa44416fd9aabcc57747fafd",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "unknown"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}

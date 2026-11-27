@@ -1,0 +1,19 @@
+infra/burner/oh-smoke/profiles/mp670.yaml
+  s_11977d0d2829a3::t_318e10f8ce6f37 7-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e887c33f35b71520844e0cb674e78adad71c5a56",
+  "prompts": {},
+  "sessions": {
+    "s_11977d0d2829a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "07d887fc-3988-4706-9852-db654cc2da1b",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
