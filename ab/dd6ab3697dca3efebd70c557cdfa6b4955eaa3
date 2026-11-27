@@ -1,0 +1,36 @@
+frontend/src/views/project-hub/ProjectManage.vue
+  s_2a9f8ec209fe4b::t_5e29a6e938ded3 473-474,477-484
+  s_2a9f8ec209fe4b::t_53eb3313c25fb7 475-476
+backend/apps/project_hub/io_views.py
+  s_2a9f8ec209fe4b::t_d7e52446a65be3 538-542,545-546
+backend/apps/project_hub/migrations/0002_release_version_name_not_empty.py
+  s_2a9f8ec209fe4b::t_814a57db1c56f5 1-13,26-29
+  s_2a9f8ec209fe4b::t_b2a051e05c1ef2 14-25,30-31
+backend/apps/project_hub/management/commands/hub_import_sqlite.py
+  s_2a9f8ec209fe4b::t_59f587471e09eb 166-169,172-173
+frontend/src/views/exec/styles/list.css
+  s_2a9f8ec209fe4b::t_97a45c073da709 134-135,139-144,151
+backend/apps/project_hub/models.py
+  s_2a9f8ec209fe4b::t_df748d4e500bc8 241
+  s_2a9f8ec209fe4b::t_930a111be56108 216-219,236,240,242-244
+  s_2a9f8ec209fe4b::t_ba8cb11d72e4fa 237-239
+frontend/src/views/exec/manual/index.vue
+  s_2a9f8ec209fe4b::t_b942b35c89d6f0 29-38
+  s_2a9f8ec209fe4b::t_30fd573174a3dc 603,605
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "abdd6ab3697dca3efebd70c557cdfa6b4955eaa3",
+  "prompts": {},
+  "sessions": {
+    "s_2a9f8ec209fe4b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19c4f20f-6674-40fe-9870-8193b5111e6b",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}
