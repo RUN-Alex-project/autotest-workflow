@@ -10,7 +10,7 @@ samples/handgesture_detect_sample/source/src/gesture_model.c
   "sessions": {
     "s_5baa93e2571519": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795747048887654917",
         "model": "unknown"
       },
