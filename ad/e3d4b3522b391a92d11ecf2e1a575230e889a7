@@ -1,0 +1,110 @@
+apps/cv610_ev_board/references/companion_terminal/docs/issues/README.md
+  s_59dc50c5bf4457::t_7920e15207f64c 8-10
+apps/cv610_ev_board/references/companion_terminal/docs/issues/003-board-ssh.md
+  s_59dc50c5bf4457::t_f7515db3ecba4b 61-75
+  s_59dc50c5bf4457::t_7920e15207f64c 3,76-78,80,84-90
+  s_59dc50c5bf4457::t_b374bd3b21d229 79
+  s_59dc50c5bf4457::t_884611a10a08e1 81-83
+apps/cv610_ev_board/references/companion_terminal/testkit/contract_test.c
+  s_59dc50c5bf4457::t_2b2b571b243602 8,304-309,315-316
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_59dc50c5bf4457::t_117584cf5f17e4 185-186
+  s_59dc50c5bf4457::t_8277a06bf02a65 312-315
+  s_59dc50c5bf4457::t_20bf3e23f96382 134
+  s_59dc50c5bf4457::t_cc528e36b3db2e 135-136
+  s_59dc50c5bf4457::t_0b9798c710eaeb 137-139,171-174
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_8c76b3e129732c 55-56,59,61,64,66-69,72-80,85-89
+  s_59dc50c5bf4457::t_b374bd3b21d229 57-58,60,62-63,65,70-71,81-84
+  s_59dc50c5bf4457::t_f7515db3ecba4b 33-52
+  s_59dc50c5bf4457::t_4f8ce26d240eb1 90-123
+apps/cv610_ev_board/references/companion_terminal/docs/NPU与模型生命周期.md
+  s_59dc50c5bf4457::t_1f72e777e5697e 23-34,62-63
+apps/cv610_ev_board/references/companion_terminal/docs/板端SSH调试.md
+  s_59dc50c5bf4457::t_d45657f32b33af 83-86,88-89
+apps/cv610_ev_board/references/companion_terminal/source/gesture/gesture_npu.c
+  s_59dc50c5bf4457::t_cc528e36b3db2e 375-379,401
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  s_59dc50c5bf4457::t_9c986c9252eb01 4766-4769,4771
+apps/cv610_ev_board/references/companion_terminal/source/interaction/phrases.h
+  s_59dc50c5bf4457::t_9c986c9252eb01 12-13
+apps/cv610_ev_board/references/companion_terminal/testkit/phrases_test.c
+  s_59dc50c5bf4457::t_9c986c9252eb01 12,20,23,35
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_1f72e777e5697e 47,78
+  s_59dc50c5bf4457::t_b374bd3b21d229 65,126
+  s_59dc50c5bf4457::t_14e3cd87791074 87-88
+apps/cv610_ev_board/references/companion_terminal/rootfs/S98companion_update
+  s_59dc50c5bf4457::t_583c5f3c7083d5 3-7,10
+apps/cv610_ev_board/references/companion_terminal/testkit/ui_font_test.c
+  s_59dc50c5bf4457::t_8d141cd8f52bcc 1-56
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_59dc50c5bf4457::t_b374bd3b21d229 7
+apps/cv610_ev_board/references/companion_terminal/docs/运行架构与故障边界.md
+  s_59dc50c5bf4457::t_7920e15207f64c 108-109,115,123-124,126-127
+  s_59dc50c5bf4457::t_b374bd3b21d229 113-114,116-118
+  s_59dc50c5bf4457::t_d45657f32b33af 27-30,41-42,67-68,94,96
+  s_59dc50c5bf4457::t_14e3cd87791074 20,77-88,97-98
+apps/cv610_ev_board/references/companion_terminal/source/gesture/gesture.c
+  s_59dc50c5bf4457::t_46c358697a9222 178
+apps/cv610_ev_board/references/companion_terminal/testkit/npu_runtime_test.c
+  s_59dc50c5bf4457::t_46c358697a9222 13,23
+  s_59dc50c5bf4457::t_cc528e36b3db2e 16-18
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.h
+  s_59dc50c5bf4457::t_2b2b571b243602 6
+apps/cv610_ev_board/references/companion_terminal/cmake/npu.cmake
+  s_59dc50c5bf4457::t_009c087bd924a6 20-30
+apps/cv610_ev_board/references/companion_terminal/testkit/service_test.py
+  s_59dc50c5bf4457::t_117584cf5f17e4 160-162
+apps/cv610_ev_board/references/companion_terminal/source/interaction/ui_font.c
+  s_59dc50c5bf4457::t_583c5f3c7083d5 4,10,15,21-65,104,108-117,138-142
+apps/cv610_ev_board/references/companion_terminal/source/core/npu_runtime.c
+  s_59dc50c5bf4457::t_cc528e36b3db2e 19-21,63-96
+apps/cv610_ev_board/references/companion_terminal/docs/issues/002-wake-response-latency.md
+  s_59dc50c5bf4457::t_4f8ce26d240eb1 73-88
+  s_59dc50c5bf4457::t_7920e15207f64c 3,62-72
+apps/cv610_ev_board/references/companion_terminal/source/interaction/phrases.c
+  s_59dc50c5bf4457::t_9c986c9252eb01 72-79
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  s_59dc50c5bf4457::t_8d141cd8f52bcc 162-165
+apps/cv610_ev_board/references/companion_terminal/rootfs/app_package.py
+  s_59dc50c5bf4457::t_22a417b60909df 125-126
+  s_59dc50c5bf4457::t_583c5f3c7083d5 16,121-124,127-128,157
+apps/cv610_ev_board/references/companion_terminal/rootfs/companion_service
+  s_59dc50c5bf4457::t_117584cf5f17e4 80
+apps/cv610_ev_board/references/companion_terminal/rootfs/S94companion_ssh
+  s_59dc50c5bf4457::t_20bf3e23f96382 41
+  s_59dc50c5bf4457::t_cc528e36b3db2e 3-12
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_4f8ce26d240eb1 21-24
+  s_59dc50c5bf4457::t_1f72e777e5697e 27-28
+  s_59dc50c5bf4457::t_b374bd3b21d229 30-32
+  s_59dc50c5bf4457::t_14e3cd87791074 29
+apps/cv610_ev_board/references/companion_terminal/docs/issues/001-npu-acl-lifecycle.md
+  s_59dc50c5bf4457::t_b374bd3b21d229 86,88,90-93
+  s_59dc50c5bf4457::t_7920e15207f64c 3,85,87,89,94-98
+  s_59dc50c5bf4457::t_f7515db3ecba4b 43-44,70-84
+apps/cv610_ev_board/references/companion_terminal/source/app/companiond.c
+  s_59dc50c5bf4457::t_415c18b08f606d 664-669
+  s_59dc50c5bf4457::t_2b2b571b243602 670-671
+apps/cv610_ev_board/references/companion_terminal/docs/应用升级与回退.md
+  s_59dc50c5bf4457::t_14e3cd87791074 36-39,73
+apps/cv610_ev_board/references/companion_terminal/source/core/npu_runtime.h
+  s_59dc50c5bf4457::t_cc528e36b3db2e 19-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ade3d4b3522b391a92d11ecf2e1a575230e889a7",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
