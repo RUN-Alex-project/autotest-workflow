@@ -155,7 +155,7 @@ apps/cv610_ev_board/references/voice_locating_demo/testkit/providers/aurora.ini
   "sessions": {
     "s_5d43f2068e19df": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795746991885602100",
         "model": "unknown"
       },
