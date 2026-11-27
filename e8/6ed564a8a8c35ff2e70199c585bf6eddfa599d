@@ -19,7 +19,7 @@ README.md
     },
     "s_db0a39d411b26f": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795489911001317800",
         "model": "unknown"
       },
