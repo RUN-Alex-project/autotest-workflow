@@ -1,0 +1,14 @@
+a.txt
+  h_2b9d4a496cd441 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7d7aa0eacbd2a2b83fd9db1a0fe2c467261eba35",
+  "prompts": {},
+  "humans": {
+    "h_2b9d4a496cd441": {
+      "author": "zhangcheng <zc@lab>"
+    }
+  }
+}

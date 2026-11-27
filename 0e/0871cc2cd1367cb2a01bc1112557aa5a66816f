@@ -1,0 +1,16 @@
+README.md
+  h_a4b61d61faf553 17
+ohos/OpenHarmony-v6.1-LTS.xml
+  h_a4b61d61faf553 510
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0e0871cc2cd1367cb2a01bc1112557aa5a66816f",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}
