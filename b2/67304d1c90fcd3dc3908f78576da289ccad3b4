@@ -1,0 +1,67 @@
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_11ddf99ea23b67 69-102
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_7a5dd63cdc43bd::t_8f5e62d1d632b1 297-298,300-302,304,306-310
+  s_7a5dd63cdc43bd::t_e2fc95aad6a912 247-248,305
+  s_7a5dd63cdc43bd::t_a0661fbd7cc723 299,303
+apps/cv610_ev_board/references/companion_terminal/docs/issues/001-npu-acl-lifecycle.md
+  s_7a5dd63cdc43bd::t_1e3d004c2c719f 104-122
+  s_7a5dd63cdc43bd::t_2950119c2a26fd 99-103
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_7a5dd63cdc43bd::t_65cf4239427158 30
+apps/cv610_ev_board/references/companion_terminal/source/voiceprint/voiceprint.cc
+  s_7a5dd63cdc43bd::t_af712fa3597513 91-92,478,481-482,577,579-581,583-584,603-606,608
+  s_7a5dd63cdc43bd::t_4789ba6304e7db 596
+  s_7a5dd63cdc43bd::t_4ed9c036ab0fc4 88,90,561-576,578,585,601-602,607,609-610,613,667-668,744-745,995
+apps/cv610_ev_board/references/companion_terminal/third_party/vision_ai/include/engine.h
+  s_7a5dd63cdc43bd::t_e30bef1bc4c3f7 127
+apps/cv610_ev_board/references/companion_terminal/third_party/vision_ai/src/engine.cpp
+  s_7a5dd63cdc43bd::t_c90b7707842e18 622-623,633-634
+  s_7a5dd63cdc43bd::t_5dd7cf6a642f3f 611-612,614,617-620,631
+  s_7a5dd63cdc43bd::t_af3b530a2f4ea3 32-33
+  s_7a5dd63cdc43bd::t_922a4dee869c2d 606-610,613,615-616,621,624-630,632,635-640,642-662
+  s_7a5dd63cdc43bd::t_0934ecd1a2b020 538-542,544-550,553-554
+  s_7a5dd63cdc43bd::t_74f5525e1c8c7b 1043-1044,1046
+  s_7a5dd63cdc43bd::t_b269e08833a038 487,531-534,536-537,543,551-552,557,559-575
+  s_7a5dd63cdc43bd::t_6a8e7b28805ea9 31,34,462
+  s_7a5dd63cdc43bd::t_0d14cc27640189 1042,1045,1047-1051
+apps/cv610_ev_board/references/companion_terminal/source/gesture/gesture_npu.c
+  s_7a5dd63cdc43bd::t_5aad9cefac9f80 327-330,371-372
+  s_7a5dd63cdc43bd::t_698b85b5875cd0 370
+  s_7a5dd63cdc43bd::t_e011f795c2ef57 373,385-387
+  s_7a5dd63cdc43bd::t_d404b40af38e00 374
+apps/cv610_ev_board/references/companion_terminal/cmake/gesture.cmake
+  s_7a5dd63cdc43bd::t_a0e20c374395f5 61
+apps/cv610_ev_board/references/companion_terminal/testkit/gesture_npu_fault_test.c
+  s_7a5dd63cdc43bd::t_d404b40af38e00 109
+  s_7a5dd63cdc43bd::t_698b85b5875cd0 106
+  s_7a5dd63cdc43bd::t_a0e20c374395f5 97-98,100,104-105,107-108
+apps/cv610_ev_board/references/companion_terminal/docs/NPU与模型生命周期.md
+  s_7a5dd63cdc43bd::t_426ffae28c24e2 48,50-52
+  s_7a5dd63cdc43bd::t_2081ae13c7b8c4 40-41,44-47,98-99
+  s_7a5dd63cdc43bd::t_63a894c19116b6 32-39,42-43,49,56-58,106-112
+  s_7a5dd63cdc43bd::t_164a6a4488a175 100-105,120-122,125-126
+  s_7a5dd63cdc43bd::t_698b85b5875cd0 53-55,123-124
+apps/cv610_ev_board/references/companion_terminal/docs/运行架构与故障边界.md
+  s_7a5dd63cdc43bd::t_698b85b5875cd0 120-122
+  s_7a5dd63cdc43bd::t_a69f4ca7179703 101,111-119
+  s_7a5dd63cdc43bd::t_42016c3d01dc38 99-100
+apps/cv610_ev_board/references/companion_terminal/testkit/voiceprint_test.c
+  s_7a5dd63cdc43bd::t_f0471c46c7741d 212,221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b267304d1c90fcd3dc3908f78576da289ccad3b4",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

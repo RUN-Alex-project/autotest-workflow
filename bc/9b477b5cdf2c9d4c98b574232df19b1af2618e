@@ -1,0 +1,19 @@
+README.md
+  s_2adc337babfe23::t_d0d39c7ce67f95 84-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bc9b477b5cdf2c9d4c98b574232df19b1af2618e",
+  "prompts": {},
+  "sessions": {
+    "s_2adc337babfe23": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "76f0f483-3c91-4cdc-8bcd-a0adf149b2e8",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "IT-BeiChen <2206340010@qq.com>"
+    }
+  }
+}
