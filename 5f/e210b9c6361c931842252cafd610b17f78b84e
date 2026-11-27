@@ -1,0 +1,68 @@
+apps/cv610_ev_board/references/companion_terminal/docs/issues/003-board-ssh.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 3,51-60
+  s_59dc50c5bf4457::t_e2e2fa1d806d26 39-50
+apps/cv610_ev_board/references/companion_terminal/README.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 28
+  s_59dc50c5bf4457::t_bea19ea52068c6 22-23
+apps/cv610_ev_board/references/companion_terminal/rootfs/CMakeLists.txt
+  s_59dc50c5bf4457::t_bebb161c9dcd43 25
+apps/cv610_ev_board/references/companion_terminal/testkit/service_test.py
+  s_59dc50c5bf4457::t_b21fb1df1207d1 158-160,197,209,215,223-224
+apps/cv610_ev_board/references/companion_terminal/rootfs/S94companion_ssh
+  s_59dc50c5bf4457::t_f0c9c612916d72 1-68
+apps/cv610_ev_board/references/companion_terminal/app.defconfig
+  s_59dc50c5bf4457::t_f0c9c612916d72 15
+apps/cv610_ev_board/references/companion_terminal/rootfs/app_package.py
+  s_59dc50c5bf4457::t_10fcd8099f99e7 114,172
+  s_59dc50c5bf4457::t_46d007497c327e 85
+  s_59dc50c5bf4457::t_80abc6631b283e 106-107,125-126,168-169
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_b071285ac9b7f3 9-12
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 7-8
+apps/cv610_ev_board/references/companion_terminal/rootfs/companion_service
+  s_59dc50c5bf4457::t_10fcd8099f99e7 78-83
+apps/cv610_ev_board/references/companion_terminal/docs/README.md
+  s_59dc50c5bf4457::t_e2e2fa1d806d26 12
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 10
+apps/cv610_ev_board/references/companion_terminal/docs/issues/002-wake-response-latency.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 3,59-61
+apps/cv610_ev_board/references/companion_terminal/docs/issues/001-npu-acl-lifecycle.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 3,65-67
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 16-37
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_59dc50c5bf4457::t_46d007497c327e 439-441
+  s_59dc50c5bf4457::t_c0a483d8e86f60 154-155,162,174-175
+  s_59dc50c5bf4457::t_c89f95f3c2193f 117-122,129-135,151,165-167
+apps/cv610_ev_board/references/companion_terminal/docs/运行架构与故障边界.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 1-102
+apps/cv610_ev_board/references/companion_terminal/docs/板端SSH调试.md
+  s_59dc50c5bf4457::t_e2e2fa1d806d26 1-87
+apps/cv610_ev_board/references/companion_terminal/docs/上下文记忆与模型交接.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 21,43,51-52
+apps/cv610_ev_board/references/companion_terminal/docs/issues/README.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 8-10
+apps/cv610_ev_board/references/companion_terminal/rootfs/package_image.py
+  s_59dc50c5bf4457::t_cd73db1c39dd92 170-178,203-209,274-275,332-336,357-358
+  s_59dc50c5bf4457::t_10fcd8099f99e7 244-245
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_b9ebc667b1dd36 8
+  s_59dc50c5bf4457::t_e2e2fa1d806d26 77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5fe210b9c6361c931842252cafd610b17f78b84e",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

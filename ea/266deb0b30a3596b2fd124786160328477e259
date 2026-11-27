@@ -1,0 +1,19 @@
+collector/app/static/dashboard.js
+  s_73559bdbced87b::t_69a6b120e98cd8 426-429,434,444-447,569-575,662-669,674-676,750-754,756-758
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ea266deb0b30a3596b2fd124786160328477e259",
+  "prompts": {},
+  "sessions": {
+    "s_73559bdbced87b": {
+      "agent_id": {
+        "tool": "codebuddy",
+        "id": "t_69a6b120e98cd8",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wangxing_star <wangxing_star@noreply.gitcode.com>"
+    }
+  }
+}

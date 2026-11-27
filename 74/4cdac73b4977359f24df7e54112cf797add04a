@@ -1,0 +1,53 @@
+tools/test_patchcheck.py
+  s_94acb6fef00e1e::t_ed18f7e888f248 1111
+  s_94acb6fef00e1e::t_290a05a7dd1045 985-1012
+  s_94acb6fef00e1e::t_2536a8e43c0680 1087-1089,1091
+  s_94acb6fef00e1e::t_b8032c7cc32815 698-709,712,714-715,721-748,751-752,758,760-761,768
+  s_94acb6fef00e1e::t_eeffd4fe407ac9 516-519,522-524,527-534,538-539
+  s_94acb6fef00e1e::t_23a2fbe34f9a8d 617-630,643,645,655-666,674,676
+  s_94acb6fef00e1e::t_e2c9f311c63847 327-332,336-337,340-409
+  s_94acb6fef00e1e::t_b0f6d9fea69459 474,476,480,482-501,505,509-515,520-521,525-526,535-537,540-541,547,552
+jenkinsfiles/patch-check-gitee.Jenkinsfile
+  s_94acb6fef00e1e::t_1ae37fe423763f 272-277
+  s_94acb6fef00e1e::t_6be99ac1a30b3e 127,292-295,301,313
+  s_94acb6fef00e1e::t_61bbca2499a2ae 112-114
+  s_94acb6fef00e1e::t_6c77c76d54c6fe 246,248-250,253,255-256,262-263,265-267
+  s_94acb6fef00e1e::t_1c475fc83682c4 350-354
+  s_94acb6fef00e1e::t_4a86b0f118ad5e 152-155,159-160
+  s_94acb6fef00e1e::t_a2e3b6ae771781 383-385,388-392,396
+  s_94acb6fef00e1e::t_25ae4bada4c1a6 115-117,124-126
+  s_94acb6fef00e1e::t_40f9285cf0218a 128
+  s_94acb6fef00e1e::t_1015c269d868c8 51-55,57-59,118-123,186-193,207,209,211-215
+infra/patchcheck/patchcheck.py
+  s_94acb6fef00e1e::t_aeebd382e53da0 187-196
+  s_94acb6fef00e1e::t_c24ead5c3048d0 225-230,285-294,298,301,303,305-309,312-314,316-317,319,323,332-336,339-343,369-375,398-401,410-413
+infra/patchcheck/patchcheck_apply.py
+  s_94acb6fef00e1e::t_cb854cd7c41869 434-436
+  s_94acb6fef00e1e::t_d2e7061cd98bed 801,812,815-819,828,832-834
+  s_94acb6fef00e1e::t_33cc7e93007cc1 852-862,867-868,870-871,873
+  s_94acb6fef00e1e::t_f05b5ff60e810c 752-761
+  s_94acb6fef00e1e::t_d8f31cfb9c40b8 417-419,433,437-449,455-456,458-496
+  s_94acb6fef00e1e::t_0f0bd529718330 763-764,766-768
+  s_94acb6fef00e1e::t_6fda5ef200d0e6 628-632,634-635,641,644-647,649-737,741,748-749,751
+  s_94acb6fef00e1e::t_07bf64ef4cf4d7 844
+  s_94acb6fef00e1e::t_f0518e34bc3976 762
+  s_94acb6fef00e1e::t_e853428f8961fc 20-22,25,29-31,34,40,42,56-60,63-71,204,214-215,268,324,510-512,515-517,519,526,531-541,550-554,556-572,610-617
+infra/patchcheck/build-patchcheck-baseline.sh
+  s_94acb6fef00e1e::t_8cb83cc5ea67bc 184-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "744cdac73b4977359f24df7e54112cf797add04a",
+  "prompts": {},
+  "sessions": {
+    "s_94acb6fef00e1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42acc625-7693-4628-bffd-1dac6a8ee276",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

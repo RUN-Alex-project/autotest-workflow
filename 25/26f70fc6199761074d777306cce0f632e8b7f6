@@ -1,0 +1,43 @@
+server/chat/pipeline/version_diff.py
+  s_a1ed7198bde0fd::t_23af382180230a 150
+server/vlm_api.py
+  s_a1ed7198bde0fd::t_23af382180230a 308
+server/knowledge_base/file_version.py
+  s_a1ed7198bde0fd::t_23af382180230a 568
+server/knowledge_base/kb_conflict_api.py
+  s_a1ed7198bde0fd::t_23af382180230a 510,573
+server/knowledge_base/search_filter_builder.py
+  s_a1ed7198bde0fd::t_23af382180230a 72,115
+server/chat/multi_knowledge_base_chat.py
+  s_a1ed7198bde0fd::t_23af382180230a 521,527,530,532,568,1147,1270,1378
+server/memory/memmachine_client.py
+  s_a1ed7198bde0fd::t_23af382180230a 354
+release/images/dual-mcp/mcp_stdio_bridge.py
+  s_a1ed7198bde0fd::t_23af382180230a 38
+server/api.py
+  s_a1ed7198bde0fd::t_23af382180230a 103
+release/images/mempalace/patch_search_probe.py
+  s_a1ed7198bde0fd::t_23af382180230a 683,956
+configs/kb_loader.py
+  s_a1ed7198bde0fd::t_23af382180230a 202,240
+server/memory/memory_extractor.py
+  s_a1ed7198bde0fd::t_23af382180230a 65
+server/knowledge_base/kb_service/base.py
+  s_a1ed7198bde0fd::t_23af382180230a 660
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2526f70fc6199761074d777306cce0f632e8b7f6",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}
