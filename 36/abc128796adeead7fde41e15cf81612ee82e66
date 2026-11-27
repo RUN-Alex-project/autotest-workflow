@@ -1,0 +1,166 @@
+components/hiai/hi_audio_algo/providers/aurora/aurora_config.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-48
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_noiselevel.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-41
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/README.md
+  s_f2a53fa142d007::t_ab23010e6239fd 1-276
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/算法架构设计文档.md
+  s_f2a53fa142d007::t_ab23010e6239fd 1-816
+components/hiai/hi_audio_algo/providers/aurora/aurora_provider.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-843
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/aurora_spatial_api.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-859
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/kernels/doa_core.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-3284
+components/hiai/hi_audio_algo/providers/aurora/aurora_kws_mls.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-116
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/cv610_event_sdk.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-19
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/README.md
+  s_f2a53fa142d007::t_ab23010e6239fd 1-238
+components/hiai/hi_audio_algo/providers/aurora/aurora_kws_null.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-91
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/aurora_spatial_api.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-298
+components/hiai/hi_audio_algo/providers/aurora/aurora_kws.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-41
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/.gitignore
+  s_f2a53fa142d007::t_ab23010e6239fd 1-14
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_rfft.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-18
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_ns/ha_ns.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-1668
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_talk_state.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-30
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/cv610_event_sdk.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-6
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/kernels/event_core.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-298
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/Makefile
+  s_f2a53fa142d007::t_ab23010e6239fd 1-72
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/CMakeLists.txt
+  s_f2a53fa142d007::t_ab23010e6239fd 1-87
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_agc/ha_agc.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-641
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/算法架构设计文档.md
+  s_f2a53fa142d007::t_ab23010e6239fd 1-773
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_api.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-122
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_return_defs.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-13
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_simd.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-223
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_agc/ha_agc.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-42
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_res.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-99
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_api.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-1092
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_vad/ha_vad.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-1181
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/Makefile
+  s_f2a53fa142d007::t_ab23010e6239fd 1-57
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/aurora_backend.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-371
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/cv610_doa_sdk.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-97
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/kernels/doa_core.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-477
+apps/cv610_ev_board/references/voice_locating_demo/testkit/providers/mls.ini
+  s_f2a53fa142d007::t_ab23010e6239fd 1-37
+components/hiai/hi_audio_algo/providers/aurora/test/Makefile
+  s_f2a53fa142d007::t_ab23010e6239fd 1-52
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/SDK接口文档.md
+  s_f2a53fa142d007::t_ab23010e6239fd 1-808
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/SDK接口文档.md
+  s_f2a53fa142d007::t_ab23010e6239fd 1-746
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_firfilter.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-794
+components/hiai/hi_audio_algo/providers/aurora/README.md
+  s_f2a53fa142d007::t_ab23010e6239fd 1-117
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_macros.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-152
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/kernels/doa_parameters.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-179
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_doubletalk.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-96
+components/hiai/hi_audio_algo/providers/aurora/test/host_replay.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-747
+components/hiai/hi_audio_algo/providers/aurora/test/config_probe.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-56
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_subband.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-42
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/VERSION
+  s_f2a53fa142d007::t_ab23010e6239fd 1-3
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_rfft.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-224
+components/hiai/hi_audio_algo/providers/aurora/config/aurora.ini
+  s_f2a53fa142d007::t_ab23010e6239fd 1-86
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_complex_defs.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-110
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_doubletalk.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-362
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_ns/ha_ns.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-137
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/CMakeLists.txt
+  s_f2a53fa142d007::t_ab23010e6239fd 1-46
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_res.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-613
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/VERSION
+  s_f2a53fa142d007::t_ab23010e6239fd 1-3
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/cv610_doa_sdk.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-57
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/kernels/event_parameters.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-107
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_aec/ha_aec_firfilter.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-100
+apps/cv610_ev_board/references/voice_locating_demo/testkit/tools/offline_replay/offline_replay.c
+  s_f2a53fa142d007::t_ab23010e6239fd 61,75-76,96,168-169,345-351,753-757,762-764
+  s_f2a53fa142d007::t_df74a574d7bc03 765
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_complex_defs.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-39
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_subband.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-319
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/aurora_3a_config.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-220
+components/hiai/hi_audio_algo/providers/aurora/aurora_frontend.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-302
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_noiselevel.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-137
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/.gitignore
+  s_f2a53fa142d007::t_ab23010e6239fd 1-33
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/aurora_agc_control.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-125
+components/hiai/hi_audio_algo/providers/aurora/third_party/bearforming/kernels/event_core.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-2347
+components/hiai/hi_audio_algo/providers/aurora/aurora_frontend.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-85
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_common/ha_common_simd.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-27
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/aurora_internal.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-45
+apps/cv610_ev_board/references/voice_locating_demo/testkit/providers/aurora.ini
+  s_f2a53fa142d007::t_ab23010e6239fd 1-26
+components/hiai/hi_audio_algo/providers/aurora/aurora_config.c
+  s_f2a53fa142d007::t_ab23010e6239fd 1-137
+components/hiai/hi_audio_algo/providers/aurora/third_party/aurora/kernels/ha_vad/ha_vad.h
+  s_f2a53fa142d007::t_ab23010e6239fd 1-32
+components/hiai/hi_audio_algo/providers/aurora/provider.cmake
+  s_f2a53fa142d007::t_ab23010e6239fd 1-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "36abc128796adeead7fde41e15cf81612ee82e66",
+  "prompts": {},
+  "sessions": {
+    "s_f2a53fa142d007": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795749034894706700",
+        "model": "unknown"
+      },
+      "human_author": "杨尚润 <yangshangrun@h-partners.com>"
+    }
+  }
+}
