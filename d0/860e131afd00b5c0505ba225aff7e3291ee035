@@ -1,0 +1,19 @@
+.gitignore
+  s_98e11af1f09538::t_1f543437d2367a 133-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d0860e131afd00b5c0505ba225aff7e3291ee035",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}

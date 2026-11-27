@@ -1,0 +1,23 @@
+backend/apps/requirement_mgmt/services/importer.py
+  s_98e11af1f09538::t_7e6106e2fce087 189-192,194,197,216-217
+  s_98e11af1f09538::t_a2e24c392588f3 123-126
+  s_98e11af1f09538::t_ce2164e7fd5aa1 229-230
+backend/apps/requirement_mgmt/tests/test_importer.py
+  s_98e11af1f09538::t_44d3384ef981d8 161-185
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6a1ed88304f2c58ac42754398c072205219a372c",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}

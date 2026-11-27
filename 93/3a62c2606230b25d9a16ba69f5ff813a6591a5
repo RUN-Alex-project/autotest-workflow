@@ -1,0 +1,19 @@
+test_hello.py
+  s_d012efc5c38eb7::t_3faddacaa39b1d 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "933a62c2606230b25d9a16ba69f5ff813a6591a5",
+  "prompts": {},
+  "sessions": {
+    "s_d012efc5c38eb7": {
+      "agent_id": {
+        "tool": "dsh",
+        "id": "ai-thread-1795750151214202300",
+        "model": "unknown"
+      },
+      "human_author": "2301_78966676 <lingbintong@h-partners.com>"
+    }
+  }
+}

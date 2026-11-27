@@ -1,0 +1,22 @@
+test-report-generater/SKILL.md
+  h_311f51b3006ded 39,168-169
+test-report-generater/reference/definition.md
+  h_311f51b3006ded 30,68-69
+test-report-generater/reference/demo.md
+  h_311f51b3006ded 98-99,155,157,162
+test-report-generater/scripts/calc.py
+  h_311f51b3006ded 91,93-96
+test-report-generater/scripts/md2docx.py
+  h_311f51b3006ded 135-144,253,291-292,297,300-304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b019b7bc9de9fd30031be7c9206cb8a321736d40",
+  "prompts": {},
+  "humans": {
+    "h_311f51b3006ded": {
+      "author": "Yugil_job <changqi4@h-partners.com>"
+    }
+  }
+}

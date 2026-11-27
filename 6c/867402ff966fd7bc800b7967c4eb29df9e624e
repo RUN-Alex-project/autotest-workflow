@@ -1,0 +1,19 @@
+metric_probe.py
+  s_62bef16154185d::t_f98ad9b4563b63 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6c867402ff966fd7bc800b7967c4eb29df9e624e",
+  "prompts": {},
+  "sessions": {
+    "s_62bef16154185d": {
+      "agent_id": {
+        "tool": "dsh",
+        "id": "ai-thread-1795746273419994900",
+        "model": "unknown"
+      },
+      "human_author": "cst <censhiting@h-partners.com>"
+    }
+  }
+}

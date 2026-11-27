@@ -1,0 +1,70 @@
+backend/apps/testcase_mgmt/services/import_export/importer.py
+  s_35f6d5c0bdc5c1::t_860a71ef260a88 43-49,51,55,59-60,65-66,69,71,75,77-80,84-87
+  s_35f6d5c0bdc5c1::t_8b2432fc9b2cd4 88-90,92-93,101-103
+  s_35f6d5c0bdc5c1::t_e10a9da77eddb3 258-259
+  s_35f6d5c0bdc5c1::t_134116f533e52f 202,205-208,233-235,244,249,251-257,260,270,272-287,300,304-319
+  s_35f6d5c0bdc5c1::t_74b23ce2341cf6 160-161,174-176
+  s_35f6d5c0bdc5c1::t_c8a384f218a110 91
+  s_35f6d5c0bdc5c1::t_2953ce27250ece 288-299,301-303
+  s_35f6d5c0bdc5c1::t_a02486d3082dd1 50,52-54,56-58,81-83
+frontend/src/layouts/MainLayout.vue
+  s_35f6d5c0bdc5c1::t_53c51c1ddc1cda 637
+  s_35f6d5c0bdc5c1::t_daee909e95852f 673-674,677,680
+  s_35f6d5c0bdc5c1::t_8b48969a83785e 348
+  s_35f6d5c0bdc5c1::t_eeb70cfdf7726e 386
+  s_35f6d5c0bdc5c1::t_aed88b6481101f 339
+  s_35f6d5c0bdc5c1::t_e24804347c9c42 619
+  s_35f6d5c0bdc5c1::t_72119d4aa06c2d 625
+backend/apps/testcase_mgmt/views/case_batch_views.py
+  s_35f6d5c0bdc5c1::t_373f6100ef8d40 99-101,116,119-121
+frontend/src/views/ucm/BaselineWorkbench.vue
+  s_35f6d5c0bdc5c1::t_b722b64f513e60 72-73,684
+  s_35f6d5c0bdc5c1::t_de16312ba1de2a 361-363,366-369
+  s_35f6d5c0bdc5c1::t_047221f62d66c9 327
+  s_35f6d5c0bdc5c1::t_9bacca3b2c94ce 685-693
+  s_35f6d5c0bdc5c1::t_a5d365af9045f9 710-719
+  s_35f6d5c0bdc5c1::t_2e1689c4ba5057 739-748
+frontend/src/views/ucm/ucm.css
+  s_35f6d5c0bdc5c1::t_adfe0c7fdb4bc5 236,241,247,251,1212-1235
+  s_35f6d5c0bdc5c1::t_73d9afa902d4be 233-235
+  s_35f6d5c0bdc5c1::t_e07237c760077f 237-240
+  s_35f6d5c0bdc5c1::t_54859fd951783c 242-246
+  s_35f6d5c0bdc5c1::t_433c2c0f748a1e 248-250
+  s_35f6d5c0bdc5c1::t_d06a04521e0856 232
+frontend/src/api/testcaseMgmt.js
+  s_35f6d5c0bdc5c1::t_bdd933ada4e2b0 62-66,70
+backend/apps/dashboard/urls.py
+  s_35f6d5c0bdc5c1::t_b909efc1d5f2c9 13
+backend/apps/dashboard/views.py
+  s_35f6d5c0bdc5c1::t_9320a92a7310e5 23,99-131
+frontend/src/api/dashboard.js
+  s_35f6d5c0bdc5c1::t_1337b1831377df 17-23
+frontend/src/views/dashboard/dashboard.css
+  s_35f6d5c0bdc5c1::t_1eb1ed153d2eb4 5-6,13
+frontend/src/views/dashboard/index.vue
+  s_35f6d5c0bdc5c1::t_c06b48884306bf 6-8,12,27-28,89-118,211-212,224-225,233,237-239
+frontend/src/views/dashboard/styles/base.css
+  s_35f6d5c0bdc5c1::t_363485b2cdf2b1 107-109
+frontend/src/views/dashboard/styles/cards.css
+  s_35f6d5c0bdc5c1::t_3a702056613c26 2-11,14-15,19-20,22-23,26-28,31-33,36-37,39-45,47,52,55-58,61-62,188-193,196-197,199-238,240-243,245-251,253-262,264-270,273-286,288-289,292-306,308-309,311-314,317-318,320,325,329,332-336,341,345,410-411,413-423,426-427,429-459
+frontend/src/views/ucm/UcmTree.vue
+  s_35f6d5c0bdc5c1::t_34ea43e0df667b 11,300-348,355-386,391-394,475-480,548,551-628,650-655,742-744,750
+frontend/src/views/ucm/UcmTreeNode.vue
+  s_35f6d5c0bdc5c1::t_8b3a264e7c9457 6,18-81,132-137,140-141,143-147,186-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "55930f43832bf50cf21789e0aaf49216c5439919",
+  "prompts": {},
+  "sessions": {
+    "s_35f6d5c0bdc5c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aeccf33b-57f1-4d4c-8abb-3b362d912e67",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}

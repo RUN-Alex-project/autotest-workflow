@@ -1,0 +1,14 @@
+conway_life_100.py
+  h_4e82796433fd68 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4e4212655de08e6f6fdef535db23e7a813903176",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

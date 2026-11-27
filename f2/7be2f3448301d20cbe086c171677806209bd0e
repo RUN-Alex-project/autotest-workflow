@@ -1,0 +1,29 @@
+collector/app/admin_console.py
+  s_4bae880146d216::t_0941bb99770429 28,456-457,471,475,511,662-669,672-674,677
+collector/app/db.py
+  s_4bae880146d216::t_0941bb99770429 1146-1163,1197-1199
+collector/app/main.py
+  s_4bae880146d216::t_0941bb99770429 16-20,1362-1364,1374-1404
+docs/使用说明.md
+  s_4bae880146d216::t_0941bb99770429 137,262
+docs/系统架构.md
+  s_4bae880146d216::t_0941bb99770429 151-153
+docs/需求文档.md
+  s_4bae880146d216::t_0941bb99770429 43,79,91,105-107,126,151,155,167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f27be2f3448301d20cbe086c171677806209bd0e",
+  "prompts": {},
+  "sessions": {
+    "s_4bae880146d216": {
+      "agent_id": {
+        "tool": "codebuddy",
+        "id": "t_0941bb99770429",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wangxing_star <wangxing_star@noreply.gitcode.com>"
+    }
+  }
+}

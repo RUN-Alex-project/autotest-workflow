@@ -1,0 +1,30 @@
+backend/apps/requirement_mgmt/tests/test_version_api.py
+  s_98e11af1f09538::t_31a88bf72d5f65 295-372
+  s_98e11af1f09538::t_d815691a0de1b1 1-294
+  s_98e11af1f09538::t_05775b8e746a57 373-424
+backend/apps/requirement_mgmt/migrations/0003_requirement_short_no.py
+  s_98e11af1f09538::t_5135bc8d295db7 1-2,5,23-42,44
+  s_98e11af1f09538::t_3ef71b4aaffc35 3-4,6-22,43
+backend/apps/requirement_mgmt/migrations/0002_versionrequirement.py
+  s_98e11af1f09538::t_309bb9e299cbf1 1-82
+backend/apps/requirement_mgmt/services/version_service.py
+  s_98e11af1f09538::t_36dffb05836295 179-206
+  s_98e11af1f09538::t_f64a695d490ffb 162-178
+  s_98e11af1f09538::t_478c1f450a65cb 1-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2266e8c79777d80b109909accc901afdd2a82c56",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}
