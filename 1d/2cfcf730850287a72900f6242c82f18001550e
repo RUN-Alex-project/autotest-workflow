@@ -1,0 +1,24 @@
+frontend/src/views/requirement/ReqTree.vue
+  s_98e11af1f09538::t_b31f424a60d445 80
+  s_98e11af1f09538::t_7cf34dd4c0df93 65-71,76-79
+  s_98e11af1f09538::t_ca6825e8817633 204
+frontend/src/views/requirement/ReqTreeNode.vue
+  s_98e11af1f09538::t_b660d2e9f7f4d3 119-130
+  s_98e11af1f09538::t_cd758364558869 115-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1d2cfcf730850287a72900f6242c82f18001550e",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}
