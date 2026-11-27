@@ -1,0 +1,126 @@
+frontend/src/api/request.js
+  s_35f6d5c0bdc5c1::t_fa8a3a24f8a117 53-64
+backend/apps/dashboard/services/metrics.py
+  s_2a9f8ec209fe4b::t_770f57dab6163d 47-48,50-52,59,61-65
+backend/apps/dashboard/services/achievement.py
+  s_35f6d5c0bdc5c1::t_94db2b3bc7c35e 82-86,89,95-96,98-108,111-112,121-123
+  s_35f6d5c0bdc5c1::t_a13f7086f7b999 10-14
+  s_2a9f8ec209fe4b::t_e8c66e00806c66 60-64,70-72,74-76
+  s_35f6d5c0bdc5c1::t_b785ba55a26b38 150-151
+  s_2a9f8ec209fe4b::t_b7ce9fe82cbfe1 46
+  s_35f6d5c0bdc5c1::t_3bc6f1bdcee0cc 117-118,124-125
+  s_35f6d5c0bdc5c1::t_236b36abc3fe2b 80-81,87-88,90-94,113-114
+  s_35f6d5c0bdc5c1::t_6a9ed82502256f 1-6,15-17,19,30-32,34-45,47-59,65-69,73,77-79,97,109-110,115-116,119-120,126-149,152-162
+  s_35f6d5c0bdc5c1::t_b07fb73768f7ce 7-9,18,20-29,33
+frontend/src/views/dashboard/components/TeamAchievement.vue
+  s_35f6d5c0bdc5c1::t_e061e1f35a34a2 1-49,58-85,88-113
+  s_35f6d5c0bdc5c1::t_63c9af7135ab41 50-57
+  s_35f6d5c0bdc5c1::t_406930053c0286 86-87
+frontend/src/views/dashboard/dashboard.css
+  s_35f6d5c0bdc5c1::t_5ad18f500c0ba0 14
+frontend/src/views/dashboard/styles/base.css
+  s_35f6d5c0bdc5c1::t_2278f1a6b6c7d9 99-113
+frontend/src/views/dashboard/styles/cards.css
+  s_2a9f8ec209fe4b::t_65ea5cd0dde678 224
+  s_2a9f8ec209fe4b::t_7a92bdd511ddc2 228-229
+  s_2a9f8ec209fe4b::t_63ce8c33727be4 134,136-138,140-141,144-168
+  s_2a9f8ec209fe4b::t_f6be22002739b7 142-143
+  s_2a9f8ec209fe4b::t_84332b1526db87 109,111-114,118-133,135,139,169,175-192
+  s_2a9f8ec209fe4b::t_1cc1d500ba38e1 223
+  s_2a9f8ec209fe4b::t_af8984c49e8db3 227,230-234
+  s_35f6d5c0bdc5c1::t_23d1ddebefa96c 95-97
+  s_2a9f8ec209fe4b::t_a845147919a7b4 170-174
+  s_35f6d5c0bdc5c1::t_0499b75c7a9ce8 92-94,106
+  s_2a9f8ec209fe4b::t_d54b667d28eee0 225-226
+  s_2a9f8ec209fe4b::t_e2be1768203cba 115
+  s_2a9f8ec209fe4b::t_0f1d37fcb62d3b 202
+backend/apps/projects/permissions.py
+  s_2a9f8ec209fe4b::t_ce94462a81ccfe 108-123
+.gitignore
+  s_7e0de271944073::t_c3d7a1b0b44ded 131-132
+backend/apps/dashboard/services/activity.py
+  s_2a9f8ec209fe4b::t_c5974d98136d5f 13
+  s_2a9f8ec209fe4b::t_dae50046ffbfb6 49-51
+frontend/src/views/dashboard/components/ProjectSelector.vue
+  s_2a9f8ec209fe4b::t_06ef5f0754e3c3 35-44
+  s_35f6d5c0bdc5c1::t_9c2ef223978769 202-204,210-213
+  s_35f6d5c0bdc5c1::t_fb974fa576d3ff 245
+  s_2a9f8ec209fe4b::t_30b81217bc61f2 179-183
+  s_2a9f8ec209fe4b::t_71c0c722a1648e 288,290,293-299,301,308-322
+  s_2a9f8ec209fe4b::t_89a50eceb4cd78 10-11
+  s_2a9f8ec209fe4b::t_704fb963fd5ced 106-121
+  s_2a9f8ec209fe4b::t_a4158466d87e91 300,302
+  s_2a9f8ec209fe4b::t_c015e86ec7a45d 60-61,65-67
+  s_2a9f8ec209fe4b::t_ea09145a21def8 62-64
+  s_2a9f8ec209fe4b::t_61973a26d821c2 122-129,133-134,139-140,143-153,158-159,162-169
+  s_2a9f8ec209fe4b::t_c8368eefed9d36 52-59
+  s_35f6d5c0bdc5c1::t_cc7fe9a82392bc 242-244,246-249
+  s_35f6d5c0bdc5c1::t_03a175e8b84fc6 175-178,189-190
+  s_2a9f8ec209fe4b::t_cdfdfdd5851379 276-278,284-285,287,323
+  s_2a9f8ec209fe4b::t_f61481545d5f0e 280-283
+  s_2a9f8ec209fe4b::t_66f41520b91b1f 289,291-292,303-307
+  s_35f6d5c0bdc5c1::t_e14c820306b7cd 51,68-89,214
+  s_2a9f8ec209fe4b::t_8c53cf29d3a7f6 130-132,135-138,141-142
+  s_2a9f8ec209fe4b::t_486883e678e7d3 184-188
+  s_2a9f8ec209fe4b::t_376f9b67d21bcb 12-13
+  s_35f6d5c0bdc5c1::t_2641cac83d06a8 224-226,230-231
+  s_2a9f8ec209fe4b::t_d5a996ba262a5d 238-239
+  s_35f6d5c0bdc5c1::t_fe4504a0f621fc 328-329
+backend/apps/dashboard/views.py
+  s_35f6d5c0bdc5c1::t_66a7cde67931be 24
+  s_35f6d5c0bdc5c1::t_108ce994a4829d 133-152
+frontend/src/views/dashboard/styles/achievement.css
+  s_35f6d5c0bdc5c1::t_63654106c338f9 1-64,68-118,122-132
+  s_35f6d5c0bdc5c1::t_d0fb036cf0946b 65-67
+  s_35f6d5c0bdc5c1::t_ac09f7c797534b 119-121
+backend/apps/dashboard/urls.py
+  s_35f6d5c0bdc5c1::t_68fa87a32b301d 14-15
+frontend/src/views/dashboard/index.vue
+  s_35f6d5c0bdc5c1::t_9cd186bc134179 251-258
+  s_35f6d5c0bdc5c1::t_2fcf66dfcf40c0 30
+frontend/src/api/dashboard.js
+  s_35f6d5c0bdc5c1::t_6f350ed3bab642 24-30
+.gitattributes
+  s_7e0de271944073::t_56f1fb0bf22baa 1-4
+frontend/src/views/exec/styles/dialog.css
+  s_7e0de271944073::t_598e547f59bd5a 271-272
+  s_7e0de271944073::t_62b5e0fe334d67 183-188
+  s_7e0de271944073::t_656b911b09a136 145-147
+backend/apps/exec/views/case_exec.py
+  s_35f6d5c0bdc5c1::t_302a5a01fdaf4b 126-135,137-157
+  s_35f6d5c0bdc5c1::t_4a3314c046c4da 40-41,43
+frontend/src/views/exec/styles/base.css
+  s_35f6d5c0bdc5c1::t_062fb76b32bc89 36-37,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7e1cd0f65460860483690a693449b9e657522682",
+  "prompts": {},
+  "sessions": {
+    "s_2a9f8ec209fe4b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19c4f20f-6674-40fe-9870-8193b5111e6b",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    },
+    "s_35f6d5c0bdc5c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aeccf33b-57f1-4d4c-8abb-3b362d912e67",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    },
+    "s_7e0de271944073": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d3d672b-03ea-4aeb-bdaa-245f59a03b44",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}

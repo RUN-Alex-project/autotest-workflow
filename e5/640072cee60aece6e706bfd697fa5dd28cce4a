@@ -1,0 +1,27 @@
+src/mcp_stdio_bridge.py
+  s_a1ed7198bde0fd::t_40013f5cb57dd8 186-201,301-308,456,460,463-464,471-472,474
+src/nlq_jobs.py
+  s_a1ed7198bde0fd::t_3a46b65c0553d0 122-137
+src/nlq_mempalace.py
+  s_a1ed7198bde0fd::t_6baaf5c05cfd2a 24,141-142,144,312-313
+src/nlq_pages.py
+  s_a1ed7198bde0fd::t_3510bb1925721c 352
+src/nlq_store.py
+  s_a1ed7198bde0fd::t_c8ccfbab55e014 330
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e5640072cee60aece6e706bfd697fa5dd28cce4a",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}
