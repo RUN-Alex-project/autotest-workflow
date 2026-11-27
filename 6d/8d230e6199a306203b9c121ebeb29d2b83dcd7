@@ -1,0 +1,63 @@
+apps/cv610_ev_board/references/companion_terminal/testkit/screen_test.c
+  s_59dc50c5bf4457::t_47faa33be1660f 511,517,520
+  s_59dc50c5bf4457::t_9540ac865abc32 7,479-482,510,512-513,515,518,1115-1116
+  s_59dc50c5bf4457::t_4268a31ff92686 389-390
+  s_59dc50c5bf4457::t_c5f94dbdb6c2b8 516,519
+  s_59dc50c5bf4457::t_d51610049dceb4 514
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_59dc50c5bf4457::t_085bb5ce8444bb 232-235
+apps/cv610_ev_board/references/companion_terminal/docs/养成系统设计.md
+  s_59dc50c5bf4457::t_4268a31ff92686 136
+  s_59dc50c5bf4457::t_c5f94dbdb6c2b8 83,86
+  s_59dc50c5bf4457::t_d51610049dceb4 85
+apps/cv610_ev_board/references/companion_terminal/docs/preview/README.md
+  s_59dc50c5bf4457::t_9540ac865abc32 41
+apps/cv610_ev_board/references/companion_terminal/docs/持续对话与视觉工具设计.md
+  s_59dc50c5bf4457::t_72ac5e3f799d60 85,179
+apps/cv610_ev_board/references/companion_terminal/config/zeroclaw.toml.example
+  s_59dc50c5bf4457::t_c5f94dbdb6c2b8 12
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_59dc50c5bf4457::t_72ac5e3f799d60 417,436
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_72ac5e3f799d60 69
+apps/cv610_ev_board/references/companion_terminal/source/interaction/screen.c
+  s_59dc50c5bf4457::t_9540ac865abc32 3471,3529
+  s_59dc50c5bf4457::t_3a2a302643be9e 3475
+  s_59dc50c5bf4457::t_d51610049dceb4 3479-3483
+  s_59dc50c5bf4457::t_c5f94dbdb6c2b8 3484,3487-3488
+  s_59dc50c5bf4457::t_47faa33be1660f 3489,3522-3523,3532
+  s_59dc50c5bf4457::t_09e5d1e58bd2a2 3524,3526
+apps/cv610_ev_board/references/companion_terminal/testkit/agent_test.py
+  s_59dc50c5bf4457::t_a60bfb0bb6aa41 24,59-60,63,65,68,306-311
+  s_59dc50c5bf4457::t_7c3c2c7fb38b4f 333,336-337
+  s_59dc50c5bf4457::t_715a1b5f934d82 334-335
+  s_59dc50c5bf4457::t_085bb5ce8444bb 212,338-342
+  s_59dc50c5bf4457::t_371134ec73b75b 61-62,64,66-67,69,71
+apps/cv610_ev_board/references/companion_terminal/source/agent/agent.c
+  s_59dc50c5bf4457::t_2372f4e58f9291 634-667
+  s_59dc50c5bf4457::t_ef9c5c5c6cd7a2 111,163,316-317,1702-1703
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_59dc50c5bf4457::t_5799329ac9452d 45
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_9540ac865abc32 11,16
+  s_59dc50c5bf4457::t_72ac5e3f799d60 18-20
+  s_59dc50c5bf4457::t_f7f15b3a620667 17
+apps/cv610_ev_board/references/companion_terminal/docs/上下文记忆与模型交接.md
+  s_59dc50c5bf4457::t_72ac5e3f799d60 57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6d8d230e6199a306203b9c121ebeb29d2b83dcd7",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

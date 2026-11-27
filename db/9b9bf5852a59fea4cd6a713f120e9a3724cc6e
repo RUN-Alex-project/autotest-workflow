@@ -1,0 +1,23 @@
+references/intelligent_communication/README.md
+  s_67034328e8001b::t_89333e60aaf584 37,167-171
+  s_67034328e8001b::t_962d88800f7244 84,105,112,122
+  s_67034328e8001b::t_75c4e501984026 7-13,31,33-36,41,68,71-72,81-83,86,88,90-91,94,96,98,100,104,106-111,113-121,123-134,140-142
+  s_67034328e8001b::t_8bba625411cce5 42-43,45,47-51,53,55-58
+  s_67034328e8001b::t_1af5d653ee71f7 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "db9b9bf5852a59fea4cd6a713f120e9a3724cc6e",
+  "prompts": {},
+  "sessions": {
+    "s_67034328e8001b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a123fd-de65-7893-bda0-1274da1e8360",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}
