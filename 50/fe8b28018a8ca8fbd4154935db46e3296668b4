@@ -1,0 +1,23 @@
+samples/panel/README.md
+  s_f62becfba06583::t_742fa588e90af1 60-61,69-70
+samples/panel/gc9b72_360_360_21_50M/README.md
+  s_f62becfba06583::t_977f7a15cc7cf7 50-51
+samples/panel/st7796_320_320_40_50M/README.md
+  s_f62becfba06583::t_e3bf0042963d27 50-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "50fe8b28018a8ca8fbd4154935db46e3296668b4",
+  "prompts": {},
+  "sessions": {
+    "s_f62becfba06583": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ad80336-a53b-4d2f-93f0-b331b8a7cbae",
+        "model": "unknown"
+      },
+      "human_author": "Noxus_Traveler <Noxus_Traveler@noreply.gitcode.com>"
+    }
+  }
+}

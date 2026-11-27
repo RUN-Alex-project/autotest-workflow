@@ -1,0 +1,62 @@
+apps/cv610_ev_board/references/companion_terminal/zeroclaw/patches/0004-companion-atomic-url-download-minimal.patch
+  s_59dc50c5bf4457::t_700bb69faea430 554,557,564,595-631,1162-1163,1167,1170,1257-1259,1310,1312,1387-1432
+  s_59dc50c5bf4457::t_c20ad473b3be83 1433-1434
+apps/cv610_ev_board/references/companion_terminal/source/agent/agent.c
+  s_59dc50c5bf4457::t_c932c0212d9d59 2939
+  s_59dc50c5bf4457::t_9cb86c055d390e 2631,2674,2676,2689,2700,2724-2725
+  s_59dc50c5bf4457::t_a36c48bc5484cb 2400-2402,2404-2408,2412,2422,2499,2509,2516-2520,2522-2526,2529,2532-2534
+  s_59dc50c5bf4457::t_d4a1c741690c42 2403,2521,2675,2690
+  s_59dc50c5bf4457::t_28d3154c194c8e 49,2164-2183,2203,2222-2223,2227-2239,2256,2271-2277
+  s_59dc50c5bf4457::t_7cfe3e55fbaa99 2218
+  s_59dc50c5bf4457::t_0cc9bed81d2bc5 2278,2528
+apps/cv610_ev_board/references/companion_terminal/source/cloud/tts_cache.c
+  s_59dc50c5bf4457::t_4fd1fa877be701 12
+  s_59dc50c5bf4457::t_79ce1e59c10cea 181-183
+  s_59dc50c5bf4457::t_e8026b1324bfa5 184-191
+  s_59dc50c5bf4457::t_7e08558b9c3b7c 238
+  s_59dc50c5bf4457::t_270174c0ffc1aa 6,8,29,33-36,44-45,160-180,192-237
+apps/cv610_ev_board/references/companion_terminal/docs/issues/006-qq-daemon-supervision.md
+  s_59dc50c5bf4457::t_0ca6242eddabb1 44-49
+  s_59dc50c5bf4457::t_a6329b0ef38cb8 60-62,64-65,67-69
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_6871671ab342b7 55,75
+  s_59dc50c5bf4457::t_8bd6db0a5bd2bb 76
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_3c4ba35e90b3a0 29
+  s_59dc50c5bf4457::t_62610e53a04069 25-28
+apps/cv610_ev_board/references/companion_terminal/testkit/agent_test.py
+  s_59dc50c5bf4457::t_298bafca45a69a 679-681
+  s_59dc50c5bf4457::t_378d3b564bdc3c 685-686
+  s_59dc50c5bf4457::t_400625e3ba0143 664-677
+apps/cv610_ev_board/references/companion_terminal/docs/运行架构与故障边界.md
+  s_59dc50c5bf4457::t_a91cebe4b9ae0f 19,54-56
+apps/cv610_ev_board/references/companion_terminal/source/cloud/tts_cache.h
+  s_59dc50c5bf4457::t_270174c0ffc1aa 17-18,24-26
+apps/cv610_ev_board/references/companion_terminal/docs/持续对话与视觉工具设计.md
+  s_59dc50c5bf4457::t_9de76c062cac9b 83
+  s_59dc50c5bf4457::t_e6df865ca2b8b2 65,77,84
+apps/cv610_ev_board/references/companion_terminal/testkit/tts_cache_test.c
+  s_59dc50c5bf4457::t_e92fcf797c5adb 61-64
+  s_59dc50c5bf4457::t_1edf9d559ce50e 51-52
+  s_59dc50c5bf4457::t_626f6b64c7bfff 42,65
+  s_59dc50c5bf4457::t_60b50b7dbd1192 25-28,39-41,43-47,53-60,66-70
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  s_59dc50c5bf4457::t_4bd9ac9baa0ed3 4786-4792,4794-4795
+  s_59dc50c5bf4457::t_837a62a5412223 4793
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2319ed1bfbf0410365614bc29b4b30549ff26582",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
