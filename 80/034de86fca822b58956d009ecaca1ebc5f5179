@@ -1,0 +1,30 @@
+infra/patchcheck/patchcheck_apply.py
+  s_13a609e0dcd777::t_f68562af211fbd 190,251,330
+  s_13a609e0dcd777::t_a907ebd1017203 282
+  s_13a609e0dcd777::t_d53ed5b860529a 338,773
+  s_13a609e0dcd777::t_bfd7a04ac1a4fa 636-640
+  s_13a609e0dcd777::t_6d82b24c5d500c 529
+  s_13a609e0dcd777::t_b94fc7c6f18dc3 63-68,70-80
+  s_13a609e0dcd777::t_7f287d04e6af1a 515
+  s_13a609e0dcd777::t_5e6425039b3e3b 675,723,733,768
+  s_13a609e0dcd777::t_acf60c9c670394 229
+  s_13a609e0dcd777::t_c1cc6cbbcb04a6 725-732
+  s_13a609e0dcd777::t_029680800edc2c 641-645
+  s_13a609e0dcd777::t_3269a17e97ac62 724
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "80034de86fca822b58956d009ecaca1ebc5f5179",
+  "prompts": {},
+  "sessions": {
+    "s_13a609e0dcd777": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "95cf7ace-878d-473a-8938-8bc00242fa12",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

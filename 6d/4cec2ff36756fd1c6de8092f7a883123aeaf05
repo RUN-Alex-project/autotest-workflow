@@ -1,0 +1,19 @@
+a.txt
+  s_eb6b985d12fb87::t_df15c96a0a7ad1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6d4cec2ff36756fd1c6de8092f7a883123aeaf05",
+  "prompts": {},
+  "sessions": {
+    "s_eb6b985d12fb87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d633cf90-db8c-498b-b3ec-8a30187a03a4",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "t <t@t>"
+    }
+  }
+}

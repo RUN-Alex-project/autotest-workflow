@@ -1,0 +1,14 @@
+student_manager.c
+  h_08a0af6875fcd5 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0df6d09910060e7d9173e7372534312968ced193",
+  "prompts": {},
+  "humans": {
+    "h_08a0af6875fcd5": {
+      "author": "chenruilong <MousyCat>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+docs/zh-CN/software-guide/api-reference/components/README.md
+  s_d881cf19f0b211::t_a971c3f5df79ba 16-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bdd4b04aa4446dc3fab5bb04629f3bbb1237f394",
+  "prompts": {},
+  "sessions": {
+    "s_d881cf19f0b211": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21710-9863-7601-94fe-8e7dba9df8e3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "MousyCat <MousyCat@noreply.gitcode.com>"
+    }
+  }
+}

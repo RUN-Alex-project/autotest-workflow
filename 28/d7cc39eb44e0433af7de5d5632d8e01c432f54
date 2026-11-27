@@ -1,0 +1,14 @@
+d.py
+  h_4e82796433fd68 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "28d7cc39eb44e0433af7de5d5632d8e01c432f54",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

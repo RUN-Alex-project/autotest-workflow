@@ -1,0 +1,20 @@
+count_sloc.py
+  s_1323db6c954124::t_0f6bc7842fca27 1-82
+  s_1323db6c954124::t_56116438300e3f 83-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eb70d07db52d8f04accce1b215cd7164b8532a9d",
+  "prompts": {},
+  "sessions": {
+    "s_1323db6c954124": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "08043244-b612-43da-825d-9e03096756e3",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
