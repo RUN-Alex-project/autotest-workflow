@@ -1,0 +1,26 @@
+backend/scripts/verify_import_autocreate.py
+  s_35f6d5c0bdc5c1::t_a376bc6d2a6e21 1,4-7,24-25,54,64-66,72-75,77-78,82-111,113-117,124-125
+  s_35f6d5c0bdc5c1::t_0c4d7c5223240f 2-3,8-23,26-53,55-63,67-71,76,79-81,112,118-123,126-129
+frontend/src/views/dashboard/components/MyTodo.vue
+  s_35f6d5c0bdc5c1::t_ca29f67f588984 1-225
+frontend/src/views/dashboard/components/WelcomeCard.vue
+  s_35f6d5c0bdc5c1::t_d0eacfbfcb7846 1-221
+frontend/src/views/dashboard/styles/todo.css
+  s_35f6d5c0bdc5c1::t_d579420a8df6a1 1-210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "51646f1098f66d9af3eec3d460e84d5b8e362b9a",
+  "prompts": {},
+  "sessions": {
+    "s_35f6d5c0bdc5c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aeccf33b-57f1-4d4c-8abb-3b362d912e67",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}

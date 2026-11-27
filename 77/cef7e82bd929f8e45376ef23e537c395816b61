@@ -1,0 +1,55 @@
+server/chat/pipeline/version_diff.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 150,189,194,197
+tests/unit/test_b2_orchestration_integration.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 26
+server/knowledge_base/kb_service/base.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 660-662
+server/chat/multi_knowledge_base_chat.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 521,526,528-529,543,549,552-553,558,564-567,571-573,578-579,584-586,588-590,597-599,1142-1143,1145-1149,1264-1265,1270,1287,1371-1372,1384
+server/chat/pipeline/access_filter.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 23,64
+server/knowledge_base/kb_conflict_api.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 510,526,528,544,572,583,586,607
+server/memory/memmachine_client.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 354,378,380
+tests/unit/test_soft_filter.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 3,39,45,55,57
+release/images/mempalace/patch_search_probe.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 683,685,687,689,955,957,959,961
+server/knowledge_base/search_filter_builder.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 11,73,86,91,108,115,124
+server/vlm_api.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 308,335,362,403
+server/chat/pipeline/soft_filter.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 14,49,63
+release/images/dual-mcp/mcp_stdio_bridge.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 38,130,179,189,209,221,225,269,273,281,300
+server/memory/memory_extractor.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 65,90,99,107
+tests/unit/test_search_filter_builder.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 8,186-187,194,204-205
+configs/kb_loader.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 202,239
+tests/unit/test_access_filter.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 205,212,259
+server/knowledge_base/file_version.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 568-569,585,598,617,620-621,623
+server/api.py
+  s_a1ed7198bde0fd::t_ca44bff90365aa 103,181,186,191,196,201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "77cef7e82bd929f8e45376ef23e537c395816b61",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

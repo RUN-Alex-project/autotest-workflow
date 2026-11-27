@@ -1,0 +1,21 @@
+tools/test_npm_cache.py
+  s_94acb6fef00e1e::t_552125fff3b383 1-267
+tools/ci/tests.d/npm-cache.json
+  s_94acb6fef00e1e::t_906d8367c9ad87 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "40153ec26382786dd2d2c851a615dc989fa273ea",
+  "prompts": {},
+  "sessions": {
+    "s_94acb6fef00e1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42acc625-7693-4628-bffd-1dac6a8ee276",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_f0caef52da660e 16
+apps/cv610_ev_board/references/companion_terminal/docs/README.md
+  s_59dc50c5bf4457::t_f0caef52da660e 3
+apps/cv610_ev_board/references/companion_terminal/docs/上下文记忆与模型交接.md
+  s_59dc50c5bf4457::t_f0caef52da660e 3
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_59dc50c5bf4457::t_f0caef52da660e 3
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_f0caef52da660e 9-10,387-389
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_59dc50c5bf4457::t_f0caef52da660e 3,5,7
+apps/cv610_ev_board/references/companion_terminal/VERSION
+  s_59dc50c5bf4457::t_f0caef52da660e 1
+apps/cv610_ev_board/references/companion_terminal/docs/preview/README.md
+  s_59dc50c5bf4457::t_f0caef52da660e 7
+apps/cv610_ev_board/references/companion_terminal/docs/主人权限设计.md
+  s_59dc50c5bf4457::t_f0caef52da660e 3
+apps/cv610_ev_board/references/companion_terminal/docs/持续对话与视觉工具设计.md
+  s_59dc50c5bf4457::t_f0caef52da660e 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "90fe379a4c3db5d9da4811e210fb4bfea319eebf",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

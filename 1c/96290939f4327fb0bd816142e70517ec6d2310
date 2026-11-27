@@ -1,0 +1,14 @@
+hello.txt
+  h_4e82796433fd68 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.9",
+  "base_commit_sha": "1c96290939f4327fb0bd816142e70517ec6d2310",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
