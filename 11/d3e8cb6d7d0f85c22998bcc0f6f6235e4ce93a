@@ -1,0 +1,46 @@
+infra/plan/tests/test_author.py
+  s_58eb2c7cc04339::t_d8e4ba80581647 233-238,240,245
+docs/products/mp730mp.md
+  s_58eb2c7cc04339::t_d9e7793a0364bf 62-69
+infra/plan/tests/test_cronhash.py
+  s_58eb2c7cc04339::t_04b1b694991c1f 63-70
+docs/products/xinjiang.md
+  s_58eb2c7cc04339::t_ff5d2c3da05136 72,74-78
+docs/products/mp735.md
+  s_58eb2c7cc04339::t_ba2ccb36b404f7 78-82,84-85
+  s_58eb2c7cc04339::t_3c9b35e76d8433 83
+docs/mp670.md
+  s_58eb2c7cc04339::t_ed9851271bb266 113
+  s_58eb2c7cc04339::t_5e648cc42728dc 151
+  s_58eb2c7cc04339::t_7eaccd7cd6516e 23
+products.json
+  s_58eb2c7cc04339::t_e12e60eda0d389 439-440
+  s_58eb2c7cc04339::t_872d6f52d3bb67 586-587
+  s_58eb2c7cc04339::t_edf2d1ff34c37f 374-375
+  s_58eb2c7cc04339::t_6edabe50ae0276 608-609
+  s_58eb2c7cc04339::t_d25594d785e03f 513-514
+docs/products/mp670asan.md
+  s_58eb2c7cc04339::t_d368edff976177 35-42
+infra/plan/out/model.json
+  s_58eb2c7cc04339::t_d2b58767a3fbca 182-183,186-187,377,436,593,668,883
+infra/plan/out/portal.json
+  s_58eb2c7cc04339::t_91bb3c8dd61548 508,528,568,578,588
+infra/plan/out/seed.json
+  s_58eb2c7cc04339::t_bfb00baeb18967 2561,2658,2956,3060,3351
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "11d3e8cb6d7d0f85c22998bcc0f6f6235e4ce93a",
+  "prompts": {},
+  "sessions": {
+    "s_58eb2c7cc04339": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2b367a67-509d-4aea-a61d-af5157c656e6",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
