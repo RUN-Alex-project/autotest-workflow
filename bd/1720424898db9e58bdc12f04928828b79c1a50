@@ -1,0 +1,19 @@
+a.txt
+  s_298e578f5c27ab::t_f8dda94a66baf0 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bd1720424898db9e58bdc12f04928828b79c1a50",
+  "prompts": {},
+  "sessions": {
+    "s_298e578f5c27ab": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795746607828508340",
+        "model": "unknown"
+      },
+      "human_author": "zhangcheng <zc@lab>"
+    }
+  }
+}

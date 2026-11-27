@@ -1,0 +1,19 @@
+samples/handgesture_detect_sample/source/src/gesture_model.c
+  s_7bdc228925c658::t_846f9ed6b73ea1 31-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e2e5109a8205ae9ef9c2d2f7a8344cd7ec9ec08a",
+  "prompts": {},
+  "sessions": {
+    "s_7bdc228925c658": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795747026900740508",
+        "model": "unknown"
+      },
+      "human_author": "zhangcheng <angccc5@163.com>"
+    }
+  }
+}
