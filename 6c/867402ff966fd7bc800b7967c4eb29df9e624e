@@ -9,7 +9,7 @@ metric_probe.py
   "sessions": {
     "s_62bef16154185d": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795746273419994900",
         "model": "unknown"
       },
