@@ -1,0 +1,19 @@
+test.py
+  s_f5200fdfd4942a::t_c16f99e8d37a02 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7f69c27694bddd566a08869f1aacbb31e09c6503",
+  "prompts": {},
+  "sessions": {
+    "s_f5200fdfd4942a": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795747934234719041",
+        "model": "unknown"
+      },
+      "human_author": "cst <censhiting@h-partners.com>"
+    }
+  }
+}
