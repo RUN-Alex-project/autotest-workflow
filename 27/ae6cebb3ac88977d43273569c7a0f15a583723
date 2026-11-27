@@ -9,7 +9,7 @@ dsh_hook_verify.py
   "sessions": {
     "s_caf33f7c8939d3": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795490212737575900",
         "model": "unknown"
       },
