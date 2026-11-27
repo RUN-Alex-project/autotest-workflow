@@ -9,7 +9,7 @@ a.txt
   "sessions": {
     "s_298e578f5c27ab": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795746607828508340",
         "model": "unknown"
       },

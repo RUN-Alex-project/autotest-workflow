@@ -1,0 +1,65 @@
+infra/plan/tests/test_plan_render.py
+  s_94acb6fef00e1e::t_4c998927b8a848 149-152
+infra/plan/tests/test_naming.py
+  s_94acb6fef00e1e::t_cb653dd983bdcf 124-126,128,131
+infra/plan/tests/test_check_edge.py
+  s_94acb6fef00e1e::t_d01ee13a30d9e2 138-146,148-150
+  s_94acb6fef00e1e::t_38e639002ba581 147
+infra/plan/tests/test_patchcheck_jobs.py
+  s_94acb6fef00e1e::t_3f9cdea91264b0 49-53
+  s_94acb6fef00e1e::t_c14b491ed00c42 74-75
+  s_94acb6fef00e1e::t_6685058f821e35 1-48,54-73,76-120
+tools/ci/tests.d/patchcheck-jobs.json
+  s_94acb6fef00e1e::t_e8152657e43df1 1-20
+infra/plan/ohplan/derive/consumers.py
+  s_94acb6fef00e1e::t_9679d17743ce26 50-54
+  s_94acb6fef00e1e::t_203e49756f2d1d 686-691
+  s_94acb6fef00e1e::t_9124a969ce191f 712
+infra/plan/ohplan/derive/jobs_patchcheck.py
+  s_94acb6fef00e1e::t_1e82ac76cf9e63 97
+  s_94acb6fef00e1e::t_42652a822c2aec 31
+  s_94acb6fef00e1e::t_abc1447c979c13 69-74
+  s_94acb6fef00e1e::t_05734e62de2bf8 40-53
+  s_94acb6fef00e1e::t_36d6fc66fb4423 63-68
+  s_94acb6fef00e1e::t_f62eac07c67c51 75-81
+jenkinsfiles/patch-check-gitee.Jenkinsfile
+  s_94acb6fef00e1e::t_e83584771c33f6 41-45
+  s_94acb6fef00e1e::t_a8ee0a6dad96d3 60-66,68-69
+  s_94acb6fef00e1e::t_35dad3bceccda6 70
+seed/credentials-from-source.groovy
+  s_94acb6fef00e1e::t_0f2f1ab690288d 54,58-61
+infra/roles/15-webhook-gate.sh
+  s_94acb6fef00e1e::t_f89037fe7628e1 191-192,196-201
+  s_94acb6fef00e1e::t_de622550950f19 243-247
+  s_94acb6fef00e1e::t_ae6c647fe11d2a 256-260
+  s_94acb6fef00e1e::t_361f322e9fe0aa 107-132
+infra/plan/tests/parity_families.json
+  s_94acb6fef00e1e::t_ed731d24d029b9 38-40
+infra/plan/schema/plan-runtime.schema.json
+  s_94acb6fef00e1e::t_d83468d9f30900 26-28
+infra/plan/schema/plan-seed.schema.json
+  s_94acb6fef00e1e::t_58e922bfe819ad 195
+  s_94acb6fef00e1e::t_34205da01c40b8 193-194
+infra/plan/out/edge.json
+  s_94acb6fef00e1e::t_1d68ff16acf10d 21-23
+infra/plan/out/runtime.json
+  s_94acb6fef00e1e::t_caf8658d31ad85 245-260
+infra/plan/out/seed.json
+  s_94acb6fef00e1e::t_8c21eeac8c1b0f 5116-5121,5174-5179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4a8d7d8ca3451391bd91700eabda4813558dd195",
+  "prompts": {},
+  "sessions": {
+    "s_94acb6fef00e1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42acc625-7693-4628-bffd-1dac6a8ee276",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
