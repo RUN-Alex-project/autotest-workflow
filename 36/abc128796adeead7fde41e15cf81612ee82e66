@@ -156,7 +156,7 @@ components/hiai/hi_audio_algo/providers/aurora/provider.cmake
   "sessions": {
     "s_f2a53fa142d007": {
       "agent_id": {
-        "tool": "mock_ai",
+        "tool": "dsh",
         "id": "ai-thread-1795749034894706700",
         "model": "unknown"
       },
