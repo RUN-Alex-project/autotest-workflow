@@ -1,0 +1,30 @@
+backend/apps/ai_gateway/models.py
+  h_311f51b3006ded 1-68
+backend/apps/ai_gateway/skills.py
+  h_311f51b3006ded 1-85
+backend/apps/ai_gateway/tests/test_crypto.py
+  h_311f51b3006ded 1-30
+backend/apps/ai_gateway/tests/test_generate.py
+  h_311f51b3006ded 1-67
+backend/apps/ai_gateway/tests/test_key_endpoints.py
+  h_311f51b3006ded 1-82
+backend/apps/ai_gateway/tests/test_log_filters.py
+  h_311f51b3006ded 1-31
+backend/apps/ai_gateway/tests/test_newapi.py
+  h_311f51b3006ded 1-79
+backend/apps/ai_gateway/views.py
+  h_311f51b3006ded 1-200
+backend/apps/testcase_mgmt/exceptions.py
+  h_311f51b3006ded 116-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c2f02862ad38f9a1b9693aed392242b8d8251241",
+  "prompts": {},
+  "humans": {
+    "h_311f51b3006ded": {
+      "author": "Yugil_job <changqi4@h-partners.com>"
+    }
+  }
+}

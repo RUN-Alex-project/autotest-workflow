@@ -1,0 +1,14 @@
+common/hal/display/common/src/display_panel_cfg.c
+  h_a4b61d61faf553 591
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "31ff3eac908bf7a1327ff9c3711c7b6700babe91",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}

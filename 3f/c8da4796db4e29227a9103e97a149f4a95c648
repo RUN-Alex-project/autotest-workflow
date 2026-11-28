@@ -1,0 +1,56 @@
+docs/reference/change-effects.md
+  h_bd526ed2f1915d 87
+infra/gen-from-inventory.py
+  h_bd526ed2f1915d 71,85,93-94,201,246-248
+infra/inventory.json
+  h_bd526ed2f1915d 298-317
+infra/plan/ohplan/rules/inventory.py
+  h_bd526ed2f1915d 34
+infra/plan/schema/effect-steps.json
+  h_bd526ed2f1915d 120-121,123-125,131,134-135,137-138,144
+infra/plan/schema/inventory.schema.json
+  h_bd526ed2f1915d 139-140
+infra/plan/tests/test_cienv_parity.py
+  h_bd526ed2f1915d 182-183,263-269
+infra/plan/tests/test_diff.py
+  h_bd526ed2f1915d 580-583
+infra/portal/portal-nginx.conf
+  h_bd526ed2f1915d 634-635,646-649,657-660,669-672
+infra/roles/13-portal.sh
+  h_bd526ed2f1915d 39-62,103-104,608-611,640-641,665,1077-1081
+infra/roles/29-xts-platform.sh
+  h_bd526ed2f1915d 2-4,25,29-31,34,76,97-110
+infra/vm/clone-vm.sh
+  h_bd526ed2f1915d 85
+infra/xts-platform/backend.env.example
+  h_bd526ed2f1915d 2-5
+infra/xts-platform/frontend-nginx.conf
+  h_bd526ed2f1915d 1-58
+infra/xts-platform/idle-check.sh
+  h_bd526ed2f1915d 8-18
+infra/xts-platform/worker.env.example
+  h_bd526ed2f1915d 2
+tools/deploy-xts-platform.sh
+  h_bd526ed2f1915d 102-105
+tools/deploy/targets.d/controller__portal.json
+  h_bd526ed2f1915d 12
+tools/deploy/targets.d/controller__xts-platform-release.json
+  h_bd526ed2f1915d 4-5,19
+tools/deploy/targets.d/controller__xts-platform-system.json
+  h_bd526ed2f1915d 4-5,11-12
+tools/test_deploy_cli.py
+  h_bd526ed2f1915d 2145-2151
+tools/test_portal_login_redirect.py
+  h_bd526ed2f1915d 295,470-471
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3fc8da4796db4e29227a9103e97a149f4a95c648",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_7a5dd63cdc43bd::t_8fdc35a5060abd 47
+apps/cv610_ev_board/references/companion_terminal/source/core/npu_runtime.h
+  s_7a5dd63cdc43bd::t_eeabea95a91717 29-36
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_8fdc35a5060abd 9-19
+apps/cv610_ev_board/references/companion_terminal/source/media/media.h
+  s_7a5dd63cdc43bd::t_55382c1030c28e 46
+apps/cv610_ev_board/references/companion_terminal/source/gesture/gesture_npu.c
+  s_7a5dd63cdc43bd::t_eeabea95a91717 326-328,333,339
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_7a5dd63cdc43bd::t_8fdc35a5060abd 129-130,224
+  s_7a5dd63cdc43bd::t_bcf1e8f536a82a 225
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_7a5dd63cdc43bd::t_9cd9f21c8dfdf2 245-246
+  s_7a5dd63cdc43bd::t_eeabea95a91717 260-263
+  s_7a5dd63cdc43bd::t_99c77628c4f69f 257-259
+apps/cv610_ev_board/references/companion_terminal/docs/issues/001-npu-acl-lifecycle.md
+  s_7a5dd63cdc43bd::t_8fdc35a5060abd 148-166
+apps/cv610_ev_board/references/companion_terminal/source/core/npu_runtime.c
+  s_7a5dd63cdc43bd::t_eeabea95a91717 4,20,56,61,117-129
+apps/cv610_ev_board/references/companion_terminal/testkit/npu_runtime_test.c
+  s_7a5dd63cdc43bd::t_eeabea95a91717 4-5,8,13-32,38,42-49
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_7a5dd63cdc43bd::t_8fdc35a5060abd 25-26
+apps/cv610_ev_board/references/companion_terminal/third_party/vision_ai/src/engine.cpp
+  s_7a5dd63cdc43bd::t_eeabea95a91717 14,1053-1056,1067
+apps/cv610_ev_board/references/companion_terminal/source/voiceprint/voiceprint.cc
+  s_7a5dd63cdc43bd::t_eeabea95a91717 481-483,485-489
+apps/cv610_ev_board/references/companion_terminal/source/media/media_host.c
+  s_7a5dd63cdc43bd::t_55382c1030c28e 136-140
+apps/cv610_ev_board/references/companion_terminal/source/media/tuowei_frontend.c
+  s_7a5dd63cdc43bd::t_55382c1030c28e 186-198
+apps/cv610_ev_board/references/companion_terminal/docs/运行架构与故障边界.md
+  s_7a5dd63cdc43bd::t_8fdc35a5060abd 22,32-33,111-112
+apps/cv610_ev_board/references/companion_terminal/testkit/media_fixture.c
+  s_7a5dd63cdc43bd::t_32579748df973d 334-338
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_8fdc35a5060abd 1038-1068,1070-1085
+  s_7a5dd63cdc43bd::t_e4fb3ae93aa8e2 1069
+apps/cv610_ev_board/references/companion_terminal/source/media/media_cv610.c
+  s_7a5dd63cdc43bd::t_55382c1030c28e 1474-1481
+apps/cv610_ev_board/references/companion_terminal/source/media/tuowei_frontend.h
+  s_7a5dd63cdc43bd::t_55382c1030c28e 35
+apps/cv610_ev_board/references/companion_terminal/third_party/vision_ai/CMakeLists.txt
+  s_7a5dd63cdc43bd::t_eeabea95a91717 47
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  s_7a5dd63cdc43bd::t_99c77628c4f69f 375-378
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "539f981983ecacdc47bc369625a560cfff4c6379",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
