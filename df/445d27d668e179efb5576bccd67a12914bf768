@@ -1,0 +1,27 @@
+git_stats.py
+  s_83e66968446368::t_42f27681dff1d0 1-17,19-157,159-213
+  s_83e66968446368::t_d44356c810343a 18
+  s_83e66968446368::t_12a9dc4eda17b3 158
+README.md
+  s_83e66968446368::t_8972af096a57b3 52-63,67,76-79
+  s_83e66968446368::t_b701173ec6dea1 7-10,15
+test_git_stats.py
+  s_83e66968446368::t_9d9062dc953e78 1-67,71-105
+  s_83e66968446368::t_98806ebf749336 68-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "df445d27d668e179efb5576bccd67a12914bf768",
+  "prompts": {},
+  "sessions": {
+    "s_83e66968446368": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a298d77d-193c-4d98-852b-b2cf5e048264",
+        "model": "deepseek-v4-flash-ga-260731"
+      },
+      "human_author": "xielinfeng <xielinfeng8@h-partners.com>"
+    }
+  }
+}

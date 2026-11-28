@@ -1,0 +1,31 @@
+samples/panel/dual_gc9a01a_240_240_128_50M/README.md
+  s_f62becfba06583::t_9ef7ad6d7f2c12 38,40,45
+samples/panel/dual_st77912_240_240_128_50M/README.md
+  s_f62becfba06583::t_c2f620030e843c 38,45
+samples/panel/jd9853_240_320_28_50M/README.md
+  s_f62becfba06583::t_d0459bb8bf961b 44,50-51
+samples/panel/st7789_240_320_28_25M/README.md
+  s_f62becfba06583::t_4167fd3fd3d67f 43,49-50
+samples/panel/st7789_240_320_28_50M/README.md
+  s_f62becfba06583::t_4e414bfea4c571 43,50-51
+samples/panel/st7789_240_320_32_25M/README.md
+  s_f62becfba06583::t_764172e24a501d 43,49-50
+samples/panel/st7789_240_320_32_50M/README.md
+  s_f62becfba06583::t_51f9ac6c841cf1 43,49-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "504d4674eaaee4f42b605e305c5a20be84eff487",
+  "prompts": {},
+  "sessions": {
+    "s_f62becfba06583": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ad80336-a53b-4d2f-93f0-b331b8a7cbae",
+        "model": "unknown"
+      },
+      "human_author": "Noxus_Traveler <Noxus_Traveler@noreply.gitcode.com>"
+    }
+  }
+}

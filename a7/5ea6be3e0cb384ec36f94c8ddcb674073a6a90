@@ -1,0 +1,19 @@
+project_helper.py
+  s_2698bddf3a1382::t_2ead72e7867f0e 3,13-18,39,41-43,48,54-61,63,70-71,73-75,79-86,90,93,95,100,102,107-117,120,127,129,131-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a75ea6be3e0cb384ec36f94c8ddcb674073a6a90",
+  "prompts": {},
+  "sessions": {
+    "s_2698bddf3a1382": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ecb58e3-b6dd-4c93-a79d-1c89020e9bc7",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

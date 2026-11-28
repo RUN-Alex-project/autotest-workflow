@@ -1,0 +1,19 @@
+wc_lite.c
+  s_0c90026ea1c03c::t_4f58633ef1bf66 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "84a5c62402493f01f5b3ac86005bc19189271475",
+  "prompts": {},
+  "sessions": {
+    "s_0c90026ea1c03c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "225379db-5a3e-4611-853d-618ac2b469be",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "fuhaowen <noreply.gitcode.com>"
+    }
+  }
+}

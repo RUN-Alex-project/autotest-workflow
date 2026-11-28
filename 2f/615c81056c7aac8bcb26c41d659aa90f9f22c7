@@ -1,0 +1,14 @@
+utils.gni
+  h_a4b61d61faf553 56-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2f615c81056c7aac8bcb26c41d659aa90f9f22c7",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}

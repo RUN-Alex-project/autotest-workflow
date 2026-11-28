@@ -1,0 +1,16 @@
+common/hal/display/BUILD.gn
+  h_a4b61d61faf553 172-176
+common/hal/display/common/src/display_panel_cfg.c
+  h_a4b61d61faf553 570-602,606-611,613
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b4747fb46f6f54ff2b12dbb880ca05ffa49f6521",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}
