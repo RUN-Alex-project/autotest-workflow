@@ -1,0 +1,22 @@
+Dockerfile
+  s_9581fdad0f55d7::t_a3873d97ae0fad 106
+  s_9581fdad0f55d7::t_d8961e5c602ecd 92-94
+src/entrypoint.sh
+  s_9581fdad0f55d7::t_41c6e9969c27e5 87-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c2b380d9ab9f5acb7807cb67209fd72e713e8f43",
+  "prompts": {},
+  "sessions": {
+    "s_9581fdad0f55d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f34b2c4-0428-4c5d-96fd-3d0a455c3800",
+        "model": "qwen3.8-max"
+      },
+      "human_author": "xuexiaojun <xuexiaojun@baode.com>"
+    }
+  }
+}
