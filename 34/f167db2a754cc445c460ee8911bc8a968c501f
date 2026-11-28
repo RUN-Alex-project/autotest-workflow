@@ -1,0 +1,19 @@
+tools/langfuse-sync/langfuse_sync.py
+  s_c4ccc37531bc72::t_a788d74687d1a0 495-507,513,538-553,579,603-604,636-641,643,663-664,674-678,682-685
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "34f167db2a754cc445c460ee8911bc8a968c501f",
+  "prompts": {},
+  "sessions": {
+    "s_c4ccc37531bc72": {
+      "agent_id": {
+        "tool": "codebuddy",
+        "id": "t_a788d74687d1a0",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wangxing_star <wangxing_star@noreply.gitcode.com>"
+    }
+  }
+}

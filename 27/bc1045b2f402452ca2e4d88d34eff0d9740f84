@@ -1,0 +1,19 @@
+a.txt
+  s_15e160e463af94::t_d99315f886b065 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "27bc1045b2f402452ca2e4d88d34eff0d9740f84",
+  "prompts": {},
+  "sessions": {
+    "s_15e160e463af94": {
+      "agent_id": {
+        "tool": "dsh",
+        "id": "ai-thread-1795746629380140810",
+        "model": "unknown"
+      },
+      "human_author": "zhangcheng <zc@lab>"
+    }
+  }
+}
