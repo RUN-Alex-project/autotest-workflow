@@ -1,0 +1,19 @@
+backend/apps/dashboard/services/todo.py
+  s_35f6d5c0bdc5c1::t_da1aa1a7c07d13 1-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d212bf66ff527a77d1b5ded5ef43041d861c4832",
+  "prompts": {},
+  "sessions": {
+    "s_35f6d5c0bdc5c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aeccf33b-57f1-4d4c-8abb-3b362d912e67",
+        "model": "unknown"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}

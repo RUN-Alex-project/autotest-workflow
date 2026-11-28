@@ -1,0 +1,19 @@
+samples/handgesture_detect_sample/source/src/gesture_model.c
+  s_c4b3aa6a263ee3::t_599acb36edf842 31-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e7aeedc7a4ff4e599438231489d990f6a144f075",
+  "prompts": {},
+  "sessions": {
+    "s_c4b3aa6a263ee3": {
+      "agent_id": {
+        "tool": "dsh",
+        "id": "ai-thread-1795747537254475138",
+        "model": "unknown"
+      },
+      "human_author": "zhangcheng <angccc5@163.com>"
+    }
+  }
+}

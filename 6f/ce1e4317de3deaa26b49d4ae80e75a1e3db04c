@@ -1,0 +1,21 @@
+README.md
+  s_9afdc157c914cd::t_b8f9a963207c9f 1-3,5-155
+"README copy.md"
+  s_9afdc157c914cd::t_d336ad6933f7be 1-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6fce1e4317de3deaa26b49d4ae80e75a1e3db04c",
+  "prompts": {},
+  "sessions": {
+    "s_9afdc157c914cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee612aea-c9cb-482f-b3d6-862bbe546642",
+        "model": "deepseek-v4-pro-0813"
+      },
+      "human_author": "ziguachaichong <wangcongrong2@h-partners.com>"
+    }
+  }
+}

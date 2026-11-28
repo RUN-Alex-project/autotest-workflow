@@ -1,0 +1,150 @@
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  s_59dc50c5bf4457::t_130f89f00df8c5 4986-5008,5010,5013-5014,5019,5021-5030,5033,5035-5040,5042-5046,6014
+  s_59dc50c5bf4457::t_5adc88a0a3e794 217
+  s_59dc50c5bf4457::t_51294effcb1723 5054
+  s_59dc50c5bf4457::t_28a0d92e2564df 221-222,253,2855-2857,3448-3449,4970-4985,5015-5018,5020,5031-5032,5034,5041
+  s_59dc50c5bf4457::t_e95f9497633c89 3447
+  s_59dc50c5bf4457::t_5f27a4c7744281 319,2851,2853-2854,2858-2861,6011-6013
+  s_59dc50c5bf4457::t_49facbdb19f070 1386,1402-1404
+  s_59dc50c5bf4457::t_75f9cb5d5689d1 2321-2323
+  s_59dc50c5bf4457::t_6a17c01ac68f72 2873
+  s_59dc50c5bf4457::t_11b755ac308cff 5009,5011-5012
+  s_59dc50c5bf4457::t_4b65a113d2e88e 1080,2852
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_f570fb6e726196 13,27
+  s_59dc50c5bf4457::t_5c22b21c597aba 25
+  s_59dc50c5bf4457::t_72e597a32de9bb 26
+  s_59dc50c5bf4457::t_9dee82cbafbc7c 17
+  s_59dc50c5bf4457::t_6e581588b22668 12,18,28
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_9dee82cbafbc7c 860,873-879
+  s_59dc50c5bf4457::t_e8db3cd6ef761c 146
+  s_59dc50c5bf4457::t_b2432e3bbcaf28 184-198,201,226-245
+  s_59dc50c5bf4457::t_55deaa908bf34e 199-200,202-225
+  s_59dc50c5bf4457::t_f50c019f81e33e 144-145,147-183
+  s_59dc50c5bf4457::t_72e597a32de9bb 859,861-872,880-898
+apps/cv610_ev_board/references/companion_terminal/docs/主人权限设计.md
+  s_59dc50c5bf4457::t_72e597a32de9bb 130,136
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_59dc50c5bf4457::t_f570fb6e726196 417
+  s_59dc50c5bf4457::t_d5c5bfaaca0710 418-419
+apps/cv610_ev_board/references/companion_terminal/docs/NPU与模型生命周期.md
+  s_59dc50c5bf4457::t_72e597a32de9bb 31-37,73-78,81-82,85-86
+apps/cv610_ev_board/references/companion_terminal/config/zeroclaw.toml.example
+  s_59dc50c5bf4457::t_94596470fde26d 42,48
+  s_59dc50c5bf4457::t_6a0729f21aee5f 46-47,51
+apps/cv610_ev_board/references/companion_terminal/zeroclaw/build_zeroclaw.py
+  s_59dc50c5bf4457::t_e8db3cd6ef761c 42-43
+apps/cv610_ev_board/references/companion_terminal/testkit/service_test.py
+  s_59dc50c5bf4457::t_e79ff59e90c66d 142-143,194-195,218-219
+  s_59dc50c5bf4457::t_7b40ad02362c1f 137-139
+apps/cv610_ev_board/references/companion_terminal/source/core/npu_runtime.h
+  s_59dc50c5bf4457::t_619071fb8fcac8 22-23,27
+apps/cv610_ev_board/references/companion_terminal/docs/issues/README.md
+  s_59dc50c5bf4457::t_b2432e3bbcaf28 13
+apps/cv610_ev_board/references/companion_terminal/docs/应用升级与回退.md
+  s_59dc50c5bf4457::t_72e597a32de9bb 77,79
+apps/cv610_ev_board/references/companion_terminal/docs/issues/006-qq-daemon-supervision.md
+  s_59dc50c5bf4457::t_cbb5756057435c 1-2,4-59,62,82-85
+  s_59dc50c5bf4457::t_b2432e3bbcaf28 3,69-81,86-89
+  s_59dc50c5bf4457::t_55deaa908bf34e 60-61,63-68,90-92
+apps/cv610_ev_board/references/companion_terminal/source/agent/agent.h
+  s_59dc50c5bf4457::t_f9186211833d0f 8-10
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_59dc50c5bf4457::t_7b40ad02362c1f 185
+  s_59dc50c5bf4457::t_e79ff59e90c66d 184,188-189
+  s_59dc50c5bf4457::t_5a27bdf36b85ee 274-279,284-285
+  s_59dc50c5bf4457::t_65a266b9f1bcdc 292-294
+  s_59dc50c5bf4457::t_990733caa78802 369-372
+  s_59dc50c5bf4457::t_e8db3cd6ef761c 190-191,322
+  s_59dc50c5bf4457::t_a6d7c6187f66e0 280-283,339-340
+  s_59dc50c5bf4457::t_619071fb8fcac8 245-246,295-298
+  s_59dc50c5bf4457::t_21e62d86604be5 323-327,336-338
+apps/cv610_ev_board/references/companion_terminal/docs/持续对话与视觉工具设计.md
+  s_59dc50c5bf4457::t_5c22b21c597aba 166-172
+  s_59dc50c5bf4457::t_f570fb6e726196 107
+apps/cv610_ev_board/references/companion_terminal/docs/issues/004-qq-tool-protocol-leak.md
+  s_59dc50c5bf4457::t_d5c5bfaaca0710 3,78-84
+apps/cv610_ev_board/references/companion_terminal/source/agent/agent.c
+  s_59dc50c5bf4457::t_b07b030b38a375 656-777
+  s_59dc50c5bf4457::t_724a46e27e484b 1778-1779
+  s_59dc50c5bf4457::t_6bd33fce698b10 616,630
+  s_59dc50c5bf4457::t_971fec8705ed7d 1481-1482
+  s_59dc50c5bf4457::t_da511a3e702af0 135,203,341-342,1117-1182,1966-1967
+  s_59dc50c5bf4457::t_39161d7522ecc3 2665-2672,2680-2682,2692-2694,2718-2720
+  s_59dc50c5bf4457::t_c6c1a0474b2c64 336-337,1961-1962
+  s_59dc50c5bf4457::t_cca7c76241647c 2905-2910
+  s_59dc50c5bf4457::t_346e7fd3dab910 128-129
+  s_59dc50c5bf4457::t_053d876ca513fe 2467-2472,2603,2611,2614-2620,2664,2696,2699,2752
+  s_59dc50c5bf4457::t_07bfad49fa9f22 2573-2578
+  s_59dc50c5bf4457::t_db265e4ccdd469 193,197,204
+  s_59dc50c5bf4457::t_8469285390d29c 1776-1777
+  s_59dc50c5bf4457::t_f9186211833d0f 56-61,1470-1471,1475,1479-1480,1483-1484,1488-1495,1499-1527
+  s_59dc50c5bf4457::t_602dfcd3c15f1d 1485-1487
+apps/cv610_ev_board/references/companion_terminal/source/voiceprint/voiceprint.cc
+  s_59dc50c5bf4457::t_619071fb8fcac8 458-478,578-583,612-613
+  s_59dc50c5bf4457::t_0d5d0af6edcbb6 495,668-674,745-751
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_5c22b21c597aba 55
+  s_59dc50c5bf4457::t_f570fb6e726196 56
+apps/cv610_ev_board/references/companion_terminal/testkit/npu_runtime_test.c
+  s_59dc50c5bf4457::t_619071fb8fcac8 13,17,19,21,23,26-27,30
+apps/cv610_ev_board/references/companion_terminal/source/core/npu_runtime.c
+  s_59dc50c5bf4457::t_619071fb8fcac8 19,54,72,76-82,93,106-111
+apps/cv610_ev_board/references/companion_terminal/docs/运行架构与故障边界.md
+  s_59dc50c5bf4457::t_72e597a32de9bb 95
+apps/cv610_ev_board/references/companion_terminal/testkit/agent_test.py
+  s_59dc50c5bf4457::t_2477104fae7dff 680-683
+  s_59dc50c5bf4457::t_f570fb6e726196 477-478
+  s_59dc50c5bf4457::t_58d5e574b8bdc5 336-343
+  s_59dc50c5bf4457::t_684495dc1fc701 355
+  s_59dc50c5bf4457::t_a7e521153474a4 383-386
+  s_59dc50c5bf4457::t_b27fb8fc595f8d 636
+  s_59dc50c5bf4457::t_dd02c47a85e25c 537-538
+  s_59dc50c5bf4457::t_b6601bd1462e5c 413-417,497,540-566
+  s_59dc50c5bf4457::t_4db0138cfc5f8d 625,628,631-633,654-657,660,667-673,676-679
+  s_59dc50c5bf4457::t_0fd5fe78c37e3d 239,387-392,428-431,434,535-536,539
+  s_59dc50c5bf4457::t_fd02851476fda6 675
+  s_59dc50c5bf4457::t_b3eaeb7f1d8fd0 318-326,328-335
+  s_59dc50c5bf4457::t_8b568800a112b4 686,689-690,693,696-697
+  s_59dc50c5bf4457::t_6cd3935a18c73f 31,118-134,167-168,229-234,526-534,786-787
+  s_59dc50c5bf4457::t_b6a8b4b2ca05b4 684-685,687-688,691-692,694-695
+  s_59dc50c5bf4457::t_bb430b58bde4c3 626-627,629,634
+  s_59dc50c5bf4457::t_0dc1c0317abde3 644-653
+  s_59dc50c5bf4457::t_e2f29d37d18132 630,635,637-643
+apps/cv610_ev_board/references/companion_terminal/zeroclaw/patches/0004-companion-atomic-url-download-minimal.patch
+  s_59dc50c5bf4457::t_2bdc7d3bf97c13 1-551,574,578,584-585,592-593,595,607-608,622,625,642-645,653,658,665,671,677-678,696,698,709-710,719,728-729,731-732,747,753-754,760,765,767,772-774,789,791-792,797,803-804,820,822,831,843,849-852,867,872,884,894,900-902,905-906,909-911,916,918-920,925-926,931-932,940,944-945,947-949,962,974-975,982-983,987,993-995,1008,1021,1034,1049,1079,1083-1084,1094,1105,1120-1121,1131-1132,1141-1142,1151-1152,1170,1184,1196-1197,1209,1221,1223,1232,1234-1235,1244-1245,1248,1257-1259,1267,1272,1277,1282-1285,1293,1301-1303,1314,1316,1321-1323,1344-1346,1348-1350,1362-1364,1375,1384,1387,1390,1392-1394,1403,1412,1414,1417-1420,1430,1439,1443-1446,1449,1459,1468,1472-1474,1483,1492,1496-1498,1508,1517,1526,1530-1532,1542,1551,1555-1557,1567,1576,1580-1582,1595-1596
+  s_59dc50c5bf4457::t_f2ed992f8f0a73 552-573,575-577,579-583,586-591,594,596-606,609-621,623-624,626-641,646-652,654-657,659-664,666-670,672-676,679-695,697,699-708,711-718,720-727,730,733-746,748-752,755-759,761-764,766,768-771,775-788,790,793-796,798-802,805-819,821,823-830,832-842,844-848,853-866,868-871,873-883,885-893,895-899,903-904,907-908,912-915,917,921-924,927-930,933-939,941-943,946,950-961,963-973,976-981,984-986,988-992,996-1007,1009-1020,1022-1033,1035-1048,1050-1078,1080-1082,1085-1093,1095-1104,1106-1119,1122-1130,1133-1140,1143-1150,1153-1169,1171-1183,1185-1195,1198-1208,1210-1220,1222,1224-1231,1233,1236-1243,1246-1247,1249-1256,1260-1266,1268-1271,1273-1276,1278-1281,1286-1292,1294-1300,1304-1313,1315,1317-1320,1324-1343,1347,1351-1361,1365-1374,1376-1383,1385-1386,1388-1389,1391,1395-1402,1404-1411,1413,1415-1416,1421-1429,1431-1438,1440-1442,1447-1448,1450-1458,1460-1467,1469-1471,1475-1482,1484-1491,1493-1495,1499-1507,1509-1516,1518-1525,1527-1529,1533-1541,1543-1550,1552-1554,1558-1566,1568-1575,1577-1579,1583-1594
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_59dc50c5bf4457::t_72e597a32de9bb 10
+  s_59dc50c5bf4457::t_9dee82cbafbc7c 9
+  s_59dc50c5bf4457::t_d9d9b4988ce808 3
+  s_59dc50c5bf4457::t_55deaa908bf34e 7,12-13
+  s_59dc50c5bf4457::t_c2d2d2bfaba874 11,14
+  s_59dc50c5bf4457::t_5c22b21c597aba 8
+apps/cv610_ev_board/references/companion_terminal/source/app/companion_log.c
+  s_59dc50c5bf4457::t_75c2c33c929678 128
+  s_59dc50c5bf4457::t_15fe31521f99fa 117-127
+apps/cv610_ev_board/references/companion_terminal/zeroclaw/patches/.gitattributes
+  s_59dc50c5bf4457::t_8904258f8f1f30 1
+apps/cv610_ev_board/references/companion_terminal/docs/声纹识别设计.md
+  s_59dc50c5bf4457::t_72e597a32de9bb 209
+apps/cv610_ev_board/references/companion_terminal/rootfs/companion_service
+  s_59dc50c5bf4457::t_e79ff59e90c66d 17,29,32-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "06622780ec154396ec0b0e81fe6e543f9acd90d1",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
