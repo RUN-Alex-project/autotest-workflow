@@ -124,6 +124,12 @@ Before closing, check that:
 
 ## implement
 
+### Minimal-change rules
+
+- Make the smallest target-repository change that supplies the missing observable criterion. Preserve existing behavior and keep the diff limited to what that criterion requires.
+- Before adding code, reuse the existing node, working helpers, fixtures, logging, and configuration. Replace or duplicate them only when reuse cannot satisfy the criterion.
+- Do not add permanent runtime repository-commit assertions, broad telemetry, replacement setup or business-flow implementations, or unrelated teardown merely to restate baseline or evidence metadata.
+
 ### Inputs
 
 Require:
