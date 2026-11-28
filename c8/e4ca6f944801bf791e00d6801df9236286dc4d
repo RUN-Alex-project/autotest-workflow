@@ -1,0 +1,21 @@
+examples/ai_metrics_smoke/README.md
+  s_bb82960f0b5a26::t_891749f73206fa 1-31
+examples/ai_metrics_smoke/vision_summary.py
+  s_bb82960f0b5a26::t_891749f73206fa 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c8e4ca6f944801bf791e00d6801df9236286dc4d",
+  "prompts": {},
+  "sessions": {
+    "s_bb82960f0b5a26": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1cdbc-30a9-70a1-a0b6-124ee1ae3f72",
+        "model": "unknown"
+      },
+      "human_author": "luoqian <aaaaa11111234@noreply.gitcode.com>"
+    }
+  }
+}

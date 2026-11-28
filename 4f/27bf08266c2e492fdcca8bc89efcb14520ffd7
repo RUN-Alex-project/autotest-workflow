@@ -1,0 +1,19 @@
+GITAI_LINK_TEST.txt
+  s_591954a412183c::t_369aa2d21c727f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4f27bf08266c2e492fdcca8bc89efcb14520ffd7",
+  "prompts": {},
+  "sessions": {
+    "s_591954a412183c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "390f67ee-ef5b-4245-9bd9-b6c9cdfcf65c",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "unknown"
+    }
+  }
+}
