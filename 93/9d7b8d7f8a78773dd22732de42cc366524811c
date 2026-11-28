@@ -1,0 +1,21 @@
+docs/运维手册.md
+  s_612454dc025fee::t_716a890cbf81de 26-27,355,505,507,511,514-520,524-527,529-531,533-536,538-540,543-544,547,550,553-568,575-578,582-611,669-671,674-676,691
+tools/langfuse-sync/README.md
+  s_612454dc025fee::t_716a890cbf81de 31-34,37-49,53,56-59,66-78,84-86,89-91,95,98-100,130-134,137-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "939d7b8d7f8a78773dd22732de42cc366524811c",
+  "prompts": {},
+  "sessions": {
+    "s_612454dc025fee": {
+      "agent_id": {
+        "tool": "codebuddy",
+        "id": "t_716a890cbf81de",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wangxing_star <wangxing_star@noreply.gitcode.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+word_freq.c
+  s_691f5651bd150c::t_0bac0043046644 1-100
+  s_691f5651bd150c::t_433c07415a05bc 101-103
+  s_691f5651bd150c::t_fc78eac63ac8f3 104-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4e68c1255818866aabc8ff6004a4f2e8a0bd2e4f",
+  "prompts": {},
+  "sessions": {
+    "s_691f5651bd150c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "510c95f6-6b5e-4343-a307-dadc514f2d7e",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "chenruilong <MousyCat>"
+    }
+  }
+}

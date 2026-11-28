@@ -1,0 +1,14 @@
+hello_world.py
+  h_7e593f238e1637 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1f3c366962adc1a8b432319c48dae87b92eafda6",
+  "prompts": {},
+  "humans": {
+    "h_7e593f238e1637": {
+      "author": "yinlu6073 <yinlu6073@noreply.gitcode.com>"
+    }
+  }
+}

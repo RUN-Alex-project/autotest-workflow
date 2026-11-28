@@ -1,0 +1,19 @@
+references/cloud_agent/source/src/demo_common.c
+  s_ce8789169696d6::t_0c1854491c78cd 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2f2d9e2dba64be08183ae99c2f5ea6b2c65f8234",
+  "prompts": {},
+  "sessions": {
+    "s_ce8789169696d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ac6-b3c5-7080-bbc5-0300073cfb1e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "LebronJay <zhuxianzhou1@h-partners.com>"
+    }
+  }
+}

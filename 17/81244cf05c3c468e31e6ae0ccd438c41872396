@@ -1,0 +1,168 @@
+.gitignore
+  h_f62e042b430ae4 64-67
+CLAUDE.md
+  h_f62e042b430ae4 1-31
+README.md
+  h_f62e042b430ae4 16-18,162-211,214-343,357
+backend/apps/agentservice/agent_mgmt/migrations/0002_agentenrollmenttoken.py
+  h_f62e042b430ae4 1-40
+backend/apps/agentservice/agent_mgmt/migrations/0003_agentmachine_auto_python_path_and_more.py
+  h_f62e042b430ae4 1-23
+backend/apps/agentservice/agent_mgmt/models.py
+  h_f62e042b430ae4 1,6,11-15,46-55,73-116
+backend/apps/agentservice/agent_mgmt/serializers.py
+  h_f62e042b430ae4 43-96
+backend/apps/agentservice/agent_mgmt/services.py
+  h_f62e042b430ae4 1,6,9-15,20,29-83,218-371,412
+backend/apps/agentservice/agent_mgmt/tests.py
+  h_f62e042b430ae4 2,6-8,11-17,60-222
+backend/apps/agentservice/agent_mgmt/urls.py
+  h_f62e042b430ae4 5-7,17-33
+backend/apps/agentservice/agent_mgmt/views.py
+  h_f62e042b430ae4 1,5,11-12,14,16-23,32-44,60-64,70,72,74-75,81-82,85-87,101-106,144-235,251-263
+backend/apps/agentservice/board_flash/package_validation.py
+  h_f62e042b430ae4 74-80,96-105,173,184-186
+backend/apps/agentservice/board_flash/serializers.py
+  h_f62e042b430ae4 19-21,78-80,86,95
+backend/apps/agentservice/board_flash/services.py
+  h_f62e042b430ae4 84-92,158-159,161-164,167-168,171-172,227-229,243-244,256-262,274,281-298,425-447,529-531,545,547,564-566,630-631,671-672
+backend/apps/automation/README.md
+  h_f62e042b430ae4 377,400,402-415
+backend/apps/automation/serializers.py
+  h_f62e042b430ae4 423,427-430,438
+backend/apps/automation/services/agent_jobs.py
+  h_f62e042b430ae4 62-67,92,102-103,145-146,154
+backend/apps/automation/services/agents.py
+  h_f62e042b430ae4 39-41,47-60
+backend/apps/automation/services/runs.py
+  h_f62e042b430ae4 229-234,236-237
+backend/apps/automation/tests.py
+  h_f62e042b430ae4 1-51
+backend/apps/automation/views/runs.py
+  h_f62e042b430ae4 125,131-133
+backend/apps/report/__init__.py
+  h_f62e042b430ae4 1,3-4
+backend/apps/report/apps.py
+  h_f62e042b430ae4 1-7
+backend/apps/report/constants.py
+  h_f62e042b430ae4 1,3-6,8-9,11-12,14-15,17-18
+backend/apps/report/migrations/0001_initial.py
+  h_f62e042b430ae4 1-44
+backend/apps/report/models.py
+  h_f62e042b430ae4 1-81
+backend/apps/report/serializers.py
+  h_f62e042b430ae4 1-67
+backend/apps/report/services/collector.py
+  h_f62e042b430ae4 1-42,45-113,117-147,151-180,182-188,192-227,229-265,267-273,277-303,305-342,344-400
+backend/apps/report/services/pdf_renderer.py
+  h_f62e042b430ae4 1-64,67-282
+backend/apps/report/services/report_service.py
+  h_f62e042b430ae4 1-226
+backend/apps/report/tasks.py
+  h_f62e042b430ae4 1-81
+backend/apps/report/tests.py
+  h_f62e042b430ae4 1-77
+backend/apps/report/urls.py
+  h_f62e042b430ae4 1,3-18
+backend/apps/report/views.py
+  h_f62e042b430ae4 1-167
+backend/config/settings/base.py
+  h_f62e042b430ae4 84-85,119-183,192-198,300-304,330-331,338-351,358-371,373-393,397-401
+backend/config/settings/dev.py
+  h_f62e042b430ae4 15-21
+backend/config/urls.py
+  h_f62e042b430ae4 46-47
+backend/requirements.txt
+  h_f62e042b430ae4 16-19
+backend/scripts/verify_report_metrics.py
+  h_f62e042b430ae4 1-163
+board-flash/README.md
+  h_f62e042b430ae4 30
+docker-compose.yml
+  h_f62e042b430ae4 21-28,65-69,71,83-87,90-111
+execution-agent/.env.example
+  h_f62e042b430ae4 4-5,14,16-22,53-59
+execution-agent/README.md
+  h_f62e042b430ae4 24-25,30,44,47,49,51-60,67,69,75-79,90,152,188-195,198,200,202
+execution-agent/agent_service/__init__.py
+  h_f62e042b430ae4 3
+execution-agent/agent_service/automation/paths.py
+  h_f62e042b430ae4 1-95,97-102
+execution-agent/agent_service/automation/runner.py
+  h_f62e042b430ae4 14,28-31,61-82,86-90,101-104,285-298,302,304-305,317
+execution-agent/agent_service/automation/test_paths.py
+  h_f62e042b430ae4 1-114
+execution-agent/agent_service/board_flash/capabilities.py
+  h_f62e042b430ae4 7,26-27,35-36,80-85,95,102-103
+execution-agent/agent_service/board_flash/executor.py
+  h_f62e042b430ae4 27-28,42-85,353,385-386,437,537-544,570-571,575-579
+execution-agent/agent_service/board_flash/package_artifacts.py
+  h_f62e042b430ae4 112-124,151-156
+execution-agent/agent_service/board_flash/script_adapter.py
+  h_f62e042b430ae4 4,229-238,240
+execution-agent/agent_service/board_flash/vendor/__init__.py
+  h_f62e042b430ae4 1
+execution-agent/agent_service/board_flash/vendor/auto_flash.py
+  h_f62e042b430ae4 1-552
+execution-agent/agent_service/config.py
+  h_f62e042b430ae4 52,57,64-69
+execution-agent/agent_service/inventory.py
+  h_f62e042b430ae4 6,35-36
+execution-agent/agent_service/runtime.py
+  h_f62e042b430ae4 74-75,82-100,103-113
+execution-agent/build-exe.ps1
+  h_f62e042b430ae4 11-15,42,62-64,72-73,83,85
+execution-agent/pyproject.toml
+  h_f62e042b430ae4 7,15-17
+frontend/src/api/agents.js
+  h_f62e042b430ae4 12-33
+frontend/src/api/automation.js
+  h_f62e042b430ae4 96-98
+frontend/src/api/report.js
+  h_f62e042b430ae4 2,4-34
+frontend/src/api/request.js
+  h_f62e042b430ae4 57-62,64,67-80,102-113
+frontend/src/layouts/MainLayout.vue
+  h_f62e042b430ae4 60-69,136,148
+frontend/src/router/index.js
+  h_f62e042b430ae4 181-199
+frontend/src/views/envmgmt/agent/EnrollmentTokensDialog.vue
+  h_f62e042b430ae4 1-37,40-52,55-73,77-82,84-87,90-95,97-110,112,114-128,130-132,136-143,145,147-162,166-174,176-182,184,186-190,192-345,347-351,354-359,362-370,372-376,378-391,393-398,400-405,407-411,413-416,419-421,424-434,436
+frontend/src/views/envmgmt/agent/detail.vue
+  h_f62e042b430ae4 8,11-12,23,29-32,89-131,159-165,173-213,305-381,710-792,931-932,977-989,991-992
+frontend/src/views/envmgmt/agent/index.vue
+  h_f62e042b430ae4 7,12,15,20-23,277-286,472-473,645-657,791
+frontend/src/views/envmgmt/board/detail.vue
+  h_f62e042b430ae4 321-329,741-745,1240,1541
+frontend/src/views/envmgmt/board/flash/FlashDialog.vue
+  h_f62e042b430ae4 65-69,71-78,80-83,85-98,102-106,126-131,212,375,384,386
+frontend/src/views/envmgmt/board/flash/JobDetail.vue
+  h_f62e042b430ae4 18-39,162-175,210-214
+frontend/src/views/exec/auto/auto.css
+  h_f62e042b430ae4 695-702,705-741,743-748,752-789,792-814,821-853
+frontend/src/views/exec/auto/result.vue
+  h_f62e042b430ae4 214-226,228,234,248,290-297,304-318,855-864,866-873,876-928,931-979,981-1033,1035-1036,1040-1051,1053-1054,1056,1058-1062,1064-1068,1070,1076,1079-1080,1082,1084,1087,1089
+frontend/src/views/exec/auto/runs.vue
+  h_f62e042b430ae4 366-370,460-462
+frontend/src/views/report/ReportDownload.vue
+  h_f62e042b430ae4 1-203
+frontend/src/views/report/ReportGenerate.vue
+  h_f62e042b430ae4 1-257
+frontend/src/views/report/ReportSample.vue
+  h_f62e042b430ae4 1-296
+frontend/src/views/report/ReportTreeNode.vue
+  h_f62e042b430ae4 1,3-4,6-71
+frontend/src/views/report/report.css
+  h_f62e042b430ae4 1-165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1781244cf05c3c468e31e6ae0ccd438c41872396",
+  "prompts": {},
+  "humans": {
+    "h_f62e042b430ae4": {
+      "author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}
