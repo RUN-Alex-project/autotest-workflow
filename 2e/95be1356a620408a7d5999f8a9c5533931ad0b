@@ -1,0 +1,22 @@
+infra/gen-from-inventory.py
+  h_bd526ed2f1915d 545-547,549,552
+infra/inventory.json
+  h_bd526ed2f1915d 22-25,137,139,155,214,218,261,283,467,501
+infra/roles/11-jenkins-init.sh
+  h_bd526ed2f1915d 63-66,108,110-113,122
+infra/roles/30-storage.sh
+  h_bd526ed2f1915d 54-62,64-76,78,81-83,85,115,123-127
+tools/test_relay_integration.py
+  h_bd526ed2f1915d 602,605-608,610
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2e95be1356a620408a7d5999f8a9c5533931ad0b",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}

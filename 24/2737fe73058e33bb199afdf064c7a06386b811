@@ -1,0 +1,20 @@
+mood_tracker.c
+  s_691f5651bd150c::t_c218d9a0b2104f 1-90,92-100
+  s_691f5651bd150c::t_52fe52a786543c 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "242737fe73058e33bb199afdf064c7a06386b811",
+  "prompts": {},
+  "sessions": {
+    "s_691f5651bd150c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "510c95f6-6b5e-4343-a307-dadc514f2d7e",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "chenruilong <MousyCat>"
+    }
+  }
+}

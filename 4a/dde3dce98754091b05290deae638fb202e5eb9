@@ -1,0 +1,20 @@
+README.md
+  h_4d0c8af8275828 8-11,72-74
+apply_patches_xjdemo.sh
+  h_4d0c8af8275828 90-119,127,147-150
+patches/0014-hisi-init-udid-cid.patch
+  h_4d0c8af8275828 1,3-4
+patches_external/0017-tv-settings-device-name.patch
+  h_4d0c8af8275828 1-6,8-9,15,23-24,27-28,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4adde3dce98754091b05290deae638fb202e5eb9",
+  "prompts": {},
+  "humans": {
+    "h_4d0c8af8275828": {
+      "author": "wangxing <wangxing278@h-partners.com>"
+    }
+  }
+}

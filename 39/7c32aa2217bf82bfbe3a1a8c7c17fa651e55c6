@@ -1,0 +1,22 @@
+docs/ci-adaptation-migration.md
+  s_e2ca91e9a91a88::t_c9d0a058d5f13e 1-159
+README.md
+  s_e2ca91e9a91a88::t_69767dcdf51fac 15,38-39
+  s_e2ca91e9a91a88::t_909d588614e8c5 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "397c32aa2217bf82bfbe3a1a8c7c17fa651e55c6",
+  "prompts": {},
+  "sessions": {
+    "s_e2ca91e9a91a88": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e983-6122-7d62-8f36-bde413496162",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
