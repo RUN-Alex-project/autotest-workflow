@@ -1,0 +1,25 @@
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_8f567e96d17b82 1019-1037
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_8f567e96d17b82 7-8
+apps/cv610_ev_board/references/companion_terminal/docs/运行架构与故障边界.md
+  s_7a5dd63cdc43bd::t_8f567e96d17b82 107
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_7a5dd63cdc43bd::t_8f567e96d17b82 36-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "32541ad95c5882a81610a31c1e541cf19de49f8f",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

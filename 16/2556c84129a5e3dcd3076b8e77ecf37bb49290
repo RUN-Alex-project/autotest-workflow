@@ -1,0 +1,56 @@
+apps/cv610_ev_board/references/companion_terminal/source/core/npu_runtime.h
+  s_59dc50c5bf4457::t_84b49fc9398c13 1-6,11-17,22-23
+  s_59dc50c5bf4457::t_2b869f6d2a1ebf 7-10,18-21
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_cc8824954c0d09 17
+apps/cv610_ev_board/references/companion_terminal/cmake/gesture.cmake
+  s_59dc50c5bf4457::t_0b211fc3b50698 20-21,41,63
+apps/cv610_ev_board/references/companion_terminal/testkit/gesture_npu_fault_test.c
+  s_59dc50c5bf4457::t_ca0d02ab43d357 8,35,287,319,362-363,382-383
+apps/cv610_ev_board/references/companion_terminal/source/voiceprint/voiceprint.cc
+  s_59dc50c5bf4457::t_72c980215403b9 23,591
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_59dc50c5bf4457::t_cc8824954c0d09 46
+apps/cv610_ev_board/references/companion_terminal/testkit/npu_runtime_test.c
+  s_59dc50c5bf4457::t_00bbc6c21be3bb 1-26
+apps/cv610_ev_board/references/companion_terminal/docs/README.md
+  s_59dc50c5bf4457::t_cc8824954c0d09 16
+apps/cv610_ev_board/references/companion_terminal/docs/issues/001-npu-acl-lifecycle.md
+  s_59dc50c5bf4457::t_f7f3e5960a5653 64-66
+  s_59dc50c5bf4457::t_cc8824954c0d09 3,55-63
+apps/cv610_ev_board/references/companion_terminal/source/core/npu_runtime.c
+  s_59dc50c5bf4457::t_84b49fc9398c13 1-59
+apps/cv610_ev_board/references/companion_terminal/docs/NPU与模型生命周期.md
+  s_59dc50c5bf4457::t_cc8824954c0d09 1-58
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  s_59dc50c5bf4457::t_00bbc6c21be3bb 154-157
+  s_59dc50c5bf4457::t_b6804761953245 72,75
+apps/cv610_ev_board/references/companion_terminal/source/gesture/gesture_npu.c
+  s_59dc50c5bf4457::t_773087fb45b8ed 8,346-348,359
+  s_59dc50c5bf4457::t_4367d0f0f84a5a 38
+apps/cv610_ev_board/references/companion_terminal/cmake/npu.cmake
+  s_59dc50c5bf4457::t_62a7a037108fe3 8-9,20-21,24-35,37,40
+  s_59dc50c5bf4457::t_84b49fc9398c13 1-7,10-19,22-23,36,38-39,41-66
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  s_59dc50c5bf4457::t_f12906ca291f13 24,3346-3349
+  s_59dc50c5bf4457::t_01fde3be296a10 3437,3513
+  s_59dc50c5bf4457::t_80a3810ba794c7 3607-3608
+  s_59dc50c5bf4457::t_f53e4c8a1d0a98 3634-3635
+  s_59dc50c5bf4457::t_07a2a9fde6e10c 3403,3420,3537
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "162556c84129a5e3dcd3076b8e77ecf37bb49290",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

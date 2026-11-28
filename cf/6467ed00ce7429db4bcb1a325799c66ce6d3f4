@@ -1,0 +1,19 @@
+backend/apps/dashboard/services/metrics.py
+  s_2a9f8ec209fe4b::t_654b0d0fcdad38 47-48,50-52,59,61-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cf6467ed00ce7429db4bcb1a325799c66ce6d3f4",
+  "prompts": {},
+  "sessions": {
+    "s_2a9f8ec209fe4b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19c4f20f-6674-40fe-9870-8193b5111e6b",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}
