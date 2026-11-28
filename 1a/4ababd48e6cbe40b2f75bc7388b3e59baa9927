@@ -1,0 +1,19 @@
+input.txt
+  s_523c1e316ec82b::t_594efef3868baa 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1a4ababd48e6cbe40b2f75bc7388b3e59baa9927",
+  "prompts": {},
+  "sessions": {
+    "s_523c1e316ec82b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20b1b-8752-73b1-a2fa-90e1c6f8136d",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "Hook Test <hook-test@example.invalid>"
+    }
+  }
+}

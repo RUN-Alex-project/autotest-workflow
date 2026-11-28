@@ -1,0 +1,202 @@
+"202611/tmp/HiDiTingV100 音频驱动 开发指南/HiDiTingV100 音频驱动 开发指南.md"
+  h_a3b94de3d250ae 1-2864
+202611/tmp/docs/wifi/wifi_integration_plan.md
+  h_a3b94de3d250ae 1-141
+202611/tmp/docs/媒体框架/AI/语音降噪.md
+  h_a3b94de3d250ae 1-551
+202611/tmp/docs/媒体框架/AI/远场拾音.md
+  h_a3b94de3d250ae 1-516
+202611/tmp/docs/媒体框架/AI语音/Hi3322_TTS语音合成修复文档.md
+  h_a3b94de3d250ae 1-442
+202611/tmp/docs/媒体框架/AI语音/Hi3322_TTS语音合成完整部署文档.md
+  h_a3b94de3d250ae 1-785
+202611/tmp/docs/媒体框架/AI语音/pack_diting_community_wheels_Sample运行指南.md
+  h_a3b94de3d250ae 1-684
+202611/tmp/docs/媒体框架/AI语音/pack_diting_community_wheels适配voice_cloud_LLM与ai_engine说明.md
+  h_a3b94de3d250ae 1-428
+202611/tmp/docs/媒体框架/AI语音/voice_cloud_LLM_sample_wheels运行与验证说明.md
+  h_a3b94de3d250ae 1-278
+202611/tmp/docs/媒体框架/AI语音/离线语音方案说明.md
+  h_a3b94de3d250ae 1-456
+202611/tmp/docs/媒体框架/AI语音/音频Sample功能说明文档.md
+  h_a3b94de3d250ae 1-916
+202611/tmp/docs/媒体框架/Camera在媒体框架中的使用说明.md
+  h_a3b94de3d250ae 1-545
+202611/tmp/docs/媒体框架/Framework层架构详解.md
+  h_a3b94de3d250ae 1-2907
+202611/tmp/docs/媒体框架/HAL层架构详解.md
+  h_a3b94de3d250ae 1-3918
+202611/tmp/docs/媒体框架/HiDiTingV100媒体框架介绍.md
+  h_a3b94de3d250ae 1-2052
+202611/tmp/docs/实践/0829log3_period33崩溃详细分析.md
+  h_a3b94de3d250ae 1-252
+202611/tmp/docs/实践/AT命令查看栈信息.md
+  h_a3b94de3d250ae 1-560
+202611/tmp/docs/实践/CHARGE_VIDEO与DRIVE_VIDEO编码对比分析.md
+  h_a3b94de3d250ae 1-154
+202611/tmp/docs/实践/CHARGE_VIDEO崩溃根本原因分析.md
+  h_a3b94de3d250ae 1-221
+202611/tmp/docs/实践/Motorcycle崩溃重启原因分析及解决方案.md
+  h_a3b94de3d250ae 1-597
+202611/tmp/docs/实践/Native端语音唤醒播放序列动画与语音选择图片实现计划.md
+  h_a3b94de3d250ae 1-154
+202611/tmp/docs/实践/VideoCard组件功能详解.md
+  h_a3b94de3d250ae 1-320
+"202611/tmp/docs/实践/logo/Lottie 开机动画实施总结.md"
+  h_a3b94de3d250ae 1-163
+202611/tmp/docs/实践/logo/logo_format_limits.md
+  h_a3b94de3d250ae 1-451
+202611/tmp/docs/实践/logo/logo配置指南.md
+  h_a3b94de3d250ae 1-880
+202611/tmp/docs/实践/logo/why_first_bin_failed.md
+  h_a3b94de3d250ae 1-211
+202611/tmp/docs/实践/logo/常见问题解答-Lottie方案.md
+  h_a3b94de3d250ae 1-399
+202611/tmp/docs/实践/logo/平台开机动画方案对比.md
+  h_a3b94de3d250ae 1-794
+202611/tmp/docs/实践/logo/开机logo处理流程.md
+  h_a3b94de3d250ae 1-661
+202611/tmp/docs/实践/logo/开机logo集成指南.md
+  h_a3b94de3d250ae 1-223
+202611/tmp/docs/实践/logo/白边问题分析与修复方案.md
+  h_a3b94de3d250ae 1-248
+202611/tmp/docs/实践/logo/自定义开机Logo配置集成指南.md
+  h_a3b94de3d250ae 1-355
+202611/tmp/docs/实践/logo/视频播放器计划.md
+  h_a3b94de3d250ae 1-257
+202611/tmp/docs/实践/视频播放Native应用开发说明.md
+  h_a3b94de3d250ae 1-379
+202611/tmp/docs/实践/视频播放状态栏UI不刷新问题修复.md
+  h_a3b94de3d250ae 1-213
+202611/tmp/docs/实践/音频解码器配置指南.md
+  h_a3b94de3d250ae 1-605
+202611/tmp/docs/导航/Motorcycle模块完整分析报告.md
+  h_a3b94de3d250ae 1-899
+202611/tmp/docs/导航/导航交互区修改计划.md
+  h_a3b94de3d250ae 1-339
+202611/tmp/docs/导航/导航交互区实现总结.md
+  h_a3b94de3d250ae 1-366
+202611/tmp/docs/导航/导航系统工作原理分析报告.md
+  h_a3b94de3d250ae 1-666
+202611/tmp/docs/编译架构/README.md
+  h_a3b94de3d250ae 1-162
+202611/tmp/docs/编译架构/快速参考.md
+  h_a3b94de3d250ae 1-167
+202611/tmp/docs/编译架构/编译架构详解.md
+  h_a3b94de3d250ae 1-1769
+202611/tmp/docs/连接/NFC近场通信.md
+  h_a3b94de3d250ae 1-246
+202611/tmp/docs/连接/WiFi连接.md
+  h_a3b94de3d250ae 1-491
+202611/tmp/docs/连接/分布式软总线.md
+  h_a3b94de3d250ae 1-552
+202611/tmp/docs/连接/总览.md
+  h_a3b94de3d250ae 1-244
+202611/tmp/docs/连接/接口汇总.md
+  h_a3b94de3d250ae 1-425
+202611/tmp/docs/连接/数据流.md
+  h_a3b94de3d250ae 1-520
+202611/tmp/docs/连接/星闪SLE.md
+  h_a3b94de3d250ae 1-619
+202611/tmp/docs/连接/移动网络.md
+  h_a3b94de3d250ae 1-210
+202611/tmp/docs/连接/网络协议栈.md
+  h_a3b94de3d250ae 1-525
+202611/tmp/docs/连接/蓝牙连接.md
+  h_a3b94de3d250ae 1-947
+202611/tmp/docs/鸿蒙相关/00-文档索引.md
+  h_a3b94de3d250ae 1-123
+202611/tmp/docs/鸿蒙相关/01-UI总体架构.md
+  h_a3b94de3d250ae 1-392
+202611/tmp/docs/鸿蒙相关/02-UIKit组件系统详解.md
+  h_a3b94de3d250ae 1-728
+202611/tmp/docs/鸿蒙相关/03-应用层Ability框架详解.md
+  h_a3b94de3d250ae 1-805
+202611/tmp/docs/鸿蒙相关/04-事件系统与渲染引擎.md
+  h_a3b94de3d250ae 1-778
+202611/tmp/docs/鸿蒙相关/05-MVP开发实践指南.md
+  h_a3b94de3d250ae 1-856
+202611/tmp/docs/鸿蒙相关/鸿蒙子系统框架与媒体模块集成详解.md
+  h_a3b94de3d250ae 1-515
+202611/tmp/log/0903log2.txt
+  h_a3b94de3d250ae 1-1195
+202611/tmp/log/0920asr_log1.txt
+  h_a3b94de3d250ae 1-93
+202611/tmp/log/0920tts_log1.txt
+  h_a3b94de3d250ae 1-467
+202611/tmp/log/1013log.txt
+  h_a3b94de3d250ae 1-772
+202611/tmp/log/1014log.txt
+  h_a3b94de3d250ae 1-914
+202611/tmp/log/asr.txt
+  h_a3b94de3d250ae 1-63
+202611/tmp/log/h264_log.txt
+  h_a3b94de3d250ae 1-58
+202611/tmp/log/log.txt
+  h_a3b94de3d250ae 1-1093
+202611/tmp/log/test.txt
+  h_a3b94de3d250ae 1-1162
+202611/tmp/log/成功.txt
+  h_a3b94de3d250ae 1-339
+202611/tmp/log/格式转换.txt
+  h_a3b94de3d250ae 1-339
+202611/tmp/log/纯中文.txt
+  h_a3b94de3d250ae 1-389
+202611/tmp/logo_workspace/config.xml
+  h_a3b94de3d250ae 1-7
+202611/tmp/logo_workspace/config_official.xml
+  h_a3b94de3d250ae 1-7
+202611/tmp/make_logo_bin.sh
+  h_a3b94de3d250ae 1-277
+202611/tmp/make_lottie_bin.sh
+  h_a3b94de3d250ae 1-70
+202611/tmp/make_video_boot_logo.sh
+  h_a3b94de3d250ae 1-335
+202611/tmp/replace_boot_logo.sh
+  h_a3b94de3d250ae 1-269
+202611/tmp/simple_converter.py
+  h_a3b94de3d250ae 1-159
+202611/tmp/新实践/AI打印机-语音转文字-实现说明.md
+  h_a3b94de3d250ae 1-348
+202611/tmp/新实践/ASR快速入门指南.md
+  h_a3b94de3d250ae 1-381
+202611/tmp/新实践/方案/AI打印机应用语音唤醒功能方案.md
+  h_a3b94de3d250ae 1-430
+202611/tmp/新实践/方案/home-yangying-fbb-1009-hs-fbb-test-tmp-woolly-steele.md
+  h_a3b94de3d250ae 1-598
+202611/tmp/新实践/方案/语音唤醒功能实践文档.md
+  h_a3b94de3d250ae 1-240
+202611/tmp/新实践/方案/语音文生图实现计划.md
+  h_a3b94de3d250ae 1-199
+202611/tmp/新实践/方案/语音转文字实现总结.md
+  h_a3b94de3d250ae 1-297
+202611/tmp/测试图片/START.json
+  h_a3b94de3d250ae 1
+202611/tmp/萌宠对话.md
+  h_a3b94de3d250ae 1-141
+202611/新实践/AI打印机-语音转文字-实现说明.md
+  h_a3b94de3d250ae 1-348
+202611/新实践/ASR快速入门指南.md
+  h_a3b94de3d250ae 1-381
+202611/新实践/方案/AI打印机应用语音唤醒功能方案.md
+  h_a3b94de3d250ae 1-430
+202611/新实践/方案/home-yangying-fbb-1009-hs-fbb-test-tmp-woolly-steele.md
+  h_a3b94de3d250ae 1-598
+202611/新实践/方案/语音唤醒功能实践文档.md
+  h_a3b94de3d250ae 1-240
+202611/新实践/方案/语音文生图实现计划.md
+  h_a3b94de3d250ae 1-199
+202611/新实践/方案/语音转文字实现总结.md
+  h_a3b94de3d250ae 1-297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0efb53377800b81e4829ab812786e8a7ccd2672b",
+  "prompts": {},
+  "humans": {
+    "h_a3b94de3d250ae": {
+      "author": "yangying <3095388425@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+docs/API-K8S.md
+  s_a1ed7198bde0fd::t_1c2fb61d0c93c1 190-191
+  s_a1ed7198bde0fd::t_22da0d66bc243e 184-188,194,199-201,203,205,228-229,237-238
+  s_a1ed7198bde0fd::t_59ad9f6421e3ed 189
+src/nlq_pages.py
+  s_a1ed7198bde0fd::t_c2c79888bf3b89 264,267-268,419-420,455,607,638-640,666,726-727
+  s_a1ed7198bde0fd::t_1c2fb61d0c93c1 265
+src/nlq_jobs.py
+  s_a1ed7198bde0fd::t_861a0762e989e6 98-99,101-105,157-158,244,261,275,321
+  s_a1ed7198bde0fd::t_1c2fb61d0c93c1 49,71,82,100,234
+  s_a1ed7198bde0fd::t_35a5e2feda2917 11,36-48,50-70,72-81,83-97,167-170,172-173,181,183-185,191-196,206-207,233,235
+  s_a1ed7198bde0fd::t_b85f2588cf8936 159-160,236,389-398
+  s_a1ed7198bde0fd::t_d0f72c96e7a13e 171,197-198
+  s_a1ed7198bde0fd::t_09d5444c51d045 237
+src/nlq_store.py
+  s_a1ed7198bde0fd::t_95e511dd7c7faa 6,47-52,54-69,79-80,160,162,171,175,488,490,498,502,671,673-677,689,734-739,745,779-780,827-830,834,836-837,839-842,844-846,848-850,880,882,908
+  s_a1ed7198bde0fd::t_8f4178aab8a6d7 9
+  s_a1ed7198bde0fd::t_1c2fb61d0c93c1 53,161,489,672,688,835
+src/nl_query_server.py
+  s_a1ed7198bde0fd::t_d0f72c96e7a13e 11,19,22,47,90-101,103,105-111,119,124,126,128,535-536,542,544-548,553-555,560-563,565-569,615-616,619-620,632,634-639,675,686-687,690-691,701,703-706
+  s_a1ed7198bde0fd::t_19805ca9e01b82 102,125,129,131,549-550
+  s_a1ed7198bde0fd::t_861a0762e989e6 36,653
+  s_a1ed7198bde0fd::t_1c2fb61d0c93c1 104,127,543,633,702
+tests/test_mcp_security_audit.py
+  s_a1ed7198bde0fd::t_9997e954d2b7eb 1-8,10-169,183-223
+  s_a1ed7198bde0fd::t_369ec52090386d 9,170-182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "23cf38d33bad9f7ee7c02c89c0f46327df76f88f",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}
