@@ -1,0 +1,217 @@
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RELEASE_ROOT = PROJECT_ROOT / "release"
+PLUGIN_ROOT = RELEASE_ROOT / "plugins" / "autotest-workflow"
+SKILL_ROOT = PLUGIN_ROOT / "skills" / "autotest-workflow"
+
+REQUIRED_REFERENCES = {
+    "workflow-contract.md",
+    "strategy/input-catalog.md",
+    "strategy/reasoning-chain.md",
+    "strategy/output-template.md",
+    "strategy/self-check.md",
+    "strategy/handoff-contract.md",
+    "solution/template_schema.md",
+    "solution/reasoning-chain.md",
+    "solution/handoff-contract.md",
+    "solution/domain-embedded.md",
+    "case/repo-conventions.md",
+    "case/case-intake.md",
+    "case/handoff-contract.md",
+    "case/pytest-template.md",
+}
+
+REQUIRED_SCRIPTS = {
+    "errors.py",
+    "hashes.py",
+    "archives.py",
+    "xmind_zen.py",
+    "case_documents.py",
+    "render_cases.py",
+    "read_cases.py",
+    "check_case_alignment.py",
+    "check_release.py",
+}
+
+
+def _json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _frontmatter(path: Path) -> dict:
+    text = path.read_text(encoding="utf-8")
+    match = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", text, re.DOTALL)
+    assert match, f"{path} must start with YAML frontmatter"
+    value = yaml.safe_load(match.group(1))
+    assert isinstance(value, dict)
+    return value
+
+
+def test_marketplace_exposes_one_relative_local_plugin() -> None:
+    marketplace = _json(RELEASE_ROOT / ".agents" / "plugins" / "marketplace.json")
+    assert marketplace["name"] == "autotest-local"
+    assert len(marketplace["plugins"]) == 1
+    plugin = marketplace["plugins"][0]
+    assert plugin["name"] == "autotest-workflow"
+    assert plugin["source"]["source"] == "local"
+    assert plugin["source"]["path"] == "./plugins/autotest-workflow"
+    assert not Path(plugin["source"]["path"]).is_absolute()
+
+
+def test_manifest_exposes_exactly_one_visible_skill() -> None:
+    manifest = _json(PLUGIN_ROOT / ".codex-plugin" / "plugin.json")
+    assert manifest["name"] == "autotest-workflow"
+    assert manifest["version"] == "0.1.0"
+    assert manifest["skills"] == "./skills/"
+    skill_files = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
+    assert skill_files == [SKILL_ROOT / "SKILL.md"]
+
+    frontmatter = _frontmatter(SKILL_ROOT / "SKILL.md")
+    assert frontmatter["name"] == "autotest-workflow"
+    assert set(frontmatter) >= {"name", "description"}
+    description = frontmatter["description"]
+    assert "design" in description
+    assert "implement" in description
+
+
+def test_release_contains_only_declared_skill_assets() -> None:
+    actual_references = {
+        path.relative_to(SKILL_ROOT / "references").as_posix()
+        for path in (SKILL_ROOT / "references").rglob("*")
+        if path.is_file()
+    }
+    actual_scripts = {
+        path.name
+        for path in (SKILL_ROOT / "scripts").glob("*")
+        if path.is_file()
+    }
+    assert actual_references == REQUIRED_REFERENCES
+    assert actual_scripts == REQUIRED_SCRIPTS
+    assert (SKILL_ROOT / "requirements.txt").is_file()
+    assert {
+        path.relative_to(PLUGIN_ROOT / "examples" / "h264").as_posix()
+        for path in (PLUGIN_ROOT / "examples" / "h264").rglob("*")
+        if path.is_file()
+    } == {"README.md", "requirement.md"}
+
+
+def test_release_contains_no_answers_development_tests_or_runtime_cache() -> None:
+    forbidden_names = {
+        ".git",
+        "tests",
+        "__pycache__",
+        ".pytest_cache",
+    }
+    assert not [
+        path
+        for path in RELEASE_ROOT.rglob("*")
+        if path.name in forbidden_names
+    ]
+    assert not [
+        path
+        for path in RELEASE_ROOT.rglob("*")
+        if path.name.startswith("expected") or path.suffix in {".pyc", ".pyo"}
+    ]
+    assert not list(RELEASE_ROOT.rglob("*semantic*.json"))
+
+
+def test_runtime_files_have_no_development_checkout_dependency() -> None:
+    files = [
+        RELEASE_ROOT / ".agents" / "plugins" / "marketplace.json",
+        PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
+        SKILL_ROOT / "SKILL.md",
+        *sorted(SKILL_ROOT.glob("scripts/*.py")),
+        *sorted(SKILL_ROOT.glob("references/**/*.md")),
+    ]
+    forbidden = (
+        "C:/Users/Administrator",
+        "C:\\Users\\Administrator",
+        ".hi-super-dev",
+        "contract-implementation/autotest-agent-workflow",
+        "autotest_workflow.",
+    )
+    hits: list[str] = []
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        for token in forbidden:
+            if token in text:
+                hits.append(f"{path.relative_to(RELEASE_ROOT)}: {token}")
+    assert not hits
+
+
+def test_skill_routes_the_two_actions_without_default_loading_everything() -> None:
+    text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    assert "## design" in text
+    assert "## implement" in text
+    assert "references/strategy/" in text
+    assert "references/solution/" in text
+    assert "references/case/" in text
+    assert "Do not load all references" in text or "不要默认加载全部" in text
+    assert "NOT_RUN" in text
+    assert "resume" in text
+
+
+def test_release_checker_accepts_release_and_rejects_an_extra_skill(
+    tmp_path: Path,
+) -> None:
+    script = SKILL_ROOT / "scripts" / "check_release.py"
+    accepted = subprocess.run(
+        [sys.executable, "-B", str(script), "--release-root", str(RELEASE_ROOT)],
+        cwd=tmp_path,
+        text=True,
+        encoding="utf-8",
+        capture_output=True,
+        check=False,
+    )
+    assert accepted.returncode == 0, accepted.stderr
+    assert json.loads(accepted.stdout)["status"] == "ok"
+
+    copied = tmp_path / "release"
+    copied.mkdir()
+    for child in RELEASE_ROOT.iterdir():
+        if child.is_dir():
+            import shutil
+
+            shutil.copytree(child, copied / child.name)
+        else:
+            import shutil
+
+            shutil.copy2(child, copied / child.name)
+    extra = copied / "plugins" / "autotest-workflow" / "skills" / "extra"
+    extra.mkdir()
+    extra.joinpath("SKILL.md").write_text(
+        "---\nname: extra\ndescription: extra\n---\n",
+        encoding="utf-8",
+    )
+    rejected = subprocess.run(
+        [sys.executable, "-B", str(script), "--release-root", str(copied)],
+        cwd=tmp_path,
+        text=True,
+        encoding="utf-8",
+        capture_output=True,
+        check=False,
+    )
+    assert rejected.returncode != 0
+    assert "extra" in rejected.stderr
+
+
+def test_requirements_declare_only_the_runtime_third_party_dependency() -> None:
+    requirements = {
+        line.strip()
+        for line in (SKILL_ROOT / "requirements.txt").read_text(
+            encoding="utf-8"
+        ).splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    }
+    assert requirements == {"PyYAML==6.0.3"}

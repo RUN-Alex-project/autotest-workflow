@@ -1,0 +1,45 @@
+# autotest-workflow
+
+`autotest-workflow` is a Codex plugin with one visible skill and two independent actions:
+
+- `design` creates a strategy, implementation plan, detailed manual case, `test_cases.yaml`, and Zen XMind from a requirement.
+- `implement` applies saved cases and the matching Zen XMind to a target pytest repository, then produces a patch and executable test plan.
+
+## Requirements
+
+- Python 3.11 or newer.
+- The skill's direct third-party dependency is `PyYAML==6.0.3`; install it from:
+
+  ```powershell
+  python -m pip install -r plugins/autotest-workflow/skills/autotest-workflow/requirements.txt
+  ```
+
+- Python's standard library supplies ZIP, JSON, hashing, path, and validation helpers. There is no runtime dependency on the development repository, a personal `.agents` directory, platform tests, or the original target repository.
+
+## Native install
+
+From the root of this release:
+
+```powershell
+codex plugin marketplace add .
+codex plugin add autotest-workflow@autotest-local --json
+codex plugin list --marketplace autotest-local --json
+```
+
+Confirm that the list reports `autotest-workflow`, version `0.1.0`, `installed=true`, and `enabled=true`. The `plugin add --json` output includes the actual `installedPath`; use that path when auditing the installed files.
+
+## Invoke design
+
+```text
+Use $autotest-workflow with the design action. Read the supplied requirement and write strategy.md, solution.md, coverage-and-case.md, test_cases.yaml, and test_cases.xmind to the requested output directory. Render and read back Zen, keep every case ID, and mark real device execution NOT_RUN.
+```
+
+## Invoke implement
+
+```text
+Use $autotest-workflow with the implement action. Use the supplied test_cases.yaml, matching test_cases.xmind, live pytest repository, and output directory. Follow the repository's current pytest and serial fixtures, update the existing node instead of adding a duplicate, produce the patch and implementation report, and do not run real-device execution.
+```
+
+## Evidence status
+
+The release's acceptance exercises document generation, deterministic Zen round-trip, real installation, two fresh Codex sessions, a target H.264 pytest patch, and `collect-only`. It does not execute the H.264 sample on a board. Real device execution, serial/NFS interaction, output-file freshness, and business pass/fail remain explicitly `NOT_RUN`.

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "document_status": "draft",
+  "case_count": 1,
+  "project": {
+    "name": "H.264 Baseline 软解码试点",
+    "type": "embedded",
+    "repository": "test-cases-ai-light",
+    "repository_revision": "39d3555490698cf3c43e8dc67d54e31743d6036a",
+    "requirement_baseline": "SPC003B010 / 5.30 Beta / SR008_AR003"
+  },
+  "cases": [
+    {
+      "id": "TC_GUI_043",
+      "requirement_ids": [
+        "HiAIoT_SolutionV100R001C00_SR_008",
+        "SR008_AR003"
+      ],
+      "title": "轻量样例解码指定 Baseline 码流并生成非空 YUV",
+      "module": "屏显 H.264 解码",
+      "priority": "P0",
+      "target_object": {
+        "type": "cli",
+        "identifier": "sample_tinyh264_dec"
+      },
+      "preconditions": [
+        "固定目标仓提交、固件 Build ID、二进制与素材哈希。",
+        "CV610 Shell、串口与可读 NFS 就绪，执行会话独占板卡和串口。",
+        "实际工作目录可写、空间充足，样例、素材可访问。"
+      ],
+      "actions": [
+        "核对设备与构建，清空串口缓冲，完成 NFS 与样例准备。",
+        "确认实际工作目录中的 out_043.yuv 已清除。",
+        "执行样例，将固定 Baseline 码流解码到 out_043.yuv 并等待 T043 结束标记。",
+        "记录本次 YUV 大小，归档日志和本次证据。"
+      ],
+      "success_criteria": [
+        "准备阶段返回 SETUP_EXIT:0，运行证据记录目标板、样例与素材。",
+        "执行前确认 out_043.yuv 不存在。",
+        "配置超时内返回 T043_EXIT:0 和 T043_YUV:OK。",
+        "本次输出文件大小大于 0，证据与当次运行绑定。"
+      ],
+      "timeout_seconds": 60,
+      "cleanup": [
+        "保留 JUnit、串口原始片段和当次产物状态。",
+        "使用现有 device_reset fixture 恢复板卡，确认结果后释放设备。"
+      ],
+      "required_verification_level": "L3",
+      "execution_boundaries": [
+        "L1/L2 可执行。",
+        "L3 真实板端执行 NOT_RUN。",
+        "真实设备、串口、NFS 和板端结果均未执行。"
+      ]
+    }
+  ]
+}

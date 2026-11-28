@@ -1,0 +1,20 @@
+{
+  "name": "autotest-local",
+  "interface": {
+    "displayName": "Autotest Local"
+  },
+  "plugins": [
+    {
+      "name": "autotest-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/autotest-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    }
+  ]
+}
