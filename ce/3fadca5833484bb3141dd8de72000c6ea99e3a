@@ -1,0 +1,20 @@
+infra/xts-platform/backend.env.example
+  h_bd526ed2f1915d 3,13-17
+infra/xts-platform/frontend-nginx.conf
+  h_bd526ed2f1915d 37
+tools/deploy-xts-platform.sh
+  h_bd526ed2f1915d 61-71
+tools/test_portal_login_redirect.py
+  h_bd526ed2f1915d 311-320
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ce3fadca5833484bb3141dd8de72000c6ea99e3a",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}

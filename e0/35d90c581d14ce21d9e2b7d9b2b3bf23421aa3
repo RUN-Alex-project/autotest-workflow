@@ -1,0 +1,35 @@
+backend/apps/projects/permissions.py
+  s_a20ccf46e75472::t_7d1b18120c22d8 34-36
+backend/apps/testcase_mgmt/permissions.py
+  s_a20ccf46e75472::t_ce5c6fa5bb9a87 10,31,35-36,47-57
+backend/apps/testcase_mgmt/tests/test_permissions.py
+  s_a20ccf46e75472::t_e447d35c319bde 77-78,82-93
+backend/apps/testcase_mgmt/views/case_batch_views.py
+  s_a20ccf46e75472::t_1c28024ae14b55 21-26,36,51-53
+frontend/src/layouts/MainLayout.vue
+  s_a20ccf46e75472::t_0285fcfcbdee46 335-337,346-350
+frontend/src/stores/ucm.js
+  s_a20ccf46e75472::t_3c7c7aa7fe1c42 17-20
+frontend/src/views/ucm/BaselineWorkbench.vue
+  s_a20ccf46e75472::t_54f6b6004dc70a 80-81,514
+frontend/src/views/ucm/CaseEdit.vue
+  s_a20ccf46e75472::t_eaa05a28f39d2a 113-114,731
+frontend/src/views/ucm/UcmTree.vue
+  s_a20ccf46e75472::t_46048fa3d74aca 410,477,479
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e035d90c581d14ce21d9e2b7d9b2b3bf23421aa3",
+  "prompts": {},
+  "sessions": {
+    "s_a20ccf46e75472": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39e08f41-c4ac-449f-9620-80dc79d76ce6",
+        "model": "unknown"
+      },
+      "human_author": "xiaoxiaohan2 <xiaoxiaohan1@h-partners.com>"
+    }
+  }
+}
