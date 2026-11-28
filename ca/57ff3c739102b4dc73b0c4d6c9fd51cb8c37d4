@@ -1,0 +1,46 @@
+.gitignore
+  h_bd526ed2f1915d 15-16
+.trae/documents/xts-platform-门户集成计划.md
+  h_bd526ed2f1915d 1-165
+infra/portal/.trae/documents/ci-portal-vue-migration-design.md
+  h_bd526ed2f1915d 1-313
+infra/portal/CONTEXT.md
+  h_bd526ed2f1915d 1-13
+infra/portal/portal-nginx.conf
+  h_bd526ed2f1915d 615-670
+infra/portal/web/portal.html
+  h_bd526ed2f1915d 303-304,311,992,1014,1853
+infra/roles/13-portal.sh
+  h_bd526ed2f1915d 80,612-615,633-641,1048-1051
+infra/roles/29-xts-platform.sh
+  h_bd526ed2f1915d 1-109
+infra/xts-platform/backend.env.example
+  h_bd526ed2f1915d 1-12
+infra/xts-platform/idle-check.sh
+  h_bd526ed2f1915d 1-51
+infra/xts-platform/oh-xts-platform-backend.service
+  h_bd526ed2f1915d 1-29
+infra/xts-platform/oh-xts-platform-worker.service
+  h_bd526ed2f1915d 1-30
+infra/xts-platform/worker.env.example
+  h_bd526ed2f1915d 1-9
+tools/deploy-xts-platform.sh
+  h_bd526ed2f1915d 1-260
+tools/deploy/targets.d/controller__xts-platform-release.json
+  h_bd526ed2f1915d 1-20
+tools/deploy/targets.d/controller__xts-platform-system.json
+  h_bd526ed2f1915d 1-19
+tools/test_portal_login_redirect.py
+  h_bd526ed2f1915d 235-237,290-310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ca57ff3c739102b4dc73b0c4d6c9fd51cb8c37d4",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}

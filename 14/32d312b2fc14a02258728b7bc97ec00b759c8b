@@ -1,0 +1,19 @@
+build-config.xml
+  s_f6129130cbcff3::t_ca3bca24c1b48f 31,33-35,37-40,42-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1432d312b2fc14a02258728b7bc97ec00b759c8b",
+  "prompts": {},
+  "sessions": {
+    "s_f6129130cbcff3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb569d56-fe98-4b44-b459-02f12b994514",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "unknown"
+    }
+  }
+}
