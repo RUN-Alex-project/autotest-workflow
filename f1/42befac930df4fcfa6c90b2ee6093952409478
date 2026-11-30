@@ -1,0 +1,89 @@
+frontend/src/api/request.js
+  s_2a3fdba69f5ff6::t_d9523dbb03c8dd 131-134
+backend/apps/dashboard/services/todo.py
+  s_7e0de271944073::t_9e6aaea951868b 8,14-16,79,81-82,84-86,89-92,96-98,108,110,112-115,117-121
+  s_7e0de271944073::t_f54f6fb88cbdcc 87-88,93-95,99,101,107
+frontend/src/views/defectmgmt/create.vue
+  s_7e0de271944073::t_0ebe028ca7709b 290-298
+  s_7e0de271944073::t_795f61588d0f7d 306-307
+frontend/src/views/exec/manual/index.vue
+  s_7e0de271944073::t_8fe4399198c60c 480
+frontend/src/views/dashboard/components/MyTodo.vue
+  s_2a3fdba69f5ff6::t_ebe1b8e2cf90a3 118-124,126-128
+backend/apps/exec/views/case_exec.py
+  s_7e0de271944073::t_26853f6b9c7d01 2,10-12,18-19,41-42,47-48,171-174,176-179,184,186-189,203-209,211-219,221
+frontend/src/api/execTask.js
+  s_7e0de271944073::t_18ec50fe082253 111-112
+  s_7e0de271944073::t_029e704be47615 110,113-115
+  s_2a3fdba69f5ff6::t_366cc703d69a42 93-101,104
+frontend/src/views/exec/manual/detail.vue
+  s_7e0de271944073::t_001e96cded86ca 204-206
+  s_2a3fdba69f5ff6::t_be386d6bb2de15 62-71
+  s_7e0de271944073::t_08bb2cc9666745 215,218
+  s_7e0de271944073::t_fa5cf4d6645526 1073-1074
+  s_7e0de271944073::t_0fef2a2a6dd4d9 713-715,717,719-725,729-731
+  s_7e0de271944073::t_0f529a239eaa85 1062-1067
+  s_7e0de271944073::t_9c568147ee4e21 25
+  s_7e0de271944073::t_e8051fe96e1ff5 707,709-712,716,726-728,732-733
+  s_7e0de271944073::t_4e526e60334ec2 1053,1055-1057
+backend/apps/exec/services/export_service.py
+  s_7e0de271944073::t_af401180eee701 97-102,104-107,109-114,117-123,125,131,133,277,283
+  s_7e0de271944073::t_922e54c5ba78a0 69-70,278-282,285-290
+  s_7e0de271944073::t_6e30afe92d70cf 103,108,115-116,124,126-130,132,134-135
+backend/apps/exec/urls.py
+  s_7e0de271944073::t_d26601bd279a87 36-38
+backend/apps/dashboard/services/emitter.py
+  s_7e0de271944073::t_ea020a3407152a 16
+frontend/src/views/exec/composables/useRichText.js
+  s_2a3fdba69f5ff6::t_cbfa7a1f53a199 26-27
+backend/apps/exec/views/__init__.py
+  s_7e0de271944073::t_6b0ef641ca8dc3 41
+backend/apps/exec/migrations/0006_remove_problem_fields_add_defect_link.py
+  s_7e0de271944073::t_b78c26f2a486fa 1-36
+backend/apps/exec/models.py
+  s_7e0de271944073::t_167b11ffb8f074 23-24
+  s_7e0de271944073::t_beb567b9d25610 208
+backend/apps/exec/services/case_exec.py
+  s_7e0de271944073::t_36e3f4d4be909a 4-5,67,179,387-388,390-393,395,397-442
+backend/apps/exec/views/common.py
+  s_2a3fdba69f5ff6::t_00bd4e4d15e1f2 64-70
+  s_2a3fdba69f5ff6::t_9ed9c04af0659c 7-8,16-17
+backend/apps/exec/services/task_detail.py
+  s_7e0de271944073::t_59d1a608bb5597 216,220
+  s_7e0de271944073::t_bcda27d451671b 116-119,154,156
+  s_7e0de271944073::t_e79026c56fcf95 12,15
+  s_7e0de271944073::t_be58d002c044e5 82
+  s_7e0de271944073::t_045a1ba0552dfc 217-218,231-236
+  s_7e0de271944073::t_2e73847f7d345c 70-81,83-84
+backend/apps/exec/serializers.py
+  s_7e0de271944073::t_7d99e9e3259d73 361-362
+  s_7e0de271944073::t_7329b8f2e22edf 390,393-394
+  s_7e0de271944073::t_70095514addf58 257
+  s_7e0de271944073::t_544752e5fbc3b2 391,395,411,419-420,422-427,430-434,436,438
+  s_7e0de271944073::t_8e93867956a39e 392,396-410,412-418,421,428-429,435,437,439-445
+  s_7e0de271944073::t_54913f78a0567e 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f142befac930df4fcfa6c90b2ee6093952409478",
+  "prompts": {},
+  "sessions": {
+    "s_2a3fdba69f5ff6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e5d8023-06d5-4f78-bc4f-43702d6cd0e5",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    },
+    "s_7e0de271944073": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d3d672b-03ea-4aeb-bdaa-245f59a03b44",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}
