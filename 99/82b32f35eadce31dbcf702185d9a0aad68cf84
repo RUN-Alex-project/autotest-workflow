@@ -1,0 +1,25 @@
+execution-agent/agent_service/automation/runner.py
+  s_4cd941aef9808e::t_998caa6eb6ddc3 432-433
+  s_4cd941aef9808e::t_ca6d0f71874c59 294-296,304,310,316-318
+execution-agent/tests/test_automation_runner.py
+  s_4cd941aef9808e::t_57016c84146480 70-112
+execution-agent/.env.example
+  s_4cd941aef9808e::t_da31fb56d25d91 65-67
+  s_4cd941aef9808e::t_15e9d3617a18bc 13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9982b32f35eadce31dbcf702185d9a0aad68cf84",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
