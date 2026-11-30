@@ -1,0 +1,33 @@
+frontend/src/components/AppSwitcher.vue
+  s_7e0de271944073::t_8d0dd90f1295bf 42-46
+  s_7e0de271944073::t_c3c68f9a6d23c7 99-107
+frontend/src/views/exec/manual/index.vue
+  s_7e0de271944073::t_0dbe43dccee600 556,641
+frontend/src/layouts/MainLayout.vue
+  s_7e0de271944073::t_a6364ec35ca165 404-462,1011,1030,1046
+  s_7e0de271944073::t_034908382b698a 1060,1062,1066,1069-1070,1073,1084,1161-1162
+  s_7e0de271944073::t_06fe605e093115 979,983,989,992,995-998,1003,1006,1009-1010,1020-1025,1028-1029,1034-1035,1039,1042-1045
+frontend/src/views/exec/manual/detail.vue
+  s_7e0de271944073::t_d76ddc2a6380f7 1028,1111
+frontend/src/views/exec/styles/list.css
+  s_7e0de271944073::t_6ac1a186bcd00a 334-335,361-367,370-382
+  s_7e0de271944073::t_041c33f667ebb5 357-360,368-369
+  s_7e0de271944073::t_5207718bea0900 336-343
+  s_7e0de271944073::t_0fcab17e66a440 344-356
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ca09cdaaf414bbda48016f84fa55255297a2043a",
+  "prompts": {},
+  "sessions": {
+    "s_7e0de271944073": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d3d672b-03ea-4aeb-bdaa-245f59a03b44",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}
