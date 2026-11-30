@@ -1,0 +1,19 @@
+README.md
+  s_b2494ce60884b5::t_0ce11e7f362334 6,9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "59c00235db9e6b7aee2c290e69b474b1a8a2f550",
+  "prompts": {},
+  "sessions": {
+    "s_b2494ce60884b5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9e84e670-b8c6-4b85-973a-4d616c406fe1",
+        "model": "unknown"
+      },
+      "human_author": "LiuyR-u <384388650@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_59dc50c5bf4457::t_6e5b337c19903b 22-25
+apps/cv610_ev_board/references/companion_terminal/testkit/screen_test.c
+  s_59dc50c5bf4457::t_c279918c3f51bf 516,519
+  s_59dc50c5bf4457::t_0ba42a00f6f883 514
+apps/cv610_ev_board/references/companion_terminal/docs/养成系统设计.md
+  s_59dc50c5bf4457::t_6e5b337c19903b 83,85-86
+apps/cv610_ev_board/references/companion_terminal/source/interaction/screen.c
+  s_59dc50c5bf4457::t_c279918c3f51bf 3442-3443,3494,3497-3500
+  s_59dc50c5bf4457::t_23bb399c63f725 3491,3493
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_59dc50c5bf4457::t_6e5b337c19903b 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ac95f4d10ae1f6fb47f277aef3708b5e0e4c7f06",
+  "prompts": {},
+  "sessions": {
+    "s_59dc50c5bf4457": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e2f9-2b9c-75c3-b1cf-45f5dac6bb1a",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

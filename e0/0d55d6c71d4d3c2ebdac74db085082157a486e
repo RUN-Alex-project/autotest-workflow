@@ -1,0 +1,32 @@
+infra/inventory.json
+  s_11977d0d2829a3::t_66cc3997becd72 501
+  s_11977d0d2829a3::t_a363de0ed8690d 467
+products.json
+  s_11977d0d2829a3::t_2e8f11fad3e791 5,221,288,327,383,448,484,521,594,616
+infra/plan/ohplan/derive/jobs_ops.py
+  s_11977d0d2829a3::t_0ee762ed042dff 37
+jenkinsfiles/git-rebuild-verify.Jenkinsfile
+  s_11977d0d2829a3::t_69349fd94af1c6 58
+tools/legacy-name-sweep.sh
+  s_11977d0d2829a3::t_35860cf4625c38 44
+tools/deploy-rental.sh
+  s_11977d0d2829a3::t_a4675154cee7fc 27
+infra/plan/out/seed.json
+  s_11977d0d2829a3::t_b2b851e4cd7d74 693,816,939,1038,1069,1192,1291,1322,1445,1568,1667,1693,2040,2071,2517,2614,2711,2780,2815,2912,2981,3016,3113,3210,3376,3411,3708,3736,3874,3940,3968,4144,4167,4416,4444,4662,4748,4902,4992,5860
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e00d55d6c71d4d3c2ebdac74db085082157a486e",
+  "prompts": {},
+  "sessions": {
+    "s_11977d0d2829a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "07d887fc-3988-4706-9852-db654cc2da1b",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

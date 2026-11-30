@@ -1,0 +1,92 @@
+backend/src/main/java/com/xts/platform/XtsPlatformApplication.java
+  h_bd526ed2f1915d 6,9
+backend/src/main/java/com/xts/platform/config/DataInitializer.java
+  h_bd526ed2f1915d 35,55-56
+backend/src/main/java/com/xts/platform/module/auth/AuthController.java
+  h_bd526ed2f1915d 5,14,25-30,33-34
+backend/src/main/java/com/xts/platform/module/file/FileController.java
+  h_bd526ed2f1915d 28,61
+backend/src/main/java/com/xts/platform/module/file/FileService.java
+  h_bd526ed2f1915d 79
+backend/src/main/java/com/xts/platform/module/result/ResultController.java
+  h_bd526ed2f1915d 53,174-176,178-180,182
+backend/src/main/java/com/xts/platform/module/sys/SysController.java
+  h_bd526ed2f1915d 20-24
+backend/src/main/java/com/xts/platform/module/sys/SysService.java
+  h_bd526ed2f1915d 19-23
+backend/src/main/java/com/xts/platform/module/sys/mapper/SysRoleMapper.java
+  h_bd526ed2f1915d 7-8
+backend/src/main/java/com/xts/platform/module/sys/mapper/SysUserMapper.java
+  h_bd526ed2f1915d 9-10
+backend/src/main/java/com/xts/platform/security/AppUserDetailsService.java
+  h_bd526ed2f1915d 14-18
+backend/src/main/java/com/xts/platform/security/JwtAuthFilter.java
+  h_bd526ed2f1915d 16-17,19
+backend/src/main/java/com/xts/platform/security/JwtService.java
+  h_bd526ed2f1915d 4-6,8,11,15,19,23,27-31
+backend/src/main/java/com/xts/platform/security/PortalAuthFilter.java
+  h_bd526ed2f1915d 1-52
+backend/src/main/java/com/xts/platform/security/SameOriginFilter.java
+  h_bd526ed2f1915d 1-88
+backend/src/main/java/com/xts/platform/security/SecurityConfig.java
+  h_bd526ed2f1915d 17-18,20-23,28-58
+backend/src/main/java/com/xts/platform/security/WorkerAuthFilter.java
+  h_bd526ed2f1915d 38-39
+backend/src/main/resources/application-dev.yml
+  h_bd526ed2f1915d 1-7,9-10,12-14,16-20,23,27-28,32-36,40,48-49
+backend/src/main/resources/application-prod.yml
+  h_bd526ed2f1915d 1-66
+backend/src/main/resources/application-test.yml
+  h_bd526ed2f1915d 3-5,33,41-42,54,58
+backend/src/main/resources/schema.sql
+  h_bd526ed2f1915d 5
+backend/src/test/java/com/xts/platform/module/file/FileControllerSecurityTest.java
+  h_bd526ed2f1915d 1-70
+backend/src/test/java/com/xts/platform/module/file/FileServiceTest.java
+  h_bd526ed2f1915d 1-62
+backend/src/test/java/com/xts/platform/security/SecurityIntegrationTest.java
+  h_bd526ed2f1915d 1-203
+frontend/src/api/api.ts
+  h_bd526ed2f1915d 17,24,31,34,37,40,43,48,53,59,62,65,68,73,78,85,88,91,94,97,100,103,110,113,116,119,122,125,128,131,138,141,144,147,150,153,160,165,170,177,180,183,186,189,192,200,203,208,211,214,217,220,225,232,235,238,241,248,255,258,261,264,267,270,273,276,279,282,285,292,295,298,301,304,307
+frontend/src/api/request.ts
+  h_bd526ed2f1915d 5,23-27,36
+frontend/src/layout/MainLayout.vue
+  h_bd526ed2f1915d 24-28,42,49,75-77
+frontend/src/router/index.ts
+  h_bd526ed2f1915d 23,30,32-37,39-43
+frontend/src/stores/auth.ts
+  h_bd526ed2f1915d 2,6-10,13-14,17-29
+frontend/src/views/BoardsView.vue
+  h_bd526ed2f1915d 21,50-52
+frontend/src/views/DictsView.vue
+  h_bd526ed2f1915d 16,33,69,81
+frontend/src/views/FilesView.vue
+  h_bd526ed2f1915d 5
+frontend/src/views/LoginView.vue
+  h_bd526ed2f1915d 1,27-28
+frontend/src/views/PackagesView.vue
+  h_bd526ed2f1915d 15,35-36
+frontend/src/views/ResultsView.vue
+  h_bd526ed2f1915d 79
+frontend/src/views/RunDetailView.vue
+  h_bd526ed2f1915d 14
+frontend/src/views/SuitesView.vue
+  h_bd526ed2f1915d 15-16,36-37,88-89,103
+frontend/src/views/TasksView.vue
+  h_bd526ed2f1915d 10,39
+frontend/src/views/VersionSetsView.vue
+  h_bd526ed2f1915d 17,40,90
+worker/src/main/resources/application-prod.yml
+  h_bd526ed2f1915d 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "374da4395f08a4458f579b042eb5be5dbf89e96a",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}
