@@ -1,0 +1,14 @@
+samples/handgesture_detect_sample/source/src/handgesture_detect_sample.c
+  h_0728602415e71b 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b7c2246c1ef95c148425a4db8a46062a39ad93ed",
+  "prompts": {},
+  "humans": {
+    "h_0728602415e71b": {
+      "author": "xxlll12 <xxlll12@noreply.gitcode.com>"
+    }
+  }
+}

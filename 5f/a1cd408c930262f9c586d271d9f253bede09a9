@@ -1,0 +1,18 @@
+backend/apps/ai_gateway/migrations/0001_initial.py
+  h_311f51b3006ded 1-52
+backend/apps/ai_gateway/urls.py
+  h_311f51b3006ded 1-13
+frontend/src/api/ai.js
+  h_311f51b3006ded 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5fa1cd408c930262f9c586d271d9f253bede09a9",
+  "prompts": {},
+  "humans": {
+    "h_311f51b3006ded": {
+      "author": "Yugil_job <changqi4@h-partners.com>"
+    }
+  }
+}
