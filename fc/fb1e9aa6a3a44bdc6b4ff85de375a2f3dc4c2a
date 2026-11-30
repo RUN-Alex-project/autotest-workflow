@@ -1,0 +1,33 @@
+applications_screen_saver/entry/src/main/ets/pages/ScreenSaver.ets
+  s_73fffda855ff3d::t_c19af247315371 55-56,58-59
+  s_73fffda855ff3d::t_380e9273b09d55 57
+  s_73fffda855ff3d::t_5f1aa1bca9dc5c 18
+  s_73fffda855ff3d::t_15f0b2d08f68ca 150-151,153-155,157-165,167-171,177,179-181,183-189,191-201
+  s_73fffda855ff3d::t_26d4a2e920c024 152,166,172-176,178
+  s_73fffda855ff3d::t_1a6f802232605e 95-96
+applications_screen_saver/README.md
+  s_73fffda855ff3d::t_8d5bf6705f53e1 144-145
+  s_73fffda855ff3d::t_2ca0f998322fe7 51
+  s_73fffda855ff3d::t_03f9cb57d9a990 132-136,139-140
+  s_73fffda855ff3d::t_6cf138dbe34578 16,18-19,141
+  s_73fffda855ff3d::t_981aaf35bece7a 33-34
+  s_73fffda855ff3d::t_b2fecba20a6f01 23-26,28-30,32,35,39
+  s_73fffda855ff3d::t_143a3f400d7372 17
+  s_73fffda855ff3d::t_b57c53a0ec4d01 27,31,36-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fcfb1e9aa6a3a44bdc6b4ff85de375a2f3dc4c2a",
+  "prompts": {},
+  "sessions": {
+    "s_73fffda855ff3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc9a3195-70e7-422d-96e7-f9102c62a629",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "xiao-huiyu <xiaohuiyu1@h-partners.com>"
+    }
+  }
+}

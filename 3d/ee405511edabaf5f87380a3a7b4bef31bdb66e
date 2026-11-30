@@ -1,0 +1,14 @@
+references/cloud_agent/README.md
+  h_58b9fa46154106 121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3dee405511edabaf5f87380a3a7b4bef31bdb66e",
+  "prompts": {},
+  "humans": {
+    "h_58b9fa46154106": {
+      "author": "LebronJay <zhuxianzhou1@h-partners.com>"
+    }
+  }
+}

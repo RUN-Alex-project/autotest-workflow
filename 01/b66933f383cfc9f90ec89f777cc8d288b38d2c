@@ -1,0 +1,23 @@
+scripts/deploy.sh
+  s_9581fdad0f55d7::t_d6b3fa7e172615 130-143
+scripts/deploy.conf
+  s_9581fdad0f55d7::t_2567e13f7e5227 14
+  s_9581fdad0f55d7::t_11af69b169b38c 18
+  s_9581fdad0f55d7::t_0ff3e228be5355 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "01b66933f383cfc9f90ec89f777cc8d288b38d2c",
+  "prompts": {},
+  "sessions": {
+    "s_9581fdad0f55d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f34b2c4-0428-4c5d-96fd-3d0a455c3800",
+        "model": "unknown"
+      },
+      "human_author": "xuexiaojun <xuexiaojun@baode.com>"
+    }
+  }
+}
