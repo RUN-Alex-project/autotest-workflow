@@ -1,0 +1,76 @@
+.gitignore
+  h_bd526ed2f1915d 15-16
+infra/gen-from-inventory.py
+  h_bd526ed2f1915d 5,22,28-32,76,90,98-99,206,251-253,556-558,560,563
+infra/inventory.json
+  h_bd526ed2f1915d 4-5,141,299-312
+infra/inventory.test.json
+  h_bd526ed2f1915d 1-613
+infra/plan/ohplan/rules/inventory.py
+  h_bd526ed2f1915d 34
+infra/plan/schema/inventory.schema.json
+  h_bd526ed2f1915d 139-140
+infra/plan/tests/test_cienv_parity.py
+  h_bd526ed2f1915d 22,170-201,215-216,296-302
+infra/portal/portal-nginx.conf
+  h_bd526ed2f1915d 615-677
+infra/portal/web/portal.html
+  h_bd526ed2f1915d 303-304,311,992,1014,1851
+infra/roles/13-portal.sh
+  h_bd526ed2f1915d 39-62,103-105,608-611,639-644,662-670,1077-1085
+infra/roles/29-xts-platform.sh
+  h_bd526ed2f1915d 1-128
+infra/roles/30-storage.sh
+  h_bd526ed2f1915d 54-62,64-76,78,81-83,85,115,123-127
+infra/vm/clone-vm.sh
+  h_bd526ed2f1915d 28-33,90
+infra/xts-platform/backend.env.example
+  h_bd526ed2f1915d 1-20
+infra/xts-platform/frontend-nginx.conf
+  h_bd526ed2f1915d 1-58
+infra/xts-platform/idle-check.sh
+  h_bd526ed2f1915d 1-62
+infra/xts-platform/oh-xts-platform-backend.service
+  h_bd526ed2f1915d 1-29
+infra/xts-platform/oh-xts-platform-worker.service
+  h_bd526ed2f1915d 1-30
+infra/xts-platform/worker.env.example
+  h_bd526ed2f1915d 1-9
+tools/apply-router-hosts.sh
+  h_bd526ed2f1915d 20-25,29
+tools/deploy-xts-platform.sh
+  h_bd526ed2f1915d 1-275
+tools/deploy.sh
+  h_bd526ed2f1915d 4-6
+tools/deploy/deploy.py
+  h_bd526ed2f1915d 53,124-170,514-519,524,528-534,539,547-548,551,555-557,560,568,590-594,598-599,607-618,621-631,1066,1084,1116,1397,1662,1665,1674,1677-1678,2122,2166,2205,2227-2231
+tools/deploy/drift.py
+  h_bd526ed2f1915d 424
+tools/deploy/guards.py
+  h_bd526ed2f1915d 269-273
+tools/deploy/targets.d/controller__portal.json
+  h_bd526ed2f1915d 12
+tools/deploy/targets.d/controller__xts-platform-release.json
+  h_bd526ed2f1915d 1-20
+tools/deploy/targets.d/controller__xts-platform-system.json
+  h_bd526ed2f1915d 1-19
+tools/lib/deploy-guard.sh
+  h_bd526ed2f1915d 214-233,235-239,482-485
+tools/test_deploy_cli.py
+  h_bd526ed2f1915d 80,186,241-245,324,328,675-677,681,832-916,2236-2242
+tools/test_deploy_drift.py
+  h_bd526ed2f1915d 88-89
+tools/test_portal_login_redirect.py
+  h_bd526ed2f1915d 235-237,290-320,480-481
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3b2ffdf79fda0ffa91e75f8d3a91502dd0e413c0",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}
