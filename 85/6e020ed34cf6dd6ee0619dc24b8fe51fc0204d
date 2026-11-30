@@ -1,0 +1,24 @@
+frontend/src/views/envmgmt/board/detail.vue
+  s_4cd941aef9808e::t_2ce2b963fe095c 978-1031
+  s_4cd941aef9808e::t_afd64221fe8d37 17,1621
+  s_4cd941aef9808e::t_408549a604ff10 1622-1630
+  s_4cd941aef9808e::t_eed67d36e034c1 886-919
+backend/apps/env_mgmt/tests_board_ip.py
+  s_4cd941aef9808e::t_3c7d7f2932f3fe 109-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "856e020ed34cf6dd6ee0619dc24b8fe51fc0204d",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
