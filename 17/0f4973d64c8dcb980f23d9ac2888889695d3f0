@@ -1,0 +1,26 @@
+frontend/src/views/requirement/VersionReqTree.vue
+  s_98e11af1f09538::t_ed17fc11108c62 118,136,153
+  s_98e11af1f09538::t_925c5d3a9848a6 1-19,24,43-85,97-109,113-116,119-127,131-134,137-146,150-151,154-161
+  s_98e11af1f09538::t_a67d9c691a5615 86-96,110-112,128-130,147-149
+  s_98e11af1f09538::t_28bd6404845aaf 20-23,25-42
+  s_98e11af1f09538::t_09082d22111a4c 117,135,152
+frontend/src/views/requirement/AddToVersionDialog.vue
+  s_98e11af1f09538::t_0fbd9b7a5c9ab1 70-71,76,78
+  s_98e11af1f09538::t_0764ae10a0b115 1-69,72-75,77,79-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "170f4973d64c8dcb980f23d9ac2888889695d3f0",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}

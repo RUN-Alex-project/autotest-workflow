@@ -1,0 +1,16 @@
+docs/tv-settings-device-name/README.md
+  h_4d0c8af8275828 1-91
+payload/README.md
+  h_4d0c8af8275828 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f37d026b51c80c5cadd03dd6eb64d2a227f5ff30",
+  "prompts": {},
+  "humans": {
+    "h_4d0c8af8275828": {
+      "author": "wangxing <wangxing278@h-partners.com>"
+    }
+  }
+}
