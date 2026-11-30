@@ -1,0 +1,19 @@
+hello.txt
+  s_13fc1ae511c0f2::t_d8f360d94b15bb 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a4ad1f7def4ce82e33aaab3244fea75196bbbcf1",
+  "prompts": {},
+  "sessions": {
+    "s_13fc1ae511c0f2": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1795761382919076300",
+        "model": "unknown"
+      },
+      "human_author": "guan-xinmeng11 <guanxinmeng1@h-partners.com>"
+    }
+  }
+}

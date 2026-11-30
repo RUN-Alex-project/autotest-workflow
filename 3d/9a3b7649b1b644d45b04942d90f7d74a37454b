@@ -1,0 +1,18 @@
+common/hal/display/common/src/display_cache_registry.inc
+  h_a4b61d61faf553 127,168
+common/hal/display/common/src/display_gfx.c
+  h_a4b61d61faf553 183,190,198,214,352,443,560,584
+common/hal/display/common/src/display_gralloc.c
+  h_a4b61d61faf553 446,452
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3d9a3b7649b1b644d45b04942d90f7d74a37454b",
+  "prompts": {},
+  "humans": {
+    "h_a4b61d61faf553": {
+      "author": "lihu54 <lihu54@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+backend/config/urls.py
+  s_98e11af1f09538::t_1c373295fe740d 44-45
+backend/apps/requirement_mgmt/tests/test_import_api.py
+  s_98e11af1f09538::t_47bf039b1c976b 1-64,78-204
+  s_98e11af1f09538::t_cd7a7f0e6bd94d 65-77
+backend/apps/requirement_mgmt/views.py
+  s_98e11af1f09538::t_31aaec79a4c1ed 1-20,26-67
+  s_98e11af1f09538::t_7bc84b74b0a1a5 21-25
+backend/apps/requirement_mgmt/services/importer.py
+  s_98e11af1f09538::t_263cb6c3c751d4 498
+  s_98e11af1f09538::t_883061412b9207 467
+  s_98e11af1f09538::t_38af07690049fc 22,25
+  s_98e11af1f09538::t_bc3ac1f1a74b58 448-450,453,458-459,472-474
+  s_98e11af1f09538::t_f74b0e9a80b5c2 307-431,438-440,443-447,451-452,454-457,460-466,468-471,475-497,499-525,533-538
+  s_98e11af1f09538::t_4f4538731e6aae 526-532
+  s_98e11af1f09538::t_c8f37e6ac2535e 432-437,441-442
+backend/apps/requirement_mgmt/urls.py
+  s_98e11af1f09538::t_ceb744796edd63 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fdc8935baf99bdf0147ba8f04b7047ddfd6b014e",
+  "prompts": {},
+  "sessions": {
+    "s_98e11af1f09538": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97f42c0a-2d6d-428e-9113-6ff3e84de215",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "kanglinfeng <kanglinfeng@huawei.com>"
+    }
+  }
+}

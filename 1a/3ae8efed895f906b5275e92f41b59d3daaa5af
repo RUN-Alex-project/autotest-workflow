@@ -1,0 +1,361 @@
+frontend/src/views/dashboard/components/ProjectSelector.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 10-13,35-44,51-89,106-153,158-159,162-169,175-190,202-204,210-214,224-226,230-231,238-239,242-249,276-278,280-285,287-323,328-329
+backend/apps/requirement_mgmt/models.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-107
+backend/apps/defect_mgmt/views.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-670
+backend/config/settings/base.py
+  s_2a3fdba69f5ff6::t_35f99123341097 46-49,86-87,90-91,292-299,319-323
+execution-agent/agent_service/automation/judge.py
+  s_2a3fdba69f5ff6::t_35f99123341097 16,212-275,278,307-310
+execution-agent/README.md
+  s_2a3fdba69f5ff6::t_35f99123341097 184,224-226,230-257
+frontend/src/views/requirement/ReqTreeNode.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-151
+frontend/src/views/exec/auto/index.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 22,128-130,134,412,559-563,589-592
+backend/apps/requirement_mgmt/services/importer.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-553
+frontend/src/api/report.js
+  s_2a3fdba69f5ff6::t_35f99123341097 9-15
+backend/apps/defect_mgmt/migrations/0004_defectissue_next_handler.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-27
+frontend/src/views/defectmgmt/create.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-489
+backend/apps/requirement_mgmt/urls.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-38
+backend/apps/automation/serializers.py
+  s_2a3fdba69f5ff6::t_35f99123341097 14,66-67,217,235-263
+backend/apps/report/serializers.py
+  s_2a3fdba69f5ff6::t_35f99123341097 20-27,36-38,42-43,53-54,62-69,80,85-86,92-98
+backend/requirements.txt
+  s_2a3fdba69f5ff6::t_35f99123341097 12-13
+backend/apps/defect_mgmt/migrations/0011_defectexternallink_is_auto.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-18
+frontend/src/api/request.js
+  s_2a3fdba69f5ff6::t_35f99123341097 53-64
+frontend/src/views/exec/auto/runs.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 21,388
+backend/apps/defect_mgmt/migrations/0006_alter_defectstatuslog_action.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-18
+frontend/src/api/dashboard.js
+  s_2a3fdba69f5ff6::t_35f99123341097 24-30
+backend/apps/requirement_mgmt/tests/test_models.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-40
+backend/apps/defect_mgmt/services/notifications.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-83
+frontend/src/views/requirement/ReqTree.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-398
+frontend/src/utils/index.js
+  s_2a3fdba69f5ff6::t_35f99123341097 27,29-30
+frontend/src/views/defectmgmt/list.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-319
+frontend/src/views/defectmgmt/detail.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-1274
+frontend/src/views/defectmgmt/safeHtml.js
+  s_2a3fdba69f5ff6::t_35f99123341097 1-26
+backend/apps/defect_mgmt/migrations/0001_initial.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-314
+backend/apps/requirement_mgmt/tests/test_permissions.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-46
+backend/apps/projects/constants.py
+  s_2a3fdba69f5ff6::t_35f99123341097 22-29
+frontend/src/views/report/ReportDownload.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 15,56,109-122,130-139,163,165-169,171-175,213-229
+backend/apps/automation/services/task_create.py
+  s_2a3fdba69f5ff6::t_35f99123341097 17-19,216-226,234,251,317,334,339-340,347-377,396-400,424-425,443-446
+frontend/src/views/requirement/requirement.css
+  s_2a3fdba69f5ff6::t_35f99123341097 1-1236
+backend/apps/dashboard/services/activity.py
+  s_2a3fdba69f5ff6::t_35f99123341097 13,49-51,142-146
+backend/apps/project_hub/models.py
+  s_2a3fdba69f5ff6::t_35f99123341097 216-219,236-244
+backend/apps/defect_mgmt/migrations/0005_alter_defectissue_current_status.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-37
+execution-agent/agent_service/automation/test_judge.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-151
+backend/apps/defect_mgmt/tasks.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-30
+frontend/src/views/defectmgmt/components/DefectAttachments.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-204
+backend/apps/defect_mgmt/services/workflow.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-1220
+.env.example
+  s_2a3fdba69f5ff6::t_35f99123341097 1-39
+frontend/src/views/exec/auto/components/AutoTabs.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-41
+frontend/src/api/automation.js
+  s_2a3fdba69f5ff6::t_35f99123341097 99-110
+frontend/src/api/execTask.js
+  s_2a3fdba69f5ff6::t_35f99123341097 86
+backend/apps/projects/permissions.py
+  s_2a3fdba69f5ff6::t_35f99123341097 108-123
+frontend/src/views/requirement/ReqDetail.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 3-15,17-84,87-88,91-96,99-100,103-116,120-126,130-141,144-152,155,157-161,163,165-169,173-181,183-184,188-200,203-219,223-227,229
+frontend/src/views/exec/auto/result.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 364
+frontend/src/views/project-config/index.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 5,7,11,13-14,26-28,35-48,85-89,97-104,124-175,226-228,234-237,271,384-471,564-571
+frontend/src/views/report/ReportGenerate.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 7,11-12,17-22,24-26,30-32,37-38,43-51,53,55-56,59-64,70-87,89-102,104,106-121,124-132,135-173,178-190,194,197,200-202,204-205,212-220,224-226,238,243-247,256-262,265-272,281-282,292-300,304-305,309-330,338,340,348,351,355,357-395,408,416,423,425-453,477-546,548,554-680
+backend/apps/automation/views/run_configs.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1,3-5,13-14,16,19-20,25-26,31,35,37,39,43-44,49,52-53,55-56,59-65,68-69,74-84
+backend/apps/defect_mgmt/services/query.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-749
+backend/apps/requirement_mgmt/services/template.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-145
+backend/apps/defect_mgmt/admin.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-80
+frontend/src/views/defectmgmt/components/CategoryDialog.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-154
+backend/apps/requirement_mgmt/services/version_service.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-206
+backend/apps/requirement_mgmt/constants.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-40
+backend/apps/project_hub/migrations/0002_release_version_name_not_empty.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-31
+frontend/src/views/dashboard/styles/cards.css
+  s_2a3fdba69f5ff6::t_35f99123341097 92-97,106,109,111-115,118-192,202,223-234
+backend/config/settings/dev.py
+  s_2a3fdba69f5ff6::t_35f99123341097 5,20-25
+frontend/src/views/exec/components/CreateTaskDialog.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 335-344
+backend/apps/report/urls.py
+  s_2a3fdba69f5ff6::t_35f99123341097 11
+frontend/src/views/exec/styles/list.css
+  s_2a3fdba69f5ff6::t_35f99123341097 134-135,139-144,151
+frontend/src/views/defectmgmt/components/ExternalLinks.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-262
+backend/apps/automation/README.md
+  s_2a3fdba69f5ff6::t_35f99123341097 36-41,47,50,59,64,71-73,75-87,96,111,118-119,141,152,160,162-166,210-211,217-220,312-314,320-325,384-386,390,394-449,458,461
+backend/apps/automation/services/scope.py
+  s_2a3fdba69f5ff6::t_35f99123341097 39
+backend/apps/report/services/pdf_renderer.py
+  s_2a3fdba69f5ff6::t_35f99123341097 19,26,54-94,97-99,101-110,112-122,126-133,136-137,143-144,189-471,496-502,511,515,517-518,520-564,566-571,574-596,598-602,604,606-614,616-621,623-632,635,637-647,649-654,656-692
+frontend/src/layouts/MainLayout.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 46,50,59,111,262-268,327-333,337-349,630-634,704,1097-1103
+backend/apps/testcase_mgmt/services/tree_service.py
+  s_2a3fdba69f5ff6::t_35f99123341097 8-12,14,23-32,34-47,51,56-59,62-63,68-76,79,82,86-101,106,114-118,122-123,129-130,132-133,135,157-163,239-245,272-274
+backend/apps/automation/urls.py
+  s_2a3fdba69f5ff6::t_35f99123341097 18-21,38-40
+backend/apps/dashboard/urls.py
+  s_2a3fdba69f5ff6::t_35f99123341097 14-15
+backend/apps/defect_mgmt/permissions.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-245
+backend/apps/defect_mgmt/migrations/0009_defectexternallink.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-52
+frontend/src/views/report/report.css
+  s_2a3fdba69f5ff6::t_35f99123341097 38-39,112-146,188-196
+frontend/src/views/exec/styles/dialog.css
+  s_2a3fdba69f5ff6::t_35f99123341097 18,132,144-146,148-149,177-187,191-194,196-197,207-208,233-257,259,271-272,465
+backend/apps/automation/migrations/0008_autorun_judge_config_autorun_python_path_and_more.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-79
+backend/apps/requirement_mgmt/tests/test_version_api.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-424
+.gitignore
+  s_2a3fdba69f5ff6::t_35f99123341097 60-66,128-129,138-140
+frontend/src/router/index.js
+  s_2a3fdba69f5ff6::t_35f99123341097 31-38,52-97,183-207
+frontend/src/views/exec/auto/detail.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 48-65,327-329,392,499-518,521
+frontend/src/views/project-hub/ProjectManage.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 473-484
+frontend/src/views/dashboard/components/TeamAchievement.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-113
+backend/apps/automation/services/run_config.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1,3-9,11,13,16-19,22-24,27-29,32-33,35-40,42-78,82-114,116-131
+frontend/src/api/requirement.js
+  s_2a3fdba69f5ff6::t_35f99123341097 1-73
+backend/apps/dashboard/services/metrics.py
+  s_2a3fdba69f5ff6::t_35f99123341097 47-48,50-52,59,61-65,94-97,106,216-264,270-271,275,279-280
+frontend/src/views/exec/auto/task-form.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 3-23,25-26,31,35-36,38-39,42-46,48-54,61,64,80-81,85,94,106-109,150,174-175,178-197,257-260,280,304-357,410-414,450-451,458,468,472-488,501,505,507,510,513-516,524-540,542-548,550-561,563-568,570,572,575-853,858-861,865
+backend/apps/defect_mgmt/services/attachments.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-180
+backend/apps/defect_mgmt/tests/test_workflow.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-1304
+backend/apps/defect_mgmt/migrations/0012_backfill_auto_case_links.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-46
+frontend/src/views/exec/manual/index.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 29-38,602,604
+backend/apps/automation/models.py
+  s_2a3fdba69f5ff6::t_35f99123341097 10-59,96-100,184-193
+backend/apps/report/migrations/0002_report_test_result_report_test_summary.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-23
+frontend/src/api/defects.js
+  s_2a3fdba69f5ff6::t_35f99123341097 1-132
+backend/apps/report/models.py
+  s_2a3fdba69f5ff6::t_35f99123341097 43-49
+backend/apps/project_hub/io_views.py
+  s_2a3fdba69f5ff6::t_35f99123341097 538-542,545-546
+backend/apps/requirement_mgmt/tests/test_import_api.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-238
+frontend/src/views/defectmgmt/components/DefectRichEditor.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-123
+backend/apps/defect_mgmt/migrations/0010_defectissue_version_name.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-18
+backend/apps/defect_mgmt/services/issue_no.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-41
+backend/apps/requirement_mgmt/tests/test_importer.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1,3-6,9,11-12,14,16-18,21-22,25,27,34-205
+backend/apps/report/constants.py
+  s_2a3fdba69f5ff6::t_35f99123341097 14-17
+backend/apps/report/services/collector.py
+  s_2a3fdba69f5ff6::t_35f99123341097 277-281,283-294,296-297,299,301,305-315,317-318,321-322,324-327,329,415-420,431-463,465-542
+frontend/src/views/exec/styles/base.css
+  s_2a3fdba69f5ff6::t_35f99123341097 36-37,46-51,156,238,243,254,269
+backend/apps/dashboard/views.py
+  s_2a3fdba69f5ff6::t_35f99123341097 24,133-152
+backend/apps/defect_mgmt/models.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-468
+frontend/src/views/defectmgmt/components/ProjectTreeNode.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-99
+README.md
+  s_2a3fdba69f5ff6::t_35f99123341097 33-34,150-206
+backend/apps/exec/views/case_exec.py
+  s_2a3fdba69f5ff6::t_35f99123341097 40-41,43,126-135,137-157
+backend/apps/requirement_mgmt/permissions.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-39
+backend/apps/requirement_mgmt/tests/test_query_api.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-247
+frontend/src/views/requirement/VersionReqTree.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-161
+backend/apps/defect_mgmt/serializers.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-196
+backend/apps/requirement_mgmt/services/tree.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-263
+frontend/src/views/requirement/AddToVersionDialog.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-170
+frontend/src/views/defectmgmt/components/NotificationDialog.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-123
+backend/apps/defect_mgmt/management/commands/archive_defects.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-29
+backend/apps/defect_mgmt/migrations/0008_remove_wait_dev_assign.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-115
+frontend/src/views/dashboard/styles/achievement.css
+  s_2a3fdba69f5ff6::t_35f99123341097 1-132
+frontend/src/views/defectmgmt/components/ProjectTree.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-291
+frontend/src/views/defectmgmt/defect.css
+  s_2a3fdba69f5ff6::t_35f99123341097 1-511
+frontend/src/views/requirement/ReqEmpty.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-55
+backend/apps/agentservice/agent_mgmt/tests.py
+  s_2a3fdba69f5ff6::t_35f99123341097 193-199,211-226
+backend/config/urls.py
+  s_2a3fdba69f5ff6::t_35f99123341097 44-45,48-49
+backend/apps/defect_mgmt/migrations/0002_alter_defectnotification_event_type_and_more.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-23
+backend/apps/defect_mgmt/constants.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-86,89-98,100-112,114-197,200-201,203-206,209-210,212-216,219-220,222-223,226-227,229-230,233-234,236-238,241-242,244-246,249,252-253,255-257,260-261,263-265,268-269,271-286,289-290,292-305,308-318,320-379
+frontend/src/views/exec/auto/auto.css
+  s_2a3fdba69f5ff6::t_35f99123341097 1307-1309,1321,1323-1328,1331-1334,1337-1370,1373-1375,1378-1388,1390-1445,1453,1461-1462,1472,1479,1483-1493,1507-1508,1510,1537-1550,1556,1560-1562,1565,1589-1604
+.gitattributes
+  s_2a3fdba69f5ff6::t_35f99123341097 1-4
+backend/apps/defect_mgmt/apps.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-9
+backend/apps/automation/services/agents.py
+  s_2a3fdba69f5ff6::t_35f99123341097 20-58,76,78-87,94-95,97,100-101,104,108-148,162-164,174-177
+execution-agent/agent_service/automation/runner.py
+  s_2a3fdba69f5ff6::t_35f99123341097 62,73,77-85,122-130,132,134-144,286,290,399-404,457-460,466,487-494,520-521
+backend/apps/testcase_mgmt/views/dict_tree_views.py
+  s_2a3fdba69f5ff6::t_35f99123341097 19-22,25-27,31,34-36,40,43-45
+board-flash/README.md
+  s_2a3fdba69f5ff6::t_35f99123341097 125,129-130
+frontend/src/views/dashboard/dashboard.css
+  s_2a3fdba69f5ff6::t_35f99123341097 14
+frontend/src/views/envmgmt/agent/detail.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 356,364,373
+backend/apps/requirement_mgmt/migrations/0003_requirement_short_no.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-44
+frontend/src/views/report/ReportTreeNode.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 3-6,14,17-22,27-45,49,51,59-60,62-64,67-71,73-80,85-150
+backend/apps/defect_mgmt/migrations/0007_defect_cc_follower.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-94
+frontend/src/views/exec/auto/run-configs.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 3,5-21,23,27,31,48,69,74-82,85-110,112-114,117,123-126,128,131-133,135-139,143-144,146,158-161,164-165,172-178,186,194-196,199,203,208,223,225-232,236,238-239,244,246,250,252,258,262,265-266,272,277,296,300-306,308-314,316-319,321-323,329
+backend/apps/requirement_mgmt/admin.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-10
+backend/apps/requirement_mgmt/views.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-274
+backend/apps/report/views.py
+  s_2a3fdba69f5ff6::t_35f99123341097 23-40,45,72-75
+frontend/src/views/dashboard/styles/base.css
+  s_2a3fdba69f5ff6::t_35f99123341097 99-113
+backend/apps/automation/tests.py
+  s_2a3fdba69f5ff6::t_35f99123341097 5,14-19,21,30-36,38-40,68-347
+frontend/src/views/requirement/index.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-813
+backend/apps/testcase_mgmt/tests/test_org.py
+  s_2a3fdba69f5ff6::t_35f99123341097 162-209
+frontend/src/views/exec/styles/detail.css
+  s_2a3fdba69f5ff6::t_35f99123341097 97,127-129,225,255,269,354-355
+backend/apps/automation/migrations/0013_remove_autotask_script_root.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-29
+backend/apps/automation/serializers_run_config.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-128
+backend/apps/automation/migrations/0010_remove_autorunconfig_judge_config_and_more.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-21
+backend/apps/requirement_mgmt/services/__init__.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1
+backend/apps/projects/views.py
+  s_2a3fdba69f5ff6::t_35f99123341097 66,80-89,93,103
+backend/apps/automation/migrations/0014_delete_autotasktemplate.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-23
+frontend/src/views/defectmgmt/constants.js
+  s_2a3fdba69f5ff6::t_35f99123341097 1-145
+backend/apps/defect_mgmt/urls.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-73
+frontend/src/views/requirement/ImportDialog.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 1-420
+backend/apps/report/services/report_service.py
+  s_2a3fdba69f5ff6::t_35f99123341097 7,13,18,21,33-34,36,38-98,101-126,163-171,173-182,185,189-193,196-198,201-209,256-257,268-279,281-287,338-345,347,351-355
+backend/apps/defect_mgmt/migrations/0003_remove_preset_categories.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-48
+backend/apps/automation/migrations/0009_remove_autorunconfig_script_root_and_more.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-22
+backend/apps/dashboard/services/achievement.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-162
+backend/apps/defect_mgmt/exceptions.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-72
+backend/apps/project_hub/management/commands/hub_import_sqlite.py
+  s_2a3fdba69f5ff6::t_35f99123341097 166-169,172-173
+backend/apps/requirement_mgmt/migrations/0002_versionrequirement.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-82
+backend/apps/automation/services/agent_jobs.py
+  s_2a3fdba69f5ff6::t_35f99123341097 16,93-97,107-115
+backend/apps/requirement_mgmt/serializers.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-67
+backend/apps/requirement_mgmt/apps.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-7
+backend/apps/automation/tests_run_config.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-140
+frontend/src/views/dashboard/index.vue
+  s_2a3fdba69f5ff6::t_35f99123341097 30,251-258
+backend/apps/requirement_mgmt/migrations/0001_initial.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-212
+backend/apps/automation/migrations/0011_autorunconfig_script_root.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-18
+backend/apps/automation/migrations/0012_backfill_run_config_script_root.py
+  s_2a3fdba69f5ff6::t_35f99123341097 1-71
+backend/apps/projects/serializers.py
+  s_2a3fdba69f5ff6::t_35f99123341097 109-112
+start-dev.bat
+  s_2a3fdba69f5ff6::t_eb1e0fe276e4d4 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1a3ae8efed895f906b5275e92f41b59d3daaa5af",
+  "prompts": {},
+  "sessions": {
+    "s_2a3fdba69f5ff6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e5d8023-06d5-4f78-bc4f-43702d6cd0e5",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+task_manager.py
+  s_098c4890227c9f::t_39c8801421f51b 1,6-55
+  s_098c4890227c9f::t_ffdc34fd8f5edc 56
+  s_098c4890227c9f::t_d45ea0fafb7ef3 59-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ec6f2913ed1ed92837a32f23ced9e8856b1e4241",
+  "prompts": {},
+  "sessions": {
+    "s_098c4890227c9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "72b85b7d-40a1-465e-8a78-b9f68d28166b",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}

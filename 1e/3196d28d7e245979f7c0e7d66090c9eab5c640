@@ -1,0 +1,23 @@
+frontend/src/views/envmgmt/agent/detail.vue
+  s_2a3fdba69f5ff6::t_e2350df3351849 225-228,519-527
+frontend/src/views/exec/manual/index.vue
+  s_2a3fdba69f5ff6::t_e2350df3351849 506
+frontend/src/layouts/MainLayout.vue
+  s_2a3fdba69f5ff6::t_e2350df3351849 57,281-285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1e3196d28d7e245979f7c0e7d66090c9eab5c640",
+  "prompts": {},
+  "sessions": {
+    "s_2a3fdba69f5ff6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e5d8023-06d5-4f78-bc4f-43702d6cd0e5",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "Guolinfeng <2696877843@qq.com>"
+    }
+  }
+}
