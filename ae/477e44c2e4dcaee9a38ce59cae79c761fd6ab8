@@ -1,0 +1,31 @@
+tools/ci/tests.d/ccache-home.json
+  s_68b2227a6b1592::t_c061d4d4edfe4e 1-17
+docs/operations.md
+  s_68b2227a6b1592::t_e371748e9781a3 4668-4751
+docs/mp670.md
+  s_68b2227a6b1592::t_685d08b92e00c0 105-109
+tools/test_ccache_link.py
+  s_68b2227a6b1592::t_3aa6cda872ec5c 94,99
+  s_68b2227a6b1592::t_714b0818ba462c 1-93,95-98,100-250
+infra/driver/oh_build_driver.py
+  s_68b2227a6b1592::t_f660f0aca682a8 1363-1365
+  s_68b2227a6b1592::t_49a11429873824 1295-1340,1345-1350
+  s_68b2227a6b1592::t_93620e0f9957ee 12-13
+  s_68b2227a6b1592::t_b508776e0cf287 1341-1344
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ae477e44c2e4dcaee9a38ce59cae79c761fd6ab8",
+  "prompts": {},
+  "sessions": {
+    "s_68b2227a6b1592": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cb120688-1ca1-4534-a7ec-98d264bb15ea",
+        "model": "unknown"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
