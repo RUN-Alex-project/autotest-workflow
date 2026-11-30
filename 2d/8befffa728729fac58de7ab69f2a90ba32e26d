@@ -1,0 +1,31 @@
+execution-agent/agent_service/automation/hdc.py
+  s_4cd941aef9808e::t_c96e80879557b4 80-84,88-92
+execution-agent/tests/test_board_ip.py
+  s_4cd941aef9808e::t_7f005f29bbc0fd 4-6
+  s_4cd941aef9808e::t_0b4c9f1d9fad1f 30-52
+execution-agent/agent_service/power/board_ip.py
+  s_4cd941aef9808e::t_388611878d031a 14-20,23-26,28-29
+  s_4cd941aef9808e::t_08957901f1a86b 287-293
+  s_4cd941aef9808e::t_9bb4a5b14a4a28 151-159
+  s_4cd941aef9808e::t_c1d6ac6d671a0e 139-140,147-150
+  s_4cd941aef9808e::t_166ebb93af5f05 21-22
+  s_4cd941aef9808e::t_3169a3889b5692 206-208,212
+  s_4cd941aef9808e::t_ccb3ebdcc9e97b 300,304-305,308-310,315,324-325,330-346
+  s_4cd941aef9808e::t_0f8ceebea097ab 141-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2d8befffa728729fac58de7ab69f2a90ba32e26d",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
