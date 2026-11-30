@@ -1,0 +1,21 @@
+frontend/src/layouts/MainLayout.vue
+  s_36b30ad893bae4::t_acc8739293627c 49-57,59,80-92,100,103,106,109,116,130,138-141,170-180
+frontend/src/router/index.js
+  s_36b30ad893bae4::t_81b6325978c1e7 98-101,107,113,119,126,132,138,144,150,157,164,170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4e71cf31c00dc23081322518034b8a18bd4e4f6c",
+  "prompts": {},
+  "sessions": {
+    "s_36b30ad893bae4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f32b8f39-be57-4f83-b2d9-f575b322e21c",
+        "model": "unknown"
+      },
+      "human_author": "xiaoxiaohan2 <xiaoxiaohan1@h-partners.com>"
+    }
+  }
+}
