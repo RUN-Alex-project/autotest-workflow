@@ -1,0 +1,14 @@
+docs/转正答辩要求.txt
+  h_312e252225de23 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e64be6c00e57648ef5e610db2b186076c825d888",
+  "prompts": {},
+  "humans": {
+    "h_312e252225de23": {
+      "author": "malygos47 <你的GitCode邮箱@example.com>"
+    }
+  }
+}
