@@ -1,0 +1,111 @@
+execution-agent/agent_service/board_flash/executor.py
+  s_4cd941aef9808e::t_520f822550a890 132-133
+execution-agent/agent_service/__init__.py
+  s_4cd941aef9808e::t_b1960f3adea00a 3
+backend/apps/agentservice/power_control/services.py
+  s_4cd941aef9808e::t_762cf1fef19854 1038-1046
+  s_4cd941aef9808e::t_cd02102c851086 570,575-577,588
+  s_4cd941aef9808e::t_2f8a702b2cdb3f 1558-1560
+  s_4cd941aef9808e::t_fd03e16181cb30 724-725
+  s_4cd941aef9808e::t_1984943ebc556f 1615-1620,1638,1641-1667
+  s_4cd941aef9808e::t_d7d1c5c856c768 1621-1637,1639-1640
+  s_4cd941aef9808e::t_3f890b65da99c4 695,699,711
+  s_4cd941aef9808e::t_dccd021685d125 937-939
+  s_4cd941aef9808e::t_dabd1a3f1ed3ed 768-770
+  s_4cd941aef9808e::t_07b0218382ae28 507,509-511,513-514,516,521
+  s_4cd941aef9808e::t_4b3e931d107644 599-600
+  s_4cd941aef9808e::t_e61169587fd44c 984-989
+  s_4cd941aef9808e::t_ffb6b804847f88 1612-1614
+  s_4cd941aef9808e::t_74d407e58fa1d2 1591-1611
+backend/apps/env_mgmt/serializers/iface.py
+  s_4cd941aef9808e::t_c587c3529782ae 181-183
+frontend/src/views/envmgmt/board/detail.vue
+  s_4cd941aef9808e::t_e2df9c57ddd49d 945
+  s_4cd941aef9808e::t_2132a66ded914a 17
+  s_4cd941aef9808e::t_7b3490d00c98e6 802-807,821-847
+  s_4cd941aef9808e::t_6f92a41eed55d7 848-849,961
+  s_4cd941aef9808e::t_9beb82d4f648e4 870-873
+  s_4cd941aef9808e::t_eee1ed96464bb3 473-477
+  s_4cd941aef9808e::t_7c28790412bcdd 921
+backend/apps/env_mgmt/services/iface_service.py
+  s_4cd941aef9808e::t_337571204a17c1 573
+  s_4cd941aef9808e::t_bf0c0ec089f91c 434-447
+  s_4cd941aef9808e::t_219db89ddd8037 15
+  s_4cd941aef9808e::t_a0266515359335 578-580
+execution-agent/agent_service/automation/paths.py
+  s_4cd941aef9808e::t_f2114769390dbf 58-63
+execution-agent/README.md
+  s_4cd941aef9808e::t_5ef80ba9fb7c35 200-201
+  s_4cd941aef9808e::t_c91643d3e6bdca 152-153
+  s_4cd941aef9808e::t_4c4b06894daab2 25
+  s_4cd941aef9808e::t_b6b5882a5804ac 183
+  s_4cd941aef9808e::t_389352380cfa60 24
+execution-agent/pyproject.toml
+  s_4cd941aef9808e::t_62ed9b19ff366a 7
+backend/apps/agentservice/board_flash/services.py
+  s_4cd941aef9808e::t_0be734f479c863 163-167,169,171
+  s_4cd941aef9808e::t_49e6a25a91c603 576,578
+  s_4cd941aef9808e::t_7ce603d9d5cd28 264
+  s_4cd941aef9808e::t_95425269fcd420 272-276,294-304
+  s_4cd941aef9808e::t_8906aaa43544ff 86,88-95,119
+  s_4cd941aef9808e::t_44872495b8cebe 19
+  s_4cd941aef9808e::t_59c219a04fd530 85
+  s_4cd941aef9808e::t_5b1e4f79c8e4a0 544-553
+  s_4cd941aef9808e::t_725da1554678bd 470-495
+  s_4cd941aef9808e::t_cd8d31779d240f 563-564,566-575
+execution-agent/agent_service/power/board_ip_apply.py
+  s_4cd941aef9808e::t_47e1945f2a30a9 83-99,101
+  s_4cd941aef9808e::t_f19083c332b904 109-110
+  s_4cd941aef9808e::t_87252d423d6e41 256-257
+  s_4cd941aef9808e::t_7b1771a62ca18a 107,118
+  s_4cd941aef9808e::t_2a9a474d2548ca 259,261-263,266,268-269
+backend/apps/env_mgmt/tests_iface.py
+  s_4cd941aef9808e::t_645d60de6878dd 115-171
+execution-agent/.env.example
+  s_4cd941aef9808e::t_7f77bb775c8472 54-57
+  s_4cd941aef9808e::t_ea68ca57f6921a 15-16
+backend/apps/env_mgmt/services/ip_service.py
+  s_4cd941aef9808e::t_3785664ae77a46 110-112,114-115,119
+  s_4cd941aef9808e::t_938bdb867ab1a8 136-137,140
+backend/apps/agentservice/agent_mgmt/tests.py
+  s_4cd941aef9808e::t_bb4a2ae5ec54bc 23-25
+execution-agent/agent_service/config.py
+  s_4cd941aef9808e::t_7ff2b59be82ec0 88-91
+backend/apps/agentservice/board_flash/tests.py
+  s_4cd941aef9808e::t_a61dec53dd3854 221-225,770-842
+  s_4cd941aef9808e::t_035fe7f8f0e398 81,91,96-99
+  s_4cd941aef9808e::t_4ae5ff598a748c 228,237,240-244,246-252,254-256
+  s_4cd941aef9808e::t_6aab1e90dbe1f5 245,253
+backend/apps/agentservice/board_flash/serializers.py
+  s_4cd941aef9808e::t_ef0663317ca5f3 79-80,96-97
+  s_4cd941aef9808e::t_9fe5009bd21bd0 19-21
+frontend/src/views/envmgmt/board/flash/FlashDialog.vue
+  s_4cd941aef9808e::t_42f81259a080f3 218-219
+  s_4cd941aef9808e::t_0fedeb62c2be7c 134-137
+  s_4cd941aef9808e::t_57cea7ac1c4bad 63-66,76-86,94-95,112
+execution-agent/agent_service/board_flash/capabilities.py
+  s_4cd941aef9808e::t_bda437d4f11ab8 78-81,94
+backend/apps/env_mgmt/tests_board_ip.py
+  s_4cd941aef9808e::t_009f66e21b8d44 102
+  s_4cd941aef9808e::t_2d415445d1503e 47-55
+  s_4cd941aef9808e::t_474aea5fc05d86 284-285,292-293,297-298,303-305
+  s_4cd941aef9808e::t_b5718a2345a3f6 286-291,294-296,299-302
+  s_4cd941aef9808e::t_83aaa8f7583ea7 169-172,181-186
+  s_4cd941aef9808e::t_50a8bf719a4e64 132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e8492f92465fef1c444f26193f570025a3daa80a",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

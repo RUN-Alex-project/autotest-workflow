@@ -1,0 +1,14 @@
+patches/0016-param-display-resolution-4k.patch
+  h_4d0c8af8275828 4-7,9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aa1bf00b849895c0b98abdc27b9809ced3159103",
+  "prompts": {},
+  "humans": {
+    "h_4d0c8af8275828": {
+      "author": "wangxing <wangxing278@h-partners.com>"
+    }
+  }
+}

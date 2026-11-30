@@ -1,0 +1,21 @@
+infra/builder-image/oh-container.sh
+  s_94acb6fef00e1e::t_7ee7b01175f8e4 13-14,39-52,232-249,392
+infra/driver/oh_build_driver.py
+  s_94acb6fef00e1e::t_7ee7b01175f8e4 121-123,346,679-688,742-745
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f8774ef8549edb6a6b93b7d9b9de98d0d5d60ffd",
+  "prompts": {},
+  "sessions": {
+    "s_94acb6fef00e1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42acc625-7693-4628-bffd-1dac6a8ee276",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
