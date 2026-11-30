@@ -1,0 +1,44 @@
+jenkinsfiles/patch-check-gitee.Jenkinsfile
+  s_94acb6fef00e1e::t_bc59f032983997 299,374,396,427
+  s_9e434f3d2e9dc8::t_fe2e653f6daf20 297
+  s_9e434f3d2e9dc8::t_193346e5abd878 419
+infra/patchcheck/patchcheck.py
+  s_94acb6fef00e1e::t_7c9efee984b1e1 242
+  s_9e434f3d2e9dc8::t_1d9e9883d2b0e1 284,296,301
+  s_94acb6fef00e1e::t_98639208a0a0b5 244-245,248-250,260
+  s_94acb6fef00e1e::t_9e3cb960990cbe 281-282
+  s_94acb6fef00e1e::t_bf5262706b1c29 360
+  s_9e434f3d2e9dc8::t_6480a2331d250e 2,5-7,9-29
+  s_9e434f3d2e9dc8::t_cdd706ea9721a5 158
+tools/test_patchcheck.py
+  s_9e434f3d2e9dc8::t_7179ff7cc34ff5 1007,1009-1010,1012-1014,1016,1039-1041,1046-1047,1049-1052
+  s_9e434f3d2e9dc8::t_57c1e105537ccd 1048
+  s_9e434f3d2e9dc8::t_3bb778b92ee21b 2
+  s_9e434f3d2e9dc8::t_aa7fd88756c447 253,259-261,265,269-271,273-274,285,287,290,294-295,297-298,306-323,334,355,374
+tools/ci/tests.d/patchcheck.json
+  s_9e434f3d2e9dc8::t_16729253f9da9e 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7d79955d996151113d5fc46e102dd59945d79167",
+  "prompts": {},
+  "sessions": {
+    "s_94acb6fef00e1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42acc625-7693-4628-bffd-1dac6a8ee276",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    },
+    "s_9e434f3d2e9dc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e933cbf5-34ef-4343-9fc4-a8b8301ed8df",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
