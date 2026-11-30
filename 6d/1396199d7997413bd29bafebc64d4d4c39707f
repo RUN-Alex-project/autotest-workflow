@@ -1,0 +1,31 @@
+docs/API.md
+  s_a1ed7198bde0fd::t_ee8584ac771579 603,607-609,613-615
+docs/SRC-CODE-GUIDE.md
+  s_a1ed7198bde0fd::t_7afa6e35c92e44 40,102
+src/entrypoint.sh
+  s_a1ed7198bde0fd::t_992d829ab59cf6 295,312
+src/mcp_stdio_bridge.py
+  s_a1ed7198bde0fd::t_4fc642da62c34b 24,26,42-44,188-200,277,280,358,361,543,549,551
+tests/test_chip_mcp.py
+  s_a1ed7198bde0fd::t_fcf98b4e088347 10-13,27-31,94,96-97,402,407-411
+tests/test_nl_server.py
+  s_a1ed7198bde0fd::t_eae7cc7012a619 18,22-24,226-227,253-259,261-262
+tools/codegraph_client.py
+  s_a1ed7198bde0fd::t_063c00e9b9ac73 20,22-23,36,44-45,47-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6d1396199d7997413bd29bafebc64d4d4c39707f",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}
