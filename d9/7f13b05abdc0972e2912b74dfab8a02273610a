@@ -1,0 +1,20 @@
+helloword.c
+  s_e4a5e135680d63::t_fe6d1953807a7c 1-4,13-14
+  s_e4a5e135680d63::t_342fb319c0eee2 5-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d97f13b05abdc0972e2912b74dfab8a02273610a",
+  "prompts": {},
+  "sessions": {
+    "s_e4a5e135680d63": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df143195-ac45-4504-8962-c4f791ff8ffa",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "human_author": "sink103 <sunzheng29@h-partners.com>"
+    }
+  }
+}

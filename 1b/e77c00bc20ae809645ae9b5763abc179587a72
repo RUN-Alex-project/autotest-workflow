@@ -1,0 +1,41 @@
+execution-agent/agent_service/automation/runner.py
+  s_4cd941aef9808e::t_e492498e621ef2 495
+  s_4cd941aef9808e::t_4e063cf0a607b2 187-189,193
+  s_4cd941aef9808e::t_281865c8ff0d42 511-518
+  s_4cd941aef9808e::t_8835e358daed19 341-353,361
+  s_4cd941aef9808e::t_cce3b3522fc240 536-538,548-549,554-566
+  s_4cd941aef9808e::t_76de86bc7ff38d 427-439
+  s_4cd941aef9808e::t_e0a669bcf27fb8 69
+execution-agent/agent_service/automation/test_judge.py
+  s_4cd941aef9808e::t_c73eb86bd1dc80 150-187
+execution-agent/agent_service/automation/paths.py
+  s_4cd941aef9808e::t_f302c5590136df 29,34-37,42,45,51,61,103-104,113,120,128
+  s_4cd941aef9808e::t_f6df9d394fdd9b 102,105-112
+execution-agent/agent_service/automation/test_paths.py
+  s_4cd941aef9808e::t_a74593d588b791 53-56,59,61
+  s_4cd941aef9808e::t_8c93f0d00bbe45 1
+  s_4cd941aef9808e::t_b26e8a42da29c0 80
+  s_4cd941aef9808e::t_f3d67e922043d4 58,60
+execution-agent/agent_service/automation/judge.py
+  s_4cd941aef9808e::t_a237846379f6b0 142-146
+  s_4cd941aef9808e::t_c603d77f285959 67-80,83
+  s_4cd941aef9808e::t_9649605340387a 114
+execution-agent/tests/test_automation_runner.py
+  s_4cd941aef9808e::t_1fb8137571271e 158-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1be77c00bc20ae809645ae9b5763abc179587a72",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
