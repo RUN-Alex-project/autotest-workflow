@@ -1,0 +1,14 @@
+patches_external/0017-dts-display-4k.patch
+  h_4d0c8af8275828 1-40,44-57,68-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "67525d3d9372d0a0ad385ff7c264ec7a62bfba60",
+  "prompts": {},
+  "humans": {
+    "h_4d0c8af8275828": {
+      "author": "wangxing <wangxing278@h-partners.com>"
+    }
+  }
+}
