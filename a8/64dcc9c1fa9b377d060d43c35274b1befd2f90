@@ -1,0 +1,30 @@
+bloom.py
+  s_381618cc9d0127::t_f860d69085daae 1-2,6,10-20,23-29,32-40,43-67,71-100
+  s_381618cc9d0127::t_dcfc786127a084 68-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.10",
+  "base_commit_sha": "a864dcc9c1fa9b377d060d43c35274b1befd2f90",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_381618cc9d0127": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6af26f7d708c80447b5e5f86",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wuanyong <wuanyong@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"deepseek-v4.1-flash":{"additions":88,"deletions":116}},
+        "stats_total_additions": 88,
+        "stats_total_deletions": 116
+      }
+    }
+  }
+}

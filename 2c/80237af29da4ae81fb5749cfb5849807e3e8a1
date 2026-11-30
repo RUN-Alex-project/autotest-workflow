@@ -1,0 +1,18 @@
+patch/foundation/bundlemanager_bundle_framework_lite_daemon_lib.patch
+  h_fb6fba2d076181 1-45
+patch/foundation/systemabilitymgr_safwk_lite_foundation_deps.patch
+  h_fb6fba2d076181 1-15
+patch/vendor/hisilicon/hispark_hi3519dv500_linux/init_configs/init_linux_openharmony.cfg
+  h_fb6fba2d076181 155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2c80237af29da4ae81fb5749cfb5849807e3e8a1",
+  "prompts": {},
+  "humans": {
+    "h_fb6fba2d076181": {
+      "author": "HisiSDT <p_HisiSDT@china.huawei.com>"
+    }
+  }
+}
