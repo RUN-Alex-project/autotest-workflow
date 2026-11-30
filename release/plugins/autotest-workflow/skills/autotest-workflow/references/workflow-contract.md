@@ -34,6 +34,22 @@ The same `id` appears exactly once in YAML and exactly once in Zen XMind. The pi
 
 `test_data.node_id` identifies the intended pytest node when supplied. The implement action resolves the file and existing class/method from that value. It must not create a second collectable node for the same case ID.
 
+## Design-to-implement handoff
+
+`solution.md` and execution planning own device preparation, repository/image/
+sample versions, board and material identity, capacity, run identity, log
+locations, and resource recovery. `test_cases.yaml`, the detailed manual case,
+and Zen carry only observable case preconditions, actions, and success criteria.
+They do not expand evidence or metadata requirements into extra business actions
+or assertions, and they preserve supplied IDs, nodes, inputs, outputs, timeouts,
+and explicit absence criteria.
+
+Before editing the target, `implement` classifies every saved input requirement
+as `EXISTING_CODE`, `CODE_GAP`, or `PLAN_REPORT`. Existing code, fixtures,
+logging, configuration, and recovery behavior satisfy a requirement without new
+code. Only an observable `CODE_GAP` may produce a source patch; evidence metadata
+belongs in the implementation plan or report.
+
 ## Conflict and error rules
 
 - A duplicate ID is an error. Report every duplicate with `test_cases[<index>].id`.

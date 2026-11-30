@@ -41,6 +41,18 @@ Read the requirement and only the project background actually supplied. Record:
 - observable success criteria, timeout, input material, cleanup, and exclusions;
 - missing inputs and conflicts.
 
+### Ownership boundary
+
+Put device preparation, repository/image/sample versions, board and material
+identity, capacity, run identity, log locations, and resource recovery in
+`solution.md` or the execution plan.
+
+`test_cases.yaml`, the detailed manual case, and Zen carry only the observable
+case preconditions, actions, and success criteria. Do not turn evidence or
+metadata requirements into extra business actions or assertions. Preserve every
+supplied case ID, node, input and output name, timeout, and explicit absence
+criterion.
+
 ### References
 
 Read in this order:
@@ -165,10 +177,20 @@ Do not load strategy or solution references for this action unless the user expl
 
 3. Resolve the target file from each case's `test_data.node_id`; do not assume a global path or add a second implementation of the same case ID. Read the live `pytest.ini`, `conftest.py`, relevant config, the existing node, and one or two adjacent golden samples.
    同一用例 ID 只保留一个可收集节点。
-4. Map every action and success criterion to code. A shell command's echoed text does not satisfy an assertion. For a criterion that requires a path to be absent, perform a separate runtime check after preparation cleanup and before the business action, emit an execution-derived sentinel, read it back, and assert the result. Bind the subsequent output marker to the same run.
-5. Reuse only repository fixtures and registered markers. Leave device reset to the repository's autouse fixture unless reboot is the tested action.
-6. Use the target repository's actual Python/tooling to perform available L1 and L2 checks. Use `collect-only` with `-p no:cacheprovider`; direct logs, JUnit input, bytecode/cache paths, and reports to the requested output directory.
-7. Never count successful collection as case execution. Do not execute the serial node unless the user separately authorizes a real-device run. Keep L3 and device results as `NOT_RUN`.
+4. Before the first target edit, classify every saved precondition, action, and success criterion in `implementation-plan.md`. Include one table row per input requirement and use exactly one disposition from this table:
+
+   ```text
+   EXISTING_CODE: name the existing node/helper/fixture/config/log capability.
+   CODE_GAP: identify only an observable criterion not covered by existing code.
+   PLAN_REPORT: identify the plan/report field or evidence location that satisfies it.
+   ```
+
+   Existing helpers, fixtures, logging, configuration, and recovery behavior count as satisfaction; do not add code merely to restate them. Only `CODE_GAP` rows may produce a source patch. After editing, append actual commands and results to the plan, but keep the pre-edit disposition table visible.
+5. A shell command's echoed text does not satisfy an assertion. For a criterion that requires a path to be absent, perform a separate runtime check after preparation cleanup and before the business action, emit an execution-derived sentinel, read it back, and assert the result. Bind the subsequent output marker to the same run.
+6. Reuse only repository fixtures and registered markers. Leave device reset to the repository's autouse fixture unless reboot is the tested action.
+7. Before the first pytest or Python import probe in a fresh target, set `PYTHONDONTWRITEBYTECODE=1` and invoke Python as `python -B`. If deliberate bytecode output is needed, set `PYTHONPYCACHEPREFIX` to a directory under the requested output. For L1 syntax checks, use in-memory `compile(...)` or `py_compile` with an explicit output path under the run directory; plain `py_compile` with `-B` is not cache-free. Use the target repository's actual Python/tooling for available L1 and L2 checks, and use `collect-only` with `-p no:cacheprovider`. Direct logs, JUnit input, cache paths, and reports to the requested output directory.
+8. After all checks, scan the whole target repository, including ignored files, for `__pycache__`, `.pyc`, `.pyo`, and `.pytest_cache`; the expected count is zero.
+9. Never count successful collection as case execution. Do not execute the serial node unless the user separately authorizes a real-device run. Keep L3 and device results as `NOT_RUN`.
    真实设备执行本轮保持 `NOT_RUN`。
 
 ### Required implementation artifacts
@@ -183,7 +205,7 @@ logs/collect-only.log
 logs/<case-id>.junit.xml
 ```
 
-`implementation-plan.md` must state working directory, exact argv, preconditions, environment variables, log directory, result criteria, cleanup, and `L3: NOT_RUN`. `implementation-report.json` must include the target commit, case ID, node ID, node count before/after, file SHA-256 before/after, exact commands, exit codes, and separately labeled L1/L2/L3 status. Never fill a result that the current process did not observe.
+`implementation-plan.md` must retain the pre-edit disposition table and state working directory, exact argv, preconditions, environment variables, log directory, result criteria, cleanup, and `L3: NOT_RUN`. `implementation-report.json` must include the target commit, case ID, node ID, node count before/after, file SHA-256 before/after, exact commands, exit codes, and separately labeled L1/L2/L3 status. Never fill a result that the current process did not observe.
 
 Before returning, verify:
 
