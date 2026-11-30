@@ -1,0 +1,19 @@
+jenkinsfiles/patchcheck-baseline.Jenkinsfile
+  s_94acb6fef00e1e::t_a597e6950fcc49 42-48,58-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aa389a1ecf45c420ecdc322c0a77a83254d50067",
+  "prompts": {},
+  "sessions": {
+    "s_94acb6fef00e1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42acc625-7693-4628-bffd-1dac6a8ee276",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

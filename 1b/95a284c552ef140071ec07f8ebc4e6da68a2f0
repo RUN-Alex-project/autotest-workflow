@@ -1,0 +1,21 @@
+infra/patchcheck/build-patchcheck-baseline.sh
+  s_94acb6fef00e1e::t_02f3c58dc75913 506-528,541-542
+infra/patchcheck/patchcheck_apply.py
+  s_94acb6fef00e1e::t_cd329d58784bce 354-368,395,402-404,406-434
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1b95a284c552ef140071ec07f8ebc4e6da68a2f0",
+  "prompts": {},
+  "sessions": {
+    "s_94acb6fef00e1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42acc625-7693-4628-bffd-1dac6a8ee276",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
