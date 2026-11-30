@@ -1,0 +1,36 @@
+scripts/clusters/_template.conf.example
+  s_9581fdad0f55d7::t_82db42717d58fa 1-40
+scripts/clusters/rag-knowledge-dev.conf
+  s_9581fdad0f55d7::t_48ba6036345911 1-41
+README.md
+  s_9581fdad0f55d7::t_454a23a072549d 45,48
+scripts/deploy.sh
+  s_9581fdad0f55d7::t_d260c95c198211 170
+  s_9581fdad0f55d7::t_c23701568245b9 104
+  s_9581fdad0f55d7::t_5d4f1a429ce5f2 2,4-7,10-15,18-19,21,31,36,41-78,90-92,97-98
+docs/一键升级部署说明书.md
+  s_9581fdad0f55d7::t_e6ec800b94687e 12-15,18,22-23,28-29,31
+  s_9581fdad0f55d7::t_2108737535cbf5 53
+  s_9581fdad0f55d7::t_a14d0e30419d7c 197-202
+  s_9581fdad0f55d7::t_b59c602a49da8b 158-163,168-169
+  s_9581fdad0f55d7::t_dd8f8402ba26c1 87-124
+  s_9581fdad0f55d7::t_228fec280a72ce 79-80
+scripts/deploy.conf
+  s_9581fdad0f55d7::t_cef6aa2e9ea44d 1,4-10,12-15,17,24,26,30-31,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "333174ed0e757d7a8c424f1afb94fb3f0efef646",
+  "prompts": {},
+  "sessions": {
+    "s_9581fdad0f55d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f34b2c4-0428-4c5d-96fd-3d0a455c3800",
+        "model": "qwen3.8-max"
+      },
+      "human_author": "xuexiaojun <xuexiaojun@baode.com>"
+    }
+  }
+}
