@@ -34,6 +34,8 @@ The same `id` appears exactly once in YAML and exactly once in Zen XMind. The pi
 
 `test_data.node_id` identifies the intended pytest node when supplied. The implement action resolves the file and existing class/method from that value. It must not create a second collectable node for the same case ID.
 
+Exact-path absence means the named path has no directory entry; a dangling symbolic link is still a directory entry and counts as present.
+
 ## Design-to-implement handoff
 
 `solution.md` and execution planning own device preparation, repository/image/

@@ -53,6 +53,37 @@ metadata requirements into extra business actions or assertions. Preserve every
 supplied case ID, node, input and output name, timeout, and explicit absence
 criterion.
 
+### Generation order
+
+Follow this order; do not draft the case handoff while decomposing the source:
+
+1. Before writing any output, split every item in the original requirement into
+   atomic clauses, then assign each clause to either `SOLUTION_CONTEXT` or
+   `CASE_BUSINESS`. A compound source item may produce both; never classify the
+   whole item together when it mixes an observable result with evidence or
+   execution metadata. Classify execution environment, capacity,
+   repository/image/sample versions, run identity, logging/evidence and
+   resource recovery as `SOLUTION_CONTEXT`.
+   Observable preparation markers, required case configuration, inputs/outputs,
+   business timeouts and result criteria remain `CASE_BUSINESS`; do not drop
+   them while moving environmental or evidence details to the solution.
+2. Write `solution.md` before any case artifact. Include the item-by-item
+   disposition and place all `SOLUTION_CONTEXT` there. `strategy.md` may be
+   written before `solution.md`, but `coverage-and-case.md`, `test_cases.yaml`
+   and `test_cases.xmind` must not exist before this step is complete.
+3. Derive `coverage-and-case.md` and `test_cases.yaml` only from the
+   `CASE_BUSINESS` items. Do not carry `SOLUTION_CONTEXT` into case
+   preconditions, actions, success criteria or `test_data`, and do not turn it
+   into additional source-facing behavior.
+   Before rendering Zen, reconcile the YAML back to every `CASE_BUSINESS`
+   atomic clause: retain each existing business action, marker, configuration
+   field, timeout and output criterion, and add no post-result check or
+   implementation step that was not present in the original business
+   requirement.
+4. Validate the final `test_cases.yaml`, then render `test_cases.xmind` from that
+   YAML. Never draft Zen independently before the YAML is final. Read back and
+   align the saved pair only after rendering.
+
 ### References
 
 Read in this order:
