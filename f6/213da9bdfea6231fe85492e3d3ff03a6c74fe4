@@ -1,0 +1,145 @@
+execution-agent/.env.example
+  s_4cd941aef9808e::t_bc64db2973c4be 38-40
+backend/apps/automation/tasks.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-5,13-15,17,38-40,65-95
+execution-agent/agent_service/board_flash/script_adapter.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 145,147,222-223,226-227,322,332-334
+backend/apps/env_mgmt/constants.py
+  s_4cd941aef9808e::t_7aa678540f0282 70
+backend/apps/env_mgmt/views/iface_views.py
+  s_4cd941aef9808e::t_059510aafe5e54 56-74
+backend/apps/automation/tests_flow.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-460
+backend/apps/env_mgmt/tests_board_ip.py
+  s_4cd941aef9808e::t_e73fd377407432 77-78
+  s_4cd941aef9808e::t_f6acf2da9c7052 109-110,112-115
+  s_4cd941aef9808e::t_667b192d85f4cc 1-46,48,50-76,79-108,111,116-203
+  s_4cd941aef9808e::t_dcece24421a3be 47,49
+backend/apps/agentservice/board_flash/tests.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 5,462-467,470,472-477,479-481,486-502,539-549,557-560,562,568-586
+  s_4cd941aef9808e::t_098ce6c1eab98e 561
+execution-agent/agent_service/board_flash/outbox.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-6,11,24-26,29-32,38-41,51-53,55-104
+backend/apps/agentservice/board_flash/services.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 335-342,867-869,1008-1011,1017,1020-1027,1031-1036,1039-1041,1043-1046,1048-1049,1053-1075,1085-1086,1088-1089,1091,1137-1140
+  s_4cd941aef9808e::t_1644a59e16e19c 1122-1125,1136
+  s_4cd941aef9808e::t_480978e4399107 1126-1130
+  s_4cd941aef9808e::t_039fd7365c0a6b 1007,1012-1016,1018-1019,1028-1030,1037-1038,1042,1047,1050-1052
+execution-agent/build-exe.ps1
+  s_4cd941aef9808e::t_b16fb3f9561c01 81-82
+  s_4cd941aef9808e::t_4615c544437130 36-45
+  s_4cd941aef9808e::t_95102c55878f3d 74-80
+backend/apps/env_mgmt/tests_iface.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-114
+backend/apps/automation/migrations/0016_autorun_previous_board_state.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-18
+execution-agent/agent_service/automation/worker.py
+  s_4cd941aef9808e::t_90ebb961de2418 71-75
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 51-56,61-70,76-91,112-114,170-172,175-195
+backend/apps/env_mgmt/urls.py
+  s_4cd941aef9808e::t_a72565e4356083 44-45
+execution-agent/agent_service/__init__.py
+  s_4cd941aef9808e::t_a4374955a1c58c 3
+execution-agent/agent_service/automation/hdc.py
+  s_4cd941aef9808e::t_b10a3ef0e79463 1-93
+backend/apps/automation/services/task_list.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 182-187,190,207
+backend/apps/automation/constants.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 63-70
+backend/apps/automation/migrations/0015_autorun_status_index.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-23
+execution-agent/agent_service/config.py
+  s_4cd941aef9808e::t_ed93f313b79f64 102-109
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 28-44,110
+  s_4cd941aef9808e::t_750278ef8cc124 45-53
+backend/apps/automation/serializers.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 223-225
+backend/apps/automation/services/task_create.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 384-387,407-420,423-435,443-444,446-449,453,469
+execution-agent/agent_service/automation/runner.py
+  s_4cd941aef9808e::t_d77a03b696eb70 13,22-32,186-195,219-223,226,257-261,265-267,270-288,292-293,300,397,581,583-588,593-596,598-614
+execution-agent/agent_service/power/worker.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 57-59,64-73,78-93,117-119
+  s_4cd941aef9808e::t_402e994c84b5d4 11,23
+  s_4cd941aef9808e::t_f70ff15d0808dc 175-177
+  s_4cd941aef9808e::t_9a102e6154eb73 320-362
+  s_4cd941aef9808e::t_f9ca4db62e955d 74-77
+execution-agent/agent_service/power/outbox.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-5,10,23-25,28-30,36-39,49-51,53-97
+backend/apps/automation/services/agent_jobs.py
+  s_4cd941aef9808e::t_0930b5d9b50a04 167-168
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 2-3,10,18,21-22,40-57,59-63,65-70,133-163,165-166,169,171-172,174-177,179,186-193,243-248,250,266-273,282-283,286,289,321
+execution-agent/agent_service/client.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 3,10-45,101-115
+backend/apps/automation/models.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 203-206,216-220,257-261
+backend/apps/agentservice/board_flash/models.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 99-102
+backend/apps/env_mgmt/migrations/0021_powerjob_read_board_ip_action.py
+  s_4cd941aef9808e::t_78e6aeb022a6ed 1-27
+backend/apps/env_mgmt/views/__init__.py
+  s_4cd941aef9808e::t_2c4e00218281fe 40
+  s_4cd941aef9808e::t_d41c84e09d3eca 59
+frontend/src/api/envBoard.js
+  s_4cd941aef9808e::t_dc292b6c0dbc69 89-91
+backend/apps/env_mgmt/services/board_lock.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-181
+backend/apps/agentservice/power_control/services.py
+  s_4cd941aef9808e::t_5e2aefc551fa45 845-848
+  s_4cd941aef9808e::t_65790c15b569c1 589-592
+  s_4cd941aef9808e::t_df416fcb88faa4 1285-1286,1289-1298,1300
+  s_4cd941aef9808e::t_6002661c7eb838 901-902
+  s_4cd941aef9808e::t_8c152a61f73d57 1221-1222
+  s_4cd941aef9808e::t_10e6f4247d5ca5 1245-1250
+  s_4cd941aef9808e::t_304219ca592fa5 1306-1321
+  s_4cd941aef9808e::t_eab4cd33c95822 1351-1354
+  s_4cd941aef9808e::t_eface53c9c2225 816-817
+  s_4cd941aef9808e::t_d27d739b19e8d2 472-588,593-665
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 716-723,768-793,795-800,806,808,811
+  s_4cd941aef9808e::t_5d381b6a4fd17b 77-82
+  s_4cd941aef9808e::t_e8ed305b2df8b6 836-839
+  s_4cd941aef9808e::t_23ccceab49c3cf 1096-1190
+backend/config/settings/base.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 311-315
+execution-agent/agent_service/board_flash/executor.py
+  s_4cd941aef9808e::t_b562436b810e0a 214,216-218,221-222
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 198-200,205-213,215,219-220,223-238,263-267,398-402
+execution-agent/agent_service/power/board_ip.py
+  s_4cd941aef9808e::t_124d45f6f1fa5f 1-18,24-39,41,44-50,52,54-356
+  s_4cd941aef9808e::t_f62de088b4d3c2 19-23,40,42-43,51,53
+execution-agent/pyproject.toml
+  s_4cd941aef9808e::t_a4374955a1c58c 7
+backend/apps/env_mgmt/services/iface_service.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 220-254,259,292
+  s_4cd941aef9808e::t_95e76b87696f04 282-287,293-300,302,310,316-328,333
+backend/apps/agentservice/board_flash/migrations/0009_flashjob_tftp_port.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 1-18
+execution-agent/agent_service/inventory.py
+  s_4cd941aef9808e::t_0560ac0e13cd8a 55-56
+backend/apps/automation/services/runs.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 10,278-281
+frontend/src/views/envmgmt/board/detail.vue
+  s_4cd941aef9808e::t_502d1159d96387 1421-1429
+  s_4cd941aef9808e::t_3db1d4f920c59a 17,1420
+  s_4cd941aef9808e::t_481cc7b5ac6d7a 831-948
+execution-agent/tests/test_board_ip.py
+  s_4cd941aef9808e::t_6f7c5e425d2dad 1-137
+backend/apps/automation/services/task_batch.py
+  s_4cd941aef9808e::t_2acc6bf1ffe8fd 3,5-6,25-51,60-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f6213da9bdfea6231fe85492e3d3ff03a6c74fe4",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

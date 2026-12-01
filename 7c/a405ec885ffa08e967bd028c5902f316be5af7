@@ -1,0 +1,39 @@
+Dockerfile
+  s_a1ed7198bde0fd::t_484f5a90f006ec 3-4,56-59,69-71,117-119
+README.md
+  s_a1ed7198bde0fd::t_2de76961122dbc 17-18
+docs/API-GRAPH.md
+  s_a1ed7198bde0fd::t_7972024f0dd7b6 13,358-359
+docs/docker-shell.md
+  s_a1ed7198bde0fd::t_6c2443ef979ac2 80
+open_source/echarts/.gitattributes
+  s_a1ed7198bde0fd::t_0caf3894cf38a2 1-2
+open_source/echarts/LICENSE
+  s_a1ed7198bde0fd::t_97a53f60c4f5c7 1-222
+open_source/echarts/NOTICE
+  s_a1ed7198bde0fd::t_094c8777373ddb 1-5
+open_source/echarts/echarts-5.5.1.min.js
+  s_a1ed7198bde0fd::t_7b5af5eb40eb59 1-45
+requirements-runtime.lock
+  s_a1ed7198bde0fd::t_d675d65b8e381b 1-32
+src/nl_query_server.py
+  s_a1ed7198bde0fd::t_10f26191a97340 41,521-527
+src/nlq_pages.py
+  s_a1ed7198bde0fd::t_380a54c6a912c0 4,101-107,114-115,285-288,789-791
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7ca405ec885ffa08e967bd028c5902f316be5af7",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}
