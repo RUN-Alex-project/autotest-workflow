@@ -1,0 +1,18 @@
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  h_95f618679dcfbe 33
+apps/cv610_ev_board/references/companion_terminal/source/interaction/farm_ui.c
+  h_95f618679dcfbe 289,292,297,299-302
+apps/cv610_ev_board/references/companion_terminal/testkit/screen_test.c
+  h_95f618679dcfbe 437
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e1f1d7dae3c70243853a46358eb04965c0e97a97",
+  "prompts": {},
+  "humans": {
+    "h_95f618679dcfbe": {
+      "author": "cst <censhiting@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+apps/cv610_ev_board/references/companion_terminal/source/backup/companion_backup.c
+  s_7a5dd63cdc43bd::t_07dc1109904c49 38,195,198-215,217-220,222-239,242-243,427-431,641-648,1553-1554,1557
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_7a5dd63cdc43bd::t_43ae3863742ef5 95
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_7a5dd63cdc43bd::t_43ae3863742ef5 11
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_43ae3863742ef5 29-33,44
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_7a5dd63cdc43bd::t_43ae3863742ef5 112-113,121
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_43ae3863742ef5 7
+apps/cv610_ev_board/references/companion_terminal/testkit/backup_test.py
+  s_7a5dd63cdc43bd::t_07dc1109904c49 82-84,100-105,108,221-223,239-244,247,301-311
+  s_259d85e995565e::t_db16f4960481c8 312
+apps/cv610_ev_board/references/companion_terminal/docs/应用升级与回退.md
+  s_7a5dd63cdc43bd::t_43ae3863742ef5 102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5dc8aef8127e1e55cd572ce3cb0c831a4d523b30",
+  "prompts": {},
+  "sessions": {
+    "s_259d85e995565e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f4e-dba1-7023-a27b-3f1bbb2aaa28",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    },
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
