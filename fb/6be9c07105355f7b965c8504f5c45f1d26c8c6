@@ -1,0 +1,20 @@
+backend/config/settings/base.py
+  h_311f51b3006ded 92-93,423-437
+backend/config/urls.py
+  h_311f51b3006ded 17-18
+backend/requirements.txt
+  h_311f51b3006ded 27-29
+frontend/src/views/account/ProfileDialog.vue
+  h_311f51b3006ded 2-3,5,19-31,56,59-70,86-141,148,156,171-205,207,209,214-263
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fb6be9c07105355f7b965c8504f5c45f1d26c8c6",
+  "prompts": {},
+  "humans": {
+    "h_311f51b3006ded": {
+      "author": "Yugil_job <changqi4@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+README.md
+  s_9581fdad0f55d7::t_af338ad543e72a 26-27,29
+  s_9581fdad0f55d7::t_f1a03889e2e31e 42-51
+docs/一键升级部署说明书.md
+  s_9581fdad0f55d7::t_75b10e803febb4 1-261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "03928ae5aa90f7537653a40f0f2dc79f8cf51c6a",
+  "prompts": {},
+  "sessions": {
+    "s_9581fdad0f55d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f34b2c4-0428-4c5d-96fd-3d0a455c3800",
+        "model": "qwen3.8-max"
+      },
+      "human_author": "xuexiaojun <xuexiaojun@baode.com>"
+    }
+  }
+}

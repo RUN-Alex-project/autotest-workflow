@@ -1,0 +1,21 @@
+src/nlq_pages.py
+  s_a1ed7198bde0fd::t_86a519d8b97147 10,13,15,17-18,23-46,53-56,62-74,76-78,84-87
+src/nl_query_server.py
+  s_a1ed7198bde0fd::t_86a519d8b97147 44,461-462,480,483-485,490,495,497-504,507-511,513
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3c98c14643c5a738d355825bdb138055de8694fc",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

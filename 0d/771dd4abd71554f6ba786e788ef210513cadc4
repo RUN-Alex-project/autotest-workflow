@@ -1,0 +1,19 @@
+mcps/gitcode-submit-server/src/gitcode_mcp/cli.py
+  s_40b5ad98d6cfdf::t_fe7f570624c214 231-232
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0d771dd4abd71554f6ba786e788ef210513cadc4",
+  "prompts": {},
+  "sessions": {
+    "s_40b5ad98d6cfdf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21b9e-87e3-7212-8584-80e813cc531d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "zhouhailian <zhouhailian@noreply.gitcode.com>"
+    }
+  }
+}

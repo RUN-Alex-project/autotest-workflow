@@ -1,0 +1,39 @@
+.gitignore
+  s_3ce9b137eb05aa::t_6db9245b3a4f43 1-14
+002.py
+  s_3ce9b137eb05aa::t_d23a22edaa3872 1-10
+003.py
+  s_3ce9b137eb05aa::t_de19909ad83390 1-28
+main.py
+  s_3ce9b137eb05aa::t_3496d72ecbcda2 1-16
+pyproject.toml
+  s_3ce9b137eb05aa::t_014b04371e349a 1-5
+test1.py
+  s_3ce9b137eb05aa::t_6a2c5ed5eac27a 1-3
+tests/__init__.py
+  s_3ce9b137eb05aa::t_afcb12908862f2 1-5
+tests/test2.py
+  s_3ce9b137eb05aa::t_9bffe110afafc9 1-2
+tt01.py
+  s_3ce9b137eb05aa::t_d3e6b3382cc684 1-5
+tt02.py
+  s_3ce9b137eb05aa::t_7ceda96b4e526c 1-72
+uv.lock
+  s_3ce9b137eb05aa::t_10ef7bbdfd1565 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d144b9961797013b655ddcc846f177be645ff35f",
+  "prompts": {},
+  "sessions": {
+    "s_3ce9b137eb05aa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02c98db5-9946-4f07-be37-6e75a8391171",
+        "model": "deepseek-v4-pro-0813"
+      },
+      "human_author": "s30086670 <2735679731@qq.com>"
+    }
+  }
+}

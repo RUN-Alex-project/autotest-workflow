@@ -1,0 +1,25 @@
+do_patch.sh
+  s_ee48585bf463b1::t_bc4dc28d4bd810 47-48
+  s_ee48585bf463b1::t_be34572a995c4f 335,341
+  s_ee48585bf463b1::t_a7435fc338d79e 46
+  s_ee48585bf463b1::t_c4b0c3f445dcfb 17-18,22-26,36,45,84,86-87,89-91,97-99,103-106,108,135-136,153,159,166-168,180,184-188,207,209-220,223-265,271,273-275,277,280-283,286,290,297,299,303-305,309-312,315,317-318,320,322-324,326,328-330,332-334,342,345-350
+  s_ee48585bf463b1::t_511d2dff128a39 291
+  s_ee48585bf463b1::t_d53ed00db1153c 325
+  s_ee48585bf463b1::t_bdbefa3438a131 301,307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "35bf544040be8c881bde139f534865788db28934",
+  "prompts": {},
+  "sessions": {
+    "s_ee48585bf463b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "734e71b1-6ad5-40d5-82a8-16699b8d123b",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "human_author": "sink103 <sunzheng29@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+expr_eval_100.py
+  h_4e82796433fd68 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "37185275fbf3eb4852fc6108635d49241b281fcf",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}
