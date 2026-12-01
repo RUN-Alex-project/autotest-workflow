@@ -1,0 +1,24 @@
+infra/patchcheck/patchcheck_apply.py
+  s_9e434f3d2e9dc8::t_0b3e945e2b7f7a 1228-1262
+  s_9e434f3d2e9dc8::t_8d5ca06cccddf8 1263
+tools/test_patchcheck.py
+  s_9e434f3d2e9dc8::t_7b2f3abbee4817 1586
+  s_9e434f3d2e9dc8::t_544486a20aba60 1504-1585,1587-1592,1594,1602-1604,1617-1620,1622-1630,1633
+  s_9e434f3d2e9dc8::t_5cef52e8fd6598 1593,1595-1601,1605-1616,1621,1631-1632
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "22c7bbe31e3900a6d286244d1d08d1dcc1e331db",
+  "prompts": {},
+  "sessions": {
+    "s_9e434f3d2e9dc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e933cbf5-34ef-4343-9fc4-a8b8301ed8df",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
