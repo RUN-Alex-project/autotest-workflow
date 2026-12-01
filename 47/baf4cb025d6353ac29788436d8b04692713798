@@ -1,0 +1,40 @@
+apps/cv610_ev_board/references/companion_terminal/source/identity/face_engine.c
+  s_7a5dd63cdc43bd::t_a8ca2c1eb53620 320-323
+apps/cv610_ev_board/references/companion_terminal/docs/issues/001-npu-acl-lifecycle.md
+  s_7a5dd63cdc43bd::t_1590a9241f4d3f 3,123-147
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_1590a9241f4d3f 103-135
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_7a5dd63cdc43bd::t_a8ca2c1eb53620 247-248,311-312
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_1590a9241f4d3f 3,7
+  s_7a5dd63cdc43bd::t_1010743a208f70 8
+apps/cv610_ev_board/references/companion_terminal/docs/NPU与模型生命周期.md
+  s_7a5dd63cdc43bd::t_1590a9241f4d3f 114-125
+apps/cv610_ev_board/references/companion_terminal/third_party/vision_ai/src/engine.cpp
+  s_7a5dd63cdc43bd::t_a8ca2c1eb53620 632-633,649-650
+  s_7a5dd63cdc43bd::t_fe8eeb04dcd7b2 614,621-622
+  s_7a5dd63cdc43bd::t_3ba1a6ecb4cf5c 615-616,619
+  s_7a5dd63cdc43bd::t_19eb01fc3a23e4 617-618
+  s_7a5dd63cdc43bd::t_5ee7fdc86ed569 620
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_7a5dd63cdc43bd::t_1590a9241f4d3f 30
+apps/cv610_ev_board/references/companion_terminal/docs/运行架构与故障边界.md
+  s_7a5dd63cdc43bd::t_1590a9241f4d3f 100-101,121-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "47baf4cb025d6353ac29788436d8b04692713798",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

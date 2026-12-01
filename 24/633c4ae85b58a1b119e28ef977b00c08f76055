@@ -1,0 +1,28 @@
+backend/ai-profile.yml
+  h_311f51b3006ded 1-11
+backend/apps/ai_gateway/apps.py
+  h_311f51b3006ded 1-17
+backend/apps/ai_gateway/constants.py
+  h_311f51b3006ded 1-40
+backend/apps/ai_gateway/crypto.py
+  h_311f51b3006ded 1-64
+backend/apps/ai_gateway/exceptions.py
+  h_311f51b3006ded 1-33
+backend/apps/ai_gateway/log_filters.py
+  h_311f51b3006ded 1-28
+backend/apps/ai_gateway/newapi.py
+  h_311f51b3006ded 1-147
+backend/apps/ai_gateway/serializers.py
+  h_311f51b3006ded 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "24633c4ae85b58a1b119e28ef977b00c08f76055",
+  "prompts": {},
+  "humans": {
+    "h_311f51b3006ded": {
+      "author": "Yugil_job <changqi4@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+a.txt
+  s_ce98bf89bc50ee::t_74798ae6b2ed6d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "36a9bd635871ead5c7f762111e6664bfe37bc1ec",
+  "prompts": {},
+  "sessions": {
+    "s_ce98bf89bc50ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31786776-c6ab-4850-8f7c-6fe0e83789d3",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "liuhuan <3379782451@qq.com>"
+    }
+  }
+}

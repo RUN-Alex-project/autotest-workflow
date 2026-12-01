@@ -1,0 +1,19 @@
+jenkinsfiles/patch-check-gitee.Jenkinsfile
+  s_94acb6fef00e1e::t_482ddb1961554c 405-427,429-430
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dba9df225549c1f755d47958509c891d80b81b1e",
+  "prompts": {},
+  "sessions": {
+    "s_94acb6fef00e1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42acc625-7693-4628-bffd-1dac6a8ee276",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

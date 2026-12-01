@@ -1,0 +1,21 @@
+vendor/hisilicon/tv_hi3751v670/patch.yml
+  s_13a609e0dcd777::t_ede6b1ac87a968 39
+vendor/hisilicon/tv_hi3751v670/patch/device/soc/hisilicon/huanglong/vendor/huanglong/0015-sample-omx-play-add-libuapi-avplay.patch
+  s_13a609e0dcd777::t_131ca0c58d0007 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "27fb3af7c51b187baf46110c24be942d69eafdb9",
+  "prompts": {},
+  "sessions": {
+    "s_13a609e0dcd777": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "95cf7ace-878d-473a-8938-8bc00242fa12",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "unknown"
+    }
+  }
+}

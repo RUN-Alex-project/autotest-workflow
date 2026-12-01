@@ -1,0 +1,14 @@
+a.txt
+  h_bfc58d1edacde7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d923ccd19d4e4435175e5291512a6436a621ce33",
+  "prompts": {},
+  "humans": {
+    "h_bfc58d1edacde7": {
+      "author": "lidongrui <3062660734@qq.com>"
+    }
+  }
+}

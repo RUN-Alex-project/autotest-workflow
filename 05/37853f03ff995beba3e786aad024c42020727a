@@ -1,0 +1,39 @@
+README.md
+  s_2adc337babfe23::t_cb4c7d2af6980e 1-89
+.gitignore
+  s_2adc337babfe23::t_53518547a0075c 1-27
+devices.json
+  s_2adc337babfe23::t_6bbce14549531b 1-149
+devices_reboot.json
+  s_2adc337babfe23::t_ccaa4de3533b21 1-26
+启动重启压力测试工具.bat
+  s_2adc337babfe23::t_e0632a82f9e85c 1-12
+启动长稳测试工具.bat
+  s_2adc337babfe23::t_935510a160b2dd 1-12
+打包exe.py
+  s_2adc337babfe23::t_e5344cd23e2ffb 1-386
+测试基线表格.md
+  s_2adc337babfe23::t_077de39de3e60a 1-52
+重启压力测试工具.py
+  s_2adc337babfe23::t_d14c883a3d3ac7 1-4971
+长稳测试工具.py
+  s_2adc337babfe23::t_93270705f5fc08 1-5703
+需求.txt
+  s_2adc337babfe23::t_68e707f75c75e4 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0537853f03ff995beba3e786aad024c42020727a",
+  "prompts": {},
+  "sessions": {
+    "s_2adc337babfe23": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "76f0f483-3c91-4cdc-8bcd-a0adf149b2e8",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "IT-BeiChen <2206340010@qq.com>"
+    }
+  }
+}
