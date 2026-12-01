@@ -1,0 +1,27 @@
+applications_screen_saver/README.md
+  s_73fffda855ff3d::t_afb14a3a5c8f62 66-97
+applications_screen_saver/entry/src/main/ets/pages/ScreenSaver.ets
+  s_73fffda855ff3d::t_e0cda2bed1339c 20,46-84,258-259
+  s_73fffda855ff3d::t_231fc6dac2b29e 129
+  s_73fffda855ff3d::t_5a9c1f19d33bbc 149,151-152,159-160,165,167
+  s_73fffda855ff3d::t_f5143ae023b55b 220,225,232-245,249-257
+  s_73fffda855ff3d::t_610c2d4784dd77 246-248
+  s_73fffda855ff3d::t_637b9fb1c304a3 295,299
+  s_73fffda855ff3d::t_3f8c0603f80479 102,104-106,109-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "18b02a9934528ba6140c210af5a5a62a6c30e013",
+  "prompts": {},
+  "sessions": {
+    "s_73fffda855ff3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc9a3195-70e7-422d-96e7-f9102c62a629",
+        "model": "qianfan-vl-v1.1"
+      },
+      "human_author": "xiao-huiyu <xiaohuiyu1@h-partners.com>"
+    }
+  }
+}

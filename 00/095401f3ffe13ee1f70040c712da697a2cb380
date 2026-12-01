@@ -1,0 +1,114 @@
+README.md
+  h_bd526ed2f1915d 70,160
+docs/hap-build.md
+  h_bd526ed2f1915d 1-149
+docs/mp670.md
+  h_bd526ed2f1915d 105-109
+docs/operations.md
+  h_bd526ed2f1915d 2178-2198,4668-4751
+infra/builder-image/Dockerfile.hap
+  h_bd526ed2f1915d 1-65
+infra/builder-image/build.sh
+  h_bd526ed2f1915d 6-8,35-47,61-84,86-91,93-118,122-127,129,144,146,162-164
+infra/builder-image/hap-toolchain.sh
+  h_bd526ed2f1915d 1-119
+infra/builder-image/image_lock.py
+  h_bd526ed2f1915d 32-35,219-229,246-249,251,300-301
+infra/driver/oh_build_driver.py
+  h_bd526ed2f1915d 12-13,1295-1350,1363-1365
+infra/hap/batch.sh
+  h_bd526ed2f1915d 1-79
+infra/hap/build.sh
+  h_bd526ed2f1915d 1-43
+infra/hap/hap-container.sh
+  h_bd526ed2f1915d 1-66
+infra/hap/json5.js
+  h_bd526ed2f1915d 1-16
+infra/hap/ohos-env.sh
+  h_bd526ed2f1915d 1-27
+infra/hap/preflight.sh
+  h_bd526ed2f1915d 1-156
+infra/hap/verify_sign.sh
+  h_bd526ed2f1915d 1-72
+infra/inventory.json
+  h_bd526ed2f1915d 258-260
+infra/patchcheck/build-patchcheck-baseline.sh
+  h_bd526ed2f1915d 98-139,262-267
+infra/patchcheck/patchcheck_apply.py
+  h_bd526ed2f1915d 55,186-347,409-445,910-911,913-918,931-1003,1006-1034,1038-1043,1047-1048,1076-1079,1128-1133,1135,1145,1149-1153,1166-1167,1170
+infra/plan/ohplan/derive/consumers.py
+  h_bd526ed2f1915d 27
+infra/plan/ohplan/derive/jobs_hap.py
+  h_bd526ed2f1915d 1-29
+infra/plan/ohplan/derive/jobspec.py
+  h_bd526ed2f1915d 8
+infra/plan/ohplan/derive/seed.py
+  h_bd526ed2f1915d 17,22-23
+infra/plan/ohplan/lanes_model.py
+  h_bd526ed2f1915d 77-80
+infra/plan/ohplan/rules/inventory.py
+  h_bd526ed2f1915d 28-39
+infra/plan/out/nodes.json
+  h_bd526ed2f1915d 88-100
+infra/plan/out/runtime.json
+  h_bd526ed2f1915d 85
+infra/plan/out/seed.json
+  h_bd526ed2f1915d 4675-4730
+infra/plan/schema/plan-runtime.schema.json
+  h_bd526ed2f1915d 36-37
+infra/plan/schema/plan-seed.schema.json
+  h_bd526ed2f1915d 58,211
+infra/plan/tests/parity_families.json
+  h_bd526ed2f1915d 40-41
+infra/plan/tests/test_lib_plan.py
+  h_bd526ed2f1915d 588-593
+jenkinsfiles/hap-build.Jenkinsfile
+  h_bd526ed2f1915d 1-225
+jenkinsfiles/patch-check-gitee.Jenkinsfile
+  h_bd526ed2f1915d 233-246,271,276-280
+jenkinsfiles/patchcheck-baseline.Jenkinsfile
+  h_bd526ed2f1915d 74-82,87
+products.json
+  h_bd526ed2f1915d 161-169
+seed/plan_render.groovy
+  h_bd526ed2f1915d 476
+seed/tpl/hapbuild.groovy
+  h_bd526ed2f1915d 1-30
+tools/ci/push-effective.json
+  h_bd526ed2f1915d 20,99
+tools/ci/tests.d/ccache-home.json
+  h_bd526ed2f1915d 1-17
+tools/ci/tests.d/hap-build.json
+  h_bd526ed2f1915d 1-24
+tools/ci/tests.d/patchcheck.json
+  h_bd526ed2f1915d 4
+tools/deploy/targets.d/builder__image-candidate.json
+  h_bd526ed2f1915d 15
+tools/lane_fixtures.py
+  h_bd526ed2f1915d 37-39,118-123
+tools/publish-builder-image.sh
+  h_bd526ed2f1915d 25-27,38,46,51,73-76,79-87,122,130-131
+tools/test_builder_image_lock.py
+  h_bd526ed2f1915d 48-56,128,134,137-138,140-141,298-301,322,324-325,376,388,395-434,799,801,806,839,879-911,937,939,941,994-1068,1164-1218
+tools/test_ccache_link.py
+  h_bd526ed2f1915d 1-250
+tools/test_deploy_cli.py
+  h_bd526ed2f1915d 853-868
+tools/test_hap_build.py
+  h_bd526ed2f1915d 1-407
+tools/test_lanes_groovy.py
+  h_bd526ed2f1915d 639-641,644-646,651-653
+tools/test_patchcheck.py
+  h_bd526ed2f1915d 745,762,798,812,821,1105,1303-1576
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "00095401f3ffe13ee1f70040c712da697a2cb380",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}
