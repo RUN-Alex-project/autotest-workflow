@@ -1,0 +1,95 @@
+execution-agent/agent_service/automation/paths.py
+  s_9ca765ecb23f7d::t_195c6105121ec0 141
+  s_9ca765ecb23f7d::t_d2a56c21d91dc5 1,6,62,66,70,75,78-87,100-106,118,121-124,139
+  s_9ca765ecb23f7d::t_3dae5177d799c2 130
+execution-agent/automation-workspace/demo_case.py
+  s_9ca765ecb23f7d::t_2161b31c257f94 3,10
+frontend/src/views/exec/auto/run-configs.vue
+  s_9ca765ecb23f7d::t_e5c134fe2fb17d 10,12-13,250,257
+  s_9ca765ecb23f7d::t_c7684a3f4b65e6 93-103,321
+  s_9ca765ecb23f7d::t_3dae5177d799c2 115,324
+backend/apps/automation/README.md
+  s_9ca765ecb23f7d::t_c7684a3f4b65e6 219
+  s_9ca765ecb23f7d::t_7b44bfa845f0b7 262,370,412,424,429,431,433,435,445,447,477-478,483,492,494,515
+  s_9ca765ecb23f7d::t_3dae5177d799c2 80
+backend/apps/automation/tests.py
+  s_9ca765ecb23f7d::t_7804114e9d17c6 53,136,222,241,244,247,258,264,268,284,289-290,299,306,310-312,329,331,336-337
+backend/apps/agentservice/agent_mgmt/serializers.py
+  s_9ca765ecb23f7d::t_80ded2c17850e2 46
+frontend/src/views/envmgmt/agent/detail.vue
+  s_9ca765ecb23f7d::t_e5c134fe2fb17d 97-99,110,116,119-121,135,342-343,369,377,384
+backend/apps/automation/serializers_run_config.py
+  s_9ca765ecb23f7d::t_c7684a3f4b65e6 37
+  s_9ca765ecb23f7d::t_46baf04fae437d 54-55
+execution-agent/agent_service/runtime.py
+  s_9ca765ecb23f7d::t_3dae5177d799c2 86
+execution-agent/agent_service/inventory.py
+  s_9ca765ecb23f7d::t_36e075128728f7 35-37
+execution-agent/agent_service/automation/runner.py
+  s_9ca765ecb23f7d::t_36e075128728f7 75-76,80-87,339,345,354,362-363,365
+backend/apps/automation/services/task_create.py
+  s_9ca765ecb23f7d::t_9fb5e1ad07cebc 350-351
+  s_9ca765ecb23f7d::t_80ded2c17850e2 217
+frontend/src/views/exec/auto/task-form.vue
+  s_9ca765ecb23f7d::t_9dfa5ceb1d3912 540
+  s_9ca765ecb23f7d::t_047bad189e5a62 343,351,353
+  s_9ca765ecb23f7d::t_e5c134fe2fb17d 258-259,280,329,335-338,342,355-357,763,782-783,787,793-795
+execution-agent/tests/test_automation_runner.py
+  s_9ca765ecb23f7d::t_a6142028709455 7,10-12,17,19,21,29,32,36-37,40-41,166
+execution-agent/.env.example
+  s_9ca765ecb23f7d::t_eda8f392250724 53,56
+  s_9ca765ecb23f7d::t_fcacc8d803d816 54
+backend/apps/automation/tests_run_config.py
+  s_9ca765ecb23f7d::t_5168459aad8fc4 7
+  s_9ca765ecb23f7d::t_423aa3529b48f0 74,91,93-94
+backend/apps/automation/services/agent_jobs.py
+  s_9ca765ecb23f7d::t_80ded2c17850e2 76-77
+  s_9ca765ecb23f7d::t_9fb5e1ad07cebc 105
+backend/apps/agentservice/agent_mgmt/models.py
+  s_9ca765ecb23f7d::t_80ded2c17850e2 46-47
+execution-agent/agent_service/config.py
+  s_9ca765ecb23f7d::t_7a41378754d1dc 132
+  s_9ca765ecb23f7d::t_a0dae8dd8bd41f 139
+  s_9ca765ecb23f7d::t_619e199f0df5f6 131
+frontend/src/views/exec/auto/detail.vue
+  s_9ca765ecb23f7d::t_e5c134fe2fb17d 59,502,509,515,521
+  s_9ca765ecb23f7d::t_047bad189e5a62 58
+execution-agent/agent_service/automation/test_paths.py
+  s_9ca765ecb23f7d::t_fcacc8d803d816 12,18,23,28,41,48,53,70,82
+  s_9ca765ecb23f7d::t_047bad189e5a62 11,29-32
+backend/apps/automation/models.py
+  s_9ca765ecb23f7d::t_80ded2c17850e2 17,30,33,96
+backend/apps/automation/services/agents.py
+  s_9ca765ecb23f7d::t_67da88db84aca8 24,28,36-37,49,56,107
+  s_9ca765ecb23f7d::t_44e701549dad39 92-93,100-102,104,108-112
+  s_9ca765ecb23f7d::t_d5f6aa7420bfd0 77,79-80,85-86
+  s_9ca765ecb23f7d::t_46baf04fae437d 4,105-106,113-114
+backend/apps/agentservice/agent_mgmt/tests.py
+  s_9ca765ecb23f7d::t_a26f4dc075d5dc 80-81,86-90,102,150,159,194,202,216,229,231,244
+backend/apps/automation/serializers.py
+  s_9ca765ecb23f7d::t_3dae5177d799c2 66
+backend/apps/agentservice/agent_mgmt/services.py
+  s_9ca765ecb23f7d::t_46baf04fae437d 3,259-260
+  s_9ca765ecb23f7d::t_0c5a6cdf85814d 318,332,344,365
+execution-agent/README.md
+  s_9ca765ecb23f7d::t_35efc73ed5a294 178,180-186,188-189,192,196-197,239,244,248,250,252
+  s_9ca765ecb23f7d::t_5168459aad8fc4 199-200
+backend/apps/automation/migrations/0017_alter_autorunconfig_script_root.py
+  s_9ca765ecb23f7d::t_1fd0d9fbc0ab33 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "447bc244be9b32967114b5a4cf52d9eecc9ef25d",
+  "prompts": {},
+  "sessions": {
+    "s_9ca765ecb23f7d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c54-c555-7bd1-84fd-7870e35623d5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
