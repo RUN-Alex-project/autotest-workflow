@@ -2,6 +2,11 @@
 
 以 `autotest-strategy/references/handoff-contract.md` 中的 schema 为准。本 Skill 必须兼容 `strategy_interface` 1.1，并输出 `solution_interface` 1.0。
 
+`traceability[].requirement_ids` 按需求条目记录其明确给出的 IR -> SR -> AR
+父链，不得交叉拼接或推断缺失层级。未知或不完整父链保留已知 ID，并在
+`open_items` 中记录原文位置和待澄清项。`case_candidates[].requirement_ids`
+对由 AR 派生的候选保留该 AR 及同一父链中的已知父级 ID。
+
 ## 必须保留的 strategy_interface 字段
 
 - `document_status`、`project`、`scope`

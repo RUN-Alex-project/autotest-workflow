@@ -49,6 +49,16 @@ They do not expand evidence or metadata requirements into extra business actions
 or assertions, and they preserve supplied IDs, nodes, inputs, outputs, timeouts,
 and explicit absence criteria.
 
+Requirement parent chains are also design traceability. For each source
+requirement, read only the explicitly supplied IR -> SR -> AR IDs and their
+exact source location. Keep chains separate; do not cross-pair IDs from
+different entries or infer missing levels. Record each known chain in
+`solution.md` before writing case artifacts. Each automated case derived from
+an AR carries that AR and every known parent ID from its own chain in the
+existing `requirement_ids`; missing levels are recorded as clarification items.
+Parent IDs do not change business actions, thresholds, units, comparison
+directions, or result criteria.
+
 Before editing the target, `implement` classifies every saved input requirement
 as `EXISTING_CODE`, `CODE_GAP`, or `PLAN_REPORT`. Existing code, fixtures,
 logging, configuration, and recovery behavior satisfy a requirement without new

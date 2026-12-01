@@ -36,12 +36,18 @@ If the user did not name either action and the inputs do not make the choice una
 
 Read the requirement and only the project background actually supplied. Record:
 
-- IR/SR/AR IDs and requirement baseline;
+- each requirement's explicitly supplied IR -> SR -> AR parent chain, exact
+  source location, and requirement baseline;
 - target object and repository revision when supplied;
 - observable success criteria, timeout, input material, cleanup, and exclusions;
 - an independent JSON array of requirement IDs that must be associated with
   automated cases, when one is supplied;
 - missing inputs and conflicts.
+
+Keep parent chains separate per requirement. Do not cross-pair IDs from
+different entries or infer missing parents. If a chain is incomplete, record
+its exact source location and clarification; do not fabricate a complete
+chain.
 
 ### Ownership boundary
 
@@ -73,6 +79,10 @@ exactly one coverage disposition:
 
 Do not use `AUTOMATED_CASE` merely because a case title resembles the
 requirement. The source ID must appear in that case's `requirement_ids`.
+For a case derived from an AR, the existing `requirement_ids` must also retain
+every explicitly supplied parent ID from that AR's own chain. Parent IDs change
+traceability only; they must not change resource thresholds, units, comparison
+directions, business actions, or result criteria.
 `EXECUTION_PLAN` does not move a business action or result criterion out of the
 case.
 
@@ -80,11 +90,14 @@ case.
 
 Follow this order; do not draft the case handoff while decomposing the source:
 
-1. Before writing any output, split every item in the original requirement into
-   atomic clauses, then assign each clause to either `SOLUTION_CONTEXT` or
-   `CASE_BUSINESS`. A compound source item may produce both; never classify the
-   whole item together when it mixes an observable result with evidence or
-   execution metadata. Classify execution environment, capacity,
+1. Before writing any output, read each requirement's explicitly supplied
+   IR -> SR -> AR parent chain, then split every item in the original
+   requirement into atomic clauses and assign each clause to either
+   `SOLUTION_CONTEXT` or `CASE_BUSINESS`. Keep chains separate; never
+   cross-pair IDs from different requirements or infer a missing parent. A
+   compound source item may produce both; never classify the whole item
+   together when it mixes an observable result with evidence or execution
+   metadata. Classify execution environment, capacity,
    repository/image/sample versions, run identity, logging/evidence and
    resource recovery as `SOLUTION_CONTEXT`.
    Observable preparation markers, required case configuration, inputs/outputs,
@@ -94,13 +107,19 @@ Follow this order; do not draft the case handoff while decomposing the source:
    drafting outputs.
 2. Write `solution.md` before any case artifact. Include the item-by-item
    ownership classification and coverage disposition table, and place all
-   `SOLUTION_CONTEXT` there. `strategy.md` may be written before `solution.md`,
-   but `coverage-and-case.md`, `test_cases.yaml` and `test_cases.xmind` must not
-   exist before this step is complete.
+   `SOLUTION_CONTEXT` there. Record each known parent chain and its exact source
+   location in the traceability section before writing case artifacts.
+   `strategy.md` may be written before `solution.md`, but
+   `coverage-and-case.md`, `test_cases.yaml` and `test_cases.xmind` must not
+   exist before this step is complete. For an incomplete chain, record the
+   known IDs, exact source location, and `CLARIFICATION_REQUIRED` item.
 3. Derive `coverage-and-case.md` and `test_cases.yaml` only from the
    `CASE_BUSINESS` items. Do not carry `SOLUTION_CONTEXT` into case
    preconditions, actions, success criteria or `test_data`, and do not turn it
-   into additional source-facing behavior.
+   into additional source-facing behavior. For each automated case derived
+   from an AR, place that AR and every known parent ID from the same source
+   chain in the existing `requirement_ids`. Record unknown or incomplete parent
+   levels only as clarifications; do not guess IDs.
    Before rendering Zen, reconcile the YAML back to every `CASE_BUSINESS`
    atomic clause: retain each existing business action, marker, configuration
    field, timeout and output criterion, and add no post-result check or

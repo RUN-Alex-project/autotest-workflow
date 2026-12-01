@@ -198,6 +198,38 @@ def test_design_contract_requires_explicit_coverage_dispositions() -> None:
     assert "check_case_alignment.py" in text
 
 
+def test_design_contract_preserves_source_parent_chains() -> None:
+    skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    workflow = (
+        SKILL_ROOT / "references" / "workflow-contract.md"
+    ).read_text(encoding="utf-8")
+    reasoning = (
+        SKILL_ROOT / "references" / "solution" / "reasoning-chain.md"
+    ).read_text(encoding="utf-8")
+    template = (
+        SKILL_ROOT / "references" / "solution" / "template_schema.md"
+    ).read_text(encoding="utf-8")
+    handoff = (
+        SKILL_ROOT / "references" / "solution" / "handoff-contract.md"
+    ).read_text(encoding="utf-8")
+
+    for text in (skill, workflow, reasoning):
+        assert "IR -> SR -> AR" in text
+        assert "requirement_ids" in text
+        assert "cross-pair" in text or "交叉拼接" in text
+        assert "infer" in text or "猜测" in text
+
+    assert "before any case artifact" in skill
+    assert "before writing case artifacts" in workflow
+    assert "在生成 `coverage-and-case.md`" in reasoning
+    assert "AR ID" in template
+    assert "IR ID" in template
+    assert "SR ID" in template
+    assert "原文位置" in template
+    assert "traceability[].requirement_ids" in handoff
+    assert "case_candidates[].requirement_ids" in handoff
+
+
 def test_release_checker_accepts_release_and_rejects_an_extra_skill(
     tmp_path: Path,
 ) -> None:

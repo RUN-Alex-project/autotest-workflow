@@ -90,6 +90,17 @@ Step 8  风险分析
 - 依赖项（内部服务 / 第三方服务）
 - 部署架构（容器 / 物理机 / 设备端）
 
+#### 父链追溯
+
+- 以需求原文为唯一来源，逐条读取明确给出的 `IR -> SR -> AR` 父链及原文位置。
+- 多条需求分别保留各自的父链，不得把不同条目的 IR、SR、AR 交叉拼接，不得
+  猜测缺失层级。
+- 在生成 `coverage-and-case.md`、`test_cases.yaml` 和 Zen 之前，先把已知父链
+  写入 `solution.md` 的追溯部分；未知或不完整层级同时记录原文位置和待澄清项。
+- 每个由 AR 派生的自动化用例，在其既有 `requirement_ids` 中写入该 AR 以及同一
+  父链中所有明确给出的父级 ID。父级 ID 只增加追溯，不得改变资源条件、阈值、
+  单位或比较方向。
+
 **缺失补全**：
 - 系统设计缺失 → 从需求规格 + 策略文档技术栈推断模块架构，标 `[推断]`
 - 自动化约束缺失 → 按"标准 CI 环境 + 网络连接"默认估算，标 `[假设]`
@@ -101,6 +112,8 @@ Step 8  风险分析
   `EXECUTION_PLAN`、`CLARIFICATION_REQUIRED` 或 `EXCLUDED`。
 - `AUTOMATED_CASE` 必须落到实际用例 `requirement_ids`；`EXECUTION_PLAN`
   只承接环境、版本、容量、运行身份、日志/证据或恢复，不得吞掉业务判据。
+- `AUTOMATED_CASE` 的实际 `requirement_ids` 还必须保留同一来源链中明确给出的
+  父级 ID；`EXECUTION_PLAN` 不会因为父级追溯而从用例中移出业务判据。
 - 无法从原文消除的歧义标 `CLARIFICATION_REQUIRED`；排除项必须有原文依据。
 
 ---
