@@ -32,6 +32,9 @@ Output: scoped code changes plus an implementation plan, report, patch, collecti
 
 The same `id` appears exactly once in YAML and exactly once in Zen XMind. The pilot identifiers are `SR008_AR003` and `TC_GUI_043`; these are acceptance data, not a generic routing table.
 
+Coverage dispositions are design documentation, not additional YAML fields. Do
+not add a disposition field, schema, or Zen node for them.
+
 `test_data.node_id` identifies the intended pytest node when supplied. The implement action resolves the file and existing class/method from that value. It must not create a second collectable node for the same case ID.
 
 Exact-path absence means the named path has no directory entry; a dangling symbolic link is still a directory entry and counts as present.
@@ -52,11 +55,47 @@ logging, configuration, and recovery behavior satisfy a requirement without new
 code. Only an observable `CODE_GAP` may produce a source patch; evidence metadata
 belongs in the implementation plan or report.
 
+## Original-requirement coverage
+
+The `solution.md` atomic-clause disposition table and the
+`coverage-and-case.md` traceability matrix must account for every original
+requirement clause with exactly one disposition:
+
+- `AUTOMATED_CASE`: cite one or more case IDs whose actual
+  `requirement_ids` contain the source requirement ID.
+- `MANUAL_CHECK`: cite the retained manual check and why it is not automated.
+- `EXECUTION_PLAN`: cite the solution or execution-plan field that owns
+  environment, version, capacity, run identity, logging/evidence, or recovery.
+- `CLARIFICATION_REQUIRED`: cite the unresolved question and exact source
+  location.
+- `EXCLUDED`: cite the explicit source-backed exclusion reason.
+
+Use the existing case IDs, YAML fields, templates, and Zen format. The
+disposition does not redefine the source: `EXECUTION_PLAN` cannot absorb a
+business result, and `AUTOMATED_CASE` cannot be inferred from a title alone.
+
+When an independent JSON array of required automation requirement IDs is
+available, run:
+
+```powershell
+python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --input "<test_cases.yaml>"
+```
+
+The CLI checks the union of actual `test_cases[].requirement_ids` across all
+cases. A zero exit lists the required and actual covered IDs. A missing ID exits
+nonzero, reports the missing ID at `test_cases[].requirement_ids`, and blocks
+design handoff. This is separate from YAML/Zen alignment and does not validate
+whether an automated case is the appropriate business disposition.
+
+Without an independent baseline, record the association result as **design
+self-check** and state that independent coverage verification was not run.
+
 ## Conflict and error rules
 
 - A duplicate ID is an error. Report every duplicate with `test_cases[<index>].id`.
 - A missing success criterion is an error. Name `test_cases[<index>].success_criteria`.
 - A YAML/Zen field conflict is an error. Report the case ID, field, YAML path, and Zen path.
+- A malformed, empty, duplicate, or partially associated independent requirement baseline is an error.
 - An unreadable, unsafe, malformed, or ambiguous artifact is an error.
 - Do not silently normalize business IDs, steps, expected results, timeouts, inputs, or cleanup semantics.
   不得静默修正业务 ID、步骤、预期、超时、输入或清理语义。

@@ -1,7 +1,7 @@
 {
   "name": "autotest-workflow",
-  "version": "0.1.0",
-  "description": "Design source-backed automated tests and implement them as pytest code in a target repository.",
+  "version": "0.2.0",
+  "description": "Design source-backed automated tests, check requirement coverage, and implement them as pytest code in a target repository.",
   "author": {
     "name": "Autotest Workflow"
   },
@@ -16,7 +16,7 @@
   "interface": {
     "displayName": "Autotest Workflow",
     "shortDescription": "Design and implement automated tests",
-    "longDescription": "Use two explicit actions: design creates a test strategy, implementation plan, manual case, test_cases.yaml, and Zen XMind; implement applies saved cases to a target pytest repository and produces an executable plan.",
+    "longDescription": "Use two explicit actions: design creates a traceable test strategy, implementation plan, manual case, test_cases.yaml, and Zen XMind, with independent requirement coverage checks; implement applies saved cases to a target pytest repository and produces an executable plan.",
     "developerName": "Autotest Workflow",
     "category": "Engineering",
     "capabilities": [

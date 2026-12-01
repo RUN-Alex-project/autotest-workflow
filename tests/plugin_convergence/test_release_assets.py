@@ -41,6 +41,7 @@ REQUIRED_SCRIPTS = {
     "render_cases.py",
     "read_cases.py",
     "check_case_alignment.py",
+    "check_requirement_coverage.py",
     "check_release.py",
 }
 
@@ -72,7 +73,7 @@ def test_marketplace_exposes_one_relative_local_plugin() -> None:
 def test_manifest_exposes_exactly_one_visible_skill() -> None:
     manifest = _json(PLUGIN_ROOT / ".codex-plugin" / "plugin.json")
     assert manifest["name"] == "autotest-workflow"
-    assert manifest["version"] == "0.1.0"
+    assert manifest["version"] == "0.2.0"
     assert manifest["skills"] == "./skills/"
     skill_files = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
     assert skill_files == [SKILL_ROOT / "SKILL.md"]
@@ -160,6 +161,41 @@ def test_skill_routes_the_two_actions_without_default_loading_everything() -> No
     assert "Do not load all references" in text or "不要默认加载全部" in text
     assert "NOT_RUN" in text
     assert "resume" in text
+
+
+def test_design_contract_requires_explicit_coverage_dispositions() -> None:
+    text = "\n".join(
+        (
+            (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8"),
+            (
+                SKILL_ROOT / "references" / "workflow-contract.md"
+            ).read_text(encoding="utf-8"),
+            (
+                SKILL_ROOT
+                / "references"
+                / "solution"
+                / "template_schema.md"
+            ).read_text(encoding="utf-8"),
+            (
+                SKILL_ROOT
+                / "references"
+                / "case"
+                / "handoff-contract.md"
+            ).read_text(encoding="utf-8"),
+        )
+    )
+    for disposition in (
+        "AUTOMATED_CASE",
+        "MANUAL_CHECK",
+        "EXECUTION_PLAN",
+        "CLARIFICATION_REQUIRED",
+        "EXCLUDED",
+    ):
+        assert disposition in text
+    assert "check_requirement_coverage.py" in text
+    assert "design self-check" in text
+    assert "test_cases[].requirement_ids" in text
+    assert "check_case_alignment.py" in text
 
 
 def test_release_checker_accepts_release_and_rejects_an_extra_skill(

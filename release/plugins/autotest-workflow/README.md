@@ -26,7 +26,7 @@ codex plugin add autotest-workflow@autotest-local --json
 codex plugin list --marketplace autotest-local --json
 ```
 
-Confirm that the list reports `autotest-workflow`, version `0.1.0`, `installed=true`, and `enabled=true`. The `plugin add --json` output includes the actual `installedPath`; use that path when auditing the installed files.
+Confirm that the list reports `autotest-workflow`, version `0.2.0`, `installed=true`, and `enabled=true`. The `plugin add --json` output includes the actual `installedPath`; use that path when auditing the installed files.
 
 ## Invoke design
 
@@ -39,6 +39,21 @@ Use $autotest-workflow with the design action. Read the supplied requirement and
 ```text
 Use $autotest-workflow with the implement action. Use the supplied test_cases.yaml, matching test_cases.xmind, live pytest repository, and output directory. Follow the repository's current pytest and serial fixtures, update the existing node instead of adding a duplicate, produce the patch and implementation report, and do not run real-device execution.
 ```
+
+## Check independent requirement association
+
+When a separate JSON array of requirement IDs that must be associated with
+automated cases is available, run:
+
+```powershell
+python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --input "<test_cases.yaml>"
+```
+
+A complete association exits `0` and reports the required and actual covered
+IDs. Missing IDs exit nonzero and identify `test_cases[].requirement_ids`, which
+blocks design handoff. This check is separate from the existing YAML/Zen
+alignment script. Without an independent baseline, a design can report only a
+design self-check.
 
 ## Evidence status
 

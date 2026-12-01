@@ -17,6 +17,7 @@
 - 有界只读仓库探测、证据哈希失效检查、确定性单入口路由。
 - 无状态 `PytestAdapter`：真实 fixture/节点复用、L0-L3 验证计划，以及 fail-closed 的结果证据链。
 - `SR008_AR003 -> TC_GUI_043` 试点设计、路由、XMind/HTML 和 L2 单节点收集证据。
+- 原始要求五类覆盖处置，以及基于独立需求 ID JSON 基线的实际用例关联检查。
 
 GTest、通用 UITest、OpenHarmony UITest、JS/Native 双入口和统一编排/安装属于后续阶段，不能用本版本冒充已经交付。
 

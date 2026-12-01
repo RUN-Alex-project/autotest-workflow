@@ -1,6 +1,6 @@
 ---
 name: autotest-workflow
-description: "Design source-backed automated tests or implement saved manual cases in a target pytest repository. Use for requests that explicitly ask for `$autotest-workflow` with the `design` or `implement` action; this first release supports Zen XMind and a pytest pilot, not UI, gtest, generic routing, or resume."
+description: "Design source-backed automated tests or implement saved manual cases in a target pytest repository. Use for requests that explicitly ask for `$autotest-workflow` with the `design` or `implement` action; this release supports Zen XMind and a pytest pilot, not UI, gtest, generic routing, or resume."
 ---
 
 # autotest-workflow
@@ -39,6 +39,8 @@ Read the requirement and only the project background actually supplied. Record:
 - IR/SR/AR IDs and requirement baseline;
 - target object and repository revision when supplied;
 - observable success criteria, timeout, input material, cleanup, and exclusions;
+- an independent JSON array of requirement IDs that must be associated with
+  automated cases, when one is supplied;
 - missing inputs and conflicts.
 
 ### Ownership boundary
@@ -53,6 +55,27 @@ metadata requirements into extra business actions or assertions. Preserve every
 supplied case ID, node, input and output name, timeout, and explicit absence
 criterion.
 
+### Coverage dispositions
+
+The existing `SOLUTION_CONTEXT` / `CASE_BUSINESS` split controls what belongs
+in case business content. Separately, assign every original atomic requirement
+exactly one coverage disposition:
+
+- `AUTOMATED_CASE`: name the case whose actual `requirement_ids` contains the
+  source ID.
+- `MANUAL_CHECK`: name the manual check and why automation is not the selected
+  disposition.
+- `EXECUTION_PLAN`: name the solution or execution-plan location for
+  environment, version, capacity, run identity, logging/evidence, or recovery.
+- `CLARIFICATION_REQUIRED`: state the unresolved question and its exact source
+  location.
+- `EXCLUDED`: state the source-backed exclusion reason.
+
+Do not use `AUTOMATED_CASE` merely because a case title resembles the
+requirement. The source ID must appear in that case's `requirement_ids`.
+`EXECUTION_PLAN` does not move a business action or result criterion out of the
+case.
+
 ### Generation order
 
 Follow this order; do not draft the case handoff while decomposing the source:
@@ -66,11 +89,14 @@ Follow this order; do not draft the case handoff while decomposing the source:
    resource recovery as `SOLUTION_CONTEXT`.
    Observable preparation markers, required case configuration, inputs/outputs,
    business timeouts and result criteria remain `CASE_BUSINESS`; do not drop
-   them while moving environmental or evidence details to the solution.
+   them while moving environmental or evidence details to the solution. Assign
+   each atomic clause one coverage disposition from the list above before
+   drafting outputs.
 2. Write `solution.md` before any case artifact. Include the item-by-item
-   disposition and place all `SOLUTION_CONTEXT` there. `strategy.md` may be
-   written before `solution.md`, but `coverage-and-case.md`, `test_cases.yaml`
-   and `test_cases.xmind` must not exist before this step is complete.
+   ownership classification and coverage disposition table, and place all
+   `SOLUTION_CONTEXT` there. `strategy.md` may be written before `solution.md`,
+   but `coverage-and-case.md`, `test_cases.yaml` and `test_cases.xmind` must not
+   exist before this step is complete.
 3. Derive `coverage-and-case.md` and `test_cases.yaml` only from the
    `CASE_BUSINESS` items. Do not carry `SOLUTION_CONTEXT` into case
    preconditions, actions, success criteria or `test_data`, and do not turn it
@@ -79,10 +105,13 @@ Follow this order; do not draft the case handoff while decomposing the source:
    atomic clause: retain each existing business action, marker, configuration
    field, timeout and output criterion, and add no post-result check or
    implementation step that was not present in the original business
-   requirement.
+   requirement. In the traceability matrix, mirror every original atomic
+   requirement and its coverage disposition; cite the case, manual check,
+   execution-plan location, clarification, or exclusion reason.
 4. Validate the final `test_cases.yaml`, then render `test_cases.xmind` from that
    YAML. Never draft Zen independently before the YAML is final. Read back and
-   align the saved pair only after rendering.
+   align the saved pair only after rendering. If an independent requirement-ID
+   baseline was supplied, run the association check before handoff.
 
 ### References
 
@@ -123,7 +152,14 @@ test_cases.yaml
 test_cases.xmind
 ```
 
-`strategy.md` must cover scope, quality targets, test layers, framework choices, gates and regression, resources, risks, and traceability. `solution.md` must explain framework choice, environment topology, data, commands and expected evidence, CI/reporting, failure handling, and implementation order. `coverage-and-case.md` must contain a traceability matrix and a detailed manual case table. The documents must be generated for the supplied requirement; do not copy a frozen example answer.
+`strategy.md` must cover scope, quality targets, test layers, framework choices,
+gates and regression, resources, risks, and traceability. `solution.md` must
+explain framework choice, environment topology, data, commands and expected
+evidence, CI/reporting, failure handling, and implementation order.
+`coverage-and-case.md` must contain a traceability matrix with one explicit
+coverage disposition for every original atomic requirement, plus a detailed
+manual case table. The documents must be generated for the supplied
+requirement; do not copy a frozen example answer.
 
 Every case in `test_cases.yaml` must carry:
 
@@ -153,14 +189,27 @@ Generate Zen XMind and prove round-trip equality with the plugin scripts. From t
 python scripts/render_cases.py --input "<output>/test_cases.yaml" --output "<output>/test_cases.xmind"
 python scripts/read_cases.py --input "<output>/test_cases.xmind" --output "<output>/zen-readback.json"
 python scripts/check_case_alignment.py --input "<output>/test_cases.yaml" --xmind "<output>/test_cases.xmind"
+python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --input "<output>/test_cases.yaml"
 ```
 
-Run the commands from the output directory or any directory outside the skill. Use `--input`/`--output` absolute paths when needed. A zero exit from these commands proves deterministic document round-trip and field alignment only. Mark device execution as `NOT_RUN`.
+Run the commands from the output directory or any directory outside the skill.
+Use absolute paths when needed. Run `check_requirement_coverage.py` only when an
+independent JSON array baseline is available. It checks actual
+`test_cases[].requirement_ids` across all cases; on missing IDs it exits nonzero
+with the missing IDs and blocks design handoff. If no independent baseline is
+available, mark the result as **design self-check** and do not claim that
+independent requirement coverage was checked. The alignment command proves
+YAML/Zen parity only. Mark device execution as `NOT_RUN`.
 
 Before closing, check that:
 
 - every document is non-empty and contains no unfilled template placeholders;
-- every source requirement ID is represented;
+- every original atomic requirement has exactly one coverage disposition and is
+  represented in the traceability matrix;
+- every `AUTOMATED_CASE` source ID appears in an actual case
+  `requirement_ids`;
+- an independent requirement-ID baseline passed, or the result is explicitly
+  marked as design self-check;
 - every case ID is unique;
 - YAML and Zen contain the same preconditions, actions, success criteria, test data, timeout, cleanup, and routing;
 - no document claims that a device test passed.

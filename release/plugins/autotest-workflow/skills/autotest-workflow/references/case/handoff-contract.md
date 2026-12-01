@@ -24,3 +24,19 @@ case_candidates:
 ```
 
 若被测对象、actions 或 success_criteria 不完整，必须先索要具体用例；不得根据候选标题自行发明业务断言。
+
+## Original-requirement reconciliation
+
+`coverage-and-case.md` must reconcile every original atomic requirement with
+exactly one of `AUTOMATED_CASE`, `MANUAL_CHECK`, `EXECUTION_PLAN`,
+`CLARIFICATION_REQUIRED`, or `EXCLUDED`; `EXCLUDED` always carries its reason.
+For `AUTOMATED_CASE`, the cited source ID must occur in at least one actual
+case's `requirement_ids`; for `EXECUTION_PLAN`, cite the owning solution or
+execution-plan section.
+
+This is documentation reconciliation, not a new YAML or Zen field. When an
+independent requirements JSON array exists, use
+`check_requirement_coverage.py`; it reports missing IDs at
+`test_cases[].requirement_ids`. Without that independent baseline, label the
+result **design self-check** and do not claim independent coverage. The older
+`check_case_alignment.py` remains a YAML/Zen parity check only.

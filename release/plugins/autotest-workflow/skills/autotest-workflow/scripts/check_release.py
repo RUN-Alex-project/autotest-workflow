@@ -41,6 +41,7 @@ REQUIRED_SCRIPTS = {
     "render_cases.py",
     "read_cases.py",
     "check_case_alignment.py",
+    "check_requirement_coverage.py",
     "check_release.py",
 }
 
@@ -140,7 +141,7 @@ def check_release(root: Path) -> dict[str, Any]:
         )
     if (
         manifest.get("name") != "autotest-workflow"
-        or manifest.get("version") != "0.1.0"
+        or manifest.get("version") != "0.2.0"
         or manifest.get("skills") != "./skills/"
     ):
         raise ContractError(

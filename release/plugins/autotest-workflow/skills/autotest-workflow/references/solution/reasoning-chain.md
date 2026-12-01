@@ -94,6 +94,15 @@ Step 8  风险分析
 - 系统设计缺失 → 从需求规格 + 策略文档技术栈推断模块架构，标 `[推断]`
 - 自动化约束缺失 → 按"标准 CI 环境 + 网络连接"默认估算，标 `[假设]`
 
+**原始条款覆盖处置**：
+- 每条原始需求保留精确位置，拆成原子条款后分别标
+  `SOLUTION_CONTEXT` 或 `CASE_BUSINESS`。
+- 同一原子条款另分配唯一覆盖处置：`AUTOMATED_CASE`、`MANUAL_CHECK`、
+  `EXECUTION_PLAN`、`CLARIFICATION_REQUIRED` 或 `EXCLUDED`。
+- `AUTOMATED_CASE` 必须落到实际用例 `requirement_ids`；`EXECUTION_PLAN`
+  只承接环境、版本、容量、运行身份、日志/证据或恢复，不得吞掉业务判据。
+- 无法从原文消除的歧义标 `CLARIFICATION_REQUIRED`；排除项必须有原文依据。
+
 ---
 
 ## Step 3：推导测试范围与优先级
@@ -101,6 +110,8 @@ Step 8  风险分析
 **自动化范围矩阵**（从需求功能点映射）：
 - 纳入：高频核心路径 / 接口契约 / 回归用例
 - 排除：纯探索性 / 需要人工感知（视觉效果）/ 一次性数据迁移
+- 每个原始原子条款的处置必须进入 `solution.md` 第 1.5 节，并在
+  `coverage-and-case.md` 追溯矩阵中保持一致。
 
 **优先级矩阵**：
 | 优先级 | 适用范围 | 执行频率 |
