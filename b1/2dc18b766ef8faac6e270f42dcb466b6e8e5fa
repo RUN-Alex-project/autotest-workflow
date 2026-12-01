@@ -1,0 +1,23 @@
+docs/ai-light-daily/architecture.html
+  s_0837bfd145e99a::t_8640def71f1977 1-831
+docs/ai-light-daily/README.md
+  s_0837bfd145e99a::t_8640def71f1977 1-17
+README.md
+  s_0837bfd145e99a::t_8640def71f1977 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b12dc18b766ef8faac6e270f42dcb466b6e8e5fa",
+  "prompts": {},
+  "sessions": {
+    "s_0837bfd145e99a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e95c-e381-7531-9f06-8bc96f53e88b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
