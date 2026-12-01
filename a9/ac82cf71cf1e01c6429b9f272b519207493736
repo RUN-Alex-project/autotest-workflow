@@ -1,0 +1,35 @@
+open_source/codegraph/__tests__/security.test.ts
+  s_a1ed7198bde0fd::t_bb49e1c7e8e0a2 22,254,256,278-282,287-289,294-305
+open_source/codegraph/src/extraction/index.ts
+  s_a1ed7198bde0fd::t_490436245b0c8b 445-447,463-466,968,998,1059-1060,1294-1296,1328-1329,1479-1481,1860-1861,2152-2153,2202-2203,2622-2623,2727-2728,2773-2774
+open_source/codegraph/src/index.ts
+  s_a1ed7198bde0fd::t_2936b3d61adefc 1319-1320
+open_source/codegraph/src/resolution/frameworks/cargo-workspace.ts
+  s_a1ed7198bde0fd::t_25de07513c8750 12,205-206,212
+open_source/codegraph/src/resolution/import-resolver.ts
+  s_a1ed7198bde0fd::t_7c05d39dbe9283 12,403-404,416-417,453
+open_source/codegraph/src/resolution/index.ts
+  s_a1ed7198bde0fd::t_17cbc9def4c342 31,230-231,394,417-427,433-434,551-555,583-584
+open_source/codegraph/src/resolution/name-matcher.ts
+  s_a1ed7198bde0fd::t_10a8e04c2bf283 9,676-741,747,749-772,783-786,865,879,904,907-908,917,1230
+open_source/codegraph/src/resolution/workspace-packages.ts
+  s_a1ed7198bde0fd::t_aeb2b3d62777ff 30,62,87-114,125,134,170-171,189,191,193,209,216,270,285,327-328,334-335,338,351,353
+open_source/codegraph/src/utils.ts
+  s_a1ed7198bde0fd::t_206f16d3e5207a 81,84-85,87-88,90-95,97-104,106-117,119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a9ac82cf71cf1e01c6429b9f272b519207493736",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+README.md
+  s_e2ca91e9a91a88::t_e2946646459550 10,16-17
+docs/architecture.md
+  s_e2ca91e9a91a88::t_e2946646459550 5-6
+docs/ai-light-test-architecture.html
+  s_e2ca91e9a91a88::t_9639f9ce8572aa 1-1684
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "258e72bb4f949d85c5877a4bb0d450cba2ed9e57",
+  "prompts": {},
+  "sessions": {
+    "s_e2ca91e9a91a88": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e983-6122-7d62-8f36-bde413496162",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+applications_screen_saver/entry/src/main/ets/screensaver/ScreenSaverConfig.ets
+  s_73fffda855ff3d::t_8f6866f361d3b5 66-68
+applications_screen_saver/README.md
+  s_73fffda855ff3d::t_ea4b27104a33c4 77,81-83
+applications_screen_saver/entry/src/main/ets/pages/ScreenSaver.ets
+  s_73fffda855ff3d::t_f7ea9abd50184b 225-226,245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2777489f0b4deec4ce52ac3541a1da9984de1dc1",
+  "prompts": {},
+  "sessions": {
+    "s_73fffda855ff3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc9a3195-70e7-422d-96e7-f9102c62a629",
+        "model": "qianfan-vl-v1.1"
+      },
+      "human_author": "xiao-huiyu <xiaohuiyu1@h-partners.com>"
+    }
+  }
+}

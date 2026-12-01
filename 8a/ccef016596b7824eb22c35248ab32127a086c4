@@ -1,0 +1,25 @@
+apps/cv610_ev_board/references/companion_terminal/testkit/backup_test.py
+  s_7a5dd63cdc43bd::t_61ef4f5eb34d5f 42,179,252,297
+apps/cv610_ev_board/references/companion_terminal/source/backup/companion_backup.c
+  s_7a5dd63cdc43bd::t_61ef4f5eb34d5f 1992-1996
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_7a5dd63cdc43bd::t_61ef4f5eb34d5f 96
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_61ef4f5eb34d5f 40-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8accef016596b7824eb22c35248ab32127a086c4",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+apps/cv610_ev_board/references/companion_terminal/patch/0005-pwm-core-always-enable.patch
+  h_95f618679dcfbe 1-33
+apps/cv610_ev_board/references/companion_terminal/patch/apply_patches.sh
+  h_95f618679dcfbe 55,61,71,76-100
+apps/cv610_ev_board/references/companion_terminal/patch/revert_patches.sh
+  h_95f618679dcfbe 20-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d8fa606d5b51b099fa1ff079cfa66bbe4eb64611",
+  "prompts": {},
+  "humans": {
+    "h_95f618679dcfbe": {
+      "author": "cst <censhiting@h-partners.com>"
+    }
+  }
+}

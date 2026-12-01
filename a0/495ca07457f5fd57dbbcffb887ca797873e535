@@ -1,0 +1,25 @@
+backend/apps/env_mgmt/serializers/iface.py
+  s_4cd941aef9808e::t_17df6ec282fd48 142-150
+  s_4cd941aef9808e::t_275f579c6ae182 152-155
+  s_4cd941aef9808e::t_67ca67608dadd9 176-179
+backend/apps/env_mgmt/tests_iface.py
+  s_4cd941aef9808e::t_adb2969ddfc755 172-188,190-202
+  s_4cd941aef9808e::t_730ecca1421038 11
+  s_4cd941aef9808e::t_79e9ca961c3139 189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a0495ca07457f5fd57dbbcffb887ca797873e535",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "unknown"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

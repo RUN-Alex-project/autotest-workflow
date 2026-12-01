@@ -1,0 +1,57 @@
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/case-intake.md
+  s_8a15b51a3da8a3::t_a12fb2ebe6812d 1-86
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/handoff-contract.md
+  s_8a15b51a3da8a3::t_cf3b1f5d202f65 1-26
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/pytest-template.md
+  s_8a15b51a3da8a3::t_f18fc64e1136a4 1-269
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/repo-conventions.md
+  s_8a15b51a3da8a3::t_aed4adaf2cc3d0 1-66
+release/plugins/autotest-workflow/skills/autotest-workflow/references/solution/domain-embedded.md
+  s_8a15b51a3da8a3::t_c8f9da0b5af1b3 1-177
+release/plugins/autotest-workflow/skills/autotest-workflow/references/solution/handoff-contract.md
+  s_8a15b51a3da8a3::t_4cb82b0b808e54 1-39
+release/plugins/autotest-workflow/skills/autotest-workflow/references/solution/reasoning-chain.md
+  s_8a15b51a3da8a3::t_bab266be1d9b84 1-202
+release/plugins/autotest-workflow/skills/autotest-workflow/references/solution/template_schema.md
+  s_8a15b51a3da8a3::t_c0f7d77c554eb4 1-759
+release/plugins/autotest-workflow/skills/autotest-workflow/references/strategy/handoff-contract.md
+  s_8a15b51a3da8a3::t_7fdb82312fba17 1-58
+release/plugins/autotest-workflow/skills/autotest-workflow/references/strategy/input-catalog.md
+  s_8a15b51a3da8a3::t_6487f5b2d5af2c 1-130
+release/plugins/autotest-workflow/skills/autotest-workflow/references/strategy/output-template.md
+  s_8a15b51a3da8a3::t_ba27734b6d8ab2 1-433
+release/plugins/autotest-workflow/skills/autotest-workflow/references/strategy/reasoning-chain.md
+  s_8a15b51a3da8a3::t_5b126a54bff29b 1-248
+release/plugins/autotest-workflow/skills/autotest-workflow/references/strategy/self-check.md
+  s_8a15b51a3da8a3::t_af539e4e1fad50 1-31
+release/plugins/autotest-workflow/skills/autotest-workflow/scripts/archives.py
+  s_8a15b51a3da8a3::t_dce806a4e6aaa7 1-368
+release/plugins/autotest-workflow/skills/autotest-workflow/scripts/hashes.py
+  s_8a15b51a3da8a3::t_2edb3ff67015ba 1-38
+tests/plugin_convergence/expected/h264/semantic.json
+  s_8a15b51a3da8a3::t_ec9c34ec323ccc 1-56
+tests/plugin_convergence/expected/h264/test_cases.yaml
+  s_8a15b51a3da8a3::t_94df8430fc9e4f 1-63
+tests/plugin_convergence/test_implement_contract.py
+  s_8a15b51a3da8a3::t_25cba1060f8062 1-117
+tests/plugin_convergence/test_release_assets.py
+  s_8a15b51a3da8a3::t_e4833a21dbd47f 1-217
+tests/plugin_convergence/test_xmind_roundtrip.py
+  s_8a15b51a3da8a3::t_3a28387363d239 1-251
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aae51e55d0766fd12f8051e8f32049eacec76ea2",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
