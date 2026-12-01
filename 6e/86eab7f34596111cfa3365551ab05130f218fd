@@ -1,0 +1,35 @@
+backend/apps/agentservice/board_flash/tests.py
+  s_4cd941aef9808e::t_d78ed3baee7a2b 81,87,91-97,824
+  s_4cd941aef9808e::t_7b74dc890b0a4e 775,779-781,788-789,803-804,807-823
+frontend/src/views/envmgmt/board/flash/FlashDialog.vue
+  s_4cd941aef9808e::t_037c671147fe6e 83
+  s_4cd941aef9808e::t_5b59d563e21541 218
+  s_4cd941aef9808e::t_0f447b4e70fa33 219
+backend/apps/agentservice/board_flash/serializers.py
+  s_4cd941aef9808e::t_e1a5a467737026 71-73
+  s_4cd941aef9808e::t_16a0e0ddda0328 19-22
+backend/apps/agentservice/board_flash/services.py
+  s_4cd941aef9808e::t_dced3e4672ac91 492,496-498
+  s_4cd941aef9808e::t_64b96e1fb6025d 116
+  s_4cd941aef9808e::t_29713d94f46555 1
+  s_4cd941aef9808e::t_b1765d351eed40 183,189-191
+  s_4cd941aef9808e::t_675a48d5d20bf2 86-105
+frontend/src/views/envmgmt/board/detail.vue
+  s_4cd941aef9808e::t_9fffbf54d9a46a 474-475
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6e86eab7f34596111cfa3365551ab05130f218fd",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

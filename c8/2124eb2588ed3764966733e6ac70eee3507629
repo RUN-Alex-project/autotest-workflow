@@ -1,0 +1,114 @@
+docs/mp670.md
+  h_bd526ed2f1915d 23,34,36-43,48-53,59-62,71,88-92,100,128,166,171,304-347
+docs/products/mp670.md
+  h_bd526ed2f1915d 8
+docs/products/mp670asan.md
+  h_bd526ed2f1915d 10,35-42
+docs/products/mp670kasan.md
+  h_bd526ed2f1915d 9
+docs/products/mp730mp.md
+  h_bd526ed2f1915d 62-69
+docs/products/mp735.md
+  h_bd526ed2f1915d 78-85
+docs/products/xinjiang.md
+  h_bd526ed2f1915d 72,74-78
+docs/reference/change-effects.md
+  h_bd526ed2f1915d 87
+infra/builder-image/oh-ai-verify.sh
+  h_bd526ed2f1915d 360-362,491
+infra/burner/bin/mp730-network.py
+  h_bd526ed2f1915d 43-44,47
+infra/burner/burners/qa-bench01/mp730-boards.conf
+  h_bd526ed2f1915d 2,75
+infra/burner/oh-smoke/profiles/mp670.yaml
+  h_bd526ed2f1915d 1-4,27
+infra/gen-from-inventory.py
+  h_bd526ed2f1915d 5,22,28-32
+infra/inventory.json
+  h_bd526ed2f1915d 4-5,23-26,138,140-141,156,215,219,262,284,303,308-309,311,441,445-446,450-451,455-460,466-467
+infra/inventory.test.json
+  h_bd526ed2f1915d 1-613
+infra/patchcheck/build-patchcheck-baseline.sh
+  h_bd526ed2f1915d 57-60,70,171,190,245,250-252,258-267,271-278,311,316-353,356-381,385,388-402,494,497-528,538-539,541-542,544,568-588
+infra/patchcheck/patchcheck.py
+  h_bd526ed2f1915d 2,5-7,9-29,158,242,244-245,248-250,260,265-273,277,279,281-282,284,293-294,296,301,360
+infra/patchcheck/patchcheck_apply.py
+  h_bd526ed2f1915d 325-471,478-480,482-488,690-709,716,719,722-724,734,738,750-751,757-758,851-862,903-911,913-915,917,927
+infra/plan/out/burner/qa-bench01.json
+  h_bd526ed2f1915d 23-24
+infra/plan/out/model.json
+  h_bd526ed2f1915d 182-183,186-187,338,377,414,436,458,502,593,668,883
+infra/plan/out/portal.json
+  h_bd526ed2f1915d 508,528,568,578,588
+infra/plan/out/seed.json
+  h_bd526ed2f1915d 2561,2658,2956,3060,3351
+infra/plan/schema/effect-steps.json
+  h_bd526ed2f1915d 120-121,123-124,130,133-134,136-138,144
+infra/plan/tests/golden/p3-08-bench01.json
+  h_bd526ed2f1915d 27-28
+infra/plan/tests/test_author.py
+  h_bd526ed2f1915d 233-238,240,245
+infra/plan/tests/test_cienv_parity.py
+  h_bd526ed2f1915d 22,170-201,298,301
+infra/plan/tests/test_cronhash.py
+  h_bd526ed2f1915d 63-70
+infra/portal/web/portal.html
+  h_bd526ed2f1915d 1851
+infra/registry/variants/mp670-v1.json
+  h_bd526ed2f1915d 7
+infra/roles/11-jenkins-init.sh
+  h_bd526ed2f1915d 63-64,106,108-109,118
+infra/vm/clone-vm.sh
+  h_bd526ed2f1915d 28-33
+jenkinsfiles/patch-check-gitee.Jenkinsfile
+  h_bd526ed2f1915d 238-256,258-259,297,299,374,396,403-425,427-428
+jenkinsfiles/patchcheck-baseline.Jenkinsfile
+  h_bd526ed2f1915d 42-48,58-63
+products.json
+  h_bd526ed2f1915d 374-375,439-440,485,513-514,586-587,595,608-609,617
+tools/apply-router-hosts.sh
+  h_bd526ed2f1915d 20-25,29
+tools/ci/tests.d/patchcheck.json
+  h_bd526ed2f1915d 4
+tools/deploy.sh
+  h_bd526ed2f1915d 4-6
+tools/deploy/deploy.py
+  h_bd526ed2f1915d 53,124-170,514-519,524,528-534,539,547-548,551,555-557,560,568,590-594,598-599,607-618,621-631,1066,1084,1116,1397,1662,1665,1674,1677-1678,2122,2166,2205,2227-2231
+tools/deploy/drift.py
+  h_bd526ed2f1915d 424
+tools/deploy/guards.py
+  h_bd526ed2f1915d 269-273
+tools/lib/deploy-guard.sh
+  h_bd526ed2f1915d 214-233,235-239,482-485
+tools/test_board_network.py
+  h_bd526ed2f1915d 178-181
+tools/test_build_config.py
+  h_bd526ed2f1915d 496-498,623,801-805,817,819-824,833,880-881,885-886
+tools/test_deploy_cli.py
+  h_bd526ed2f1915d 80,186,241-245,324,328,675-677,681,832-916
+tools/test_deploy_drift.py
+  h_bd526ed2f1915d 88-89
+tools/test_ops_agent.py
+  h_bd526ed2f1915d 69-74,86
+tools/test_patchcheck.py
+  h_bd526ed2f1915d 2,15,253,259-261,265,269-271,273-274,285,287,290,294-295,297-298,306-323,334,355,374,380-382,591-647,768-806,865,888,917,922-987,1073,1075-1076,1078-1080,1082,1105-1107,1112-1118,1262
+tools/test_relay_integration.py
+  h_bd526ed2f1915d 368-384,613,617
+tools/testdata/build-config-mp670-asan.xml
+  h_bd526ed2f1915d 31,33-35,37-40,42-50
+tools/testdata/build-config-mp670-kasan.xml
+  h_bd526ed2f1915d 31,33-35,37-40,42-50
+tools/testdata/build-config-mp670.xml
+  h_bd526ed2f1915d 12,31,33-35,37-40,42-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c82124eb2588ed3764966733e6ac70eee3507629",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}

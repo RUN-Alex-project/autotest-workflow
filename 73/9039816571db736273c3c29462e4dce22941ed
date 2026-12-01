@@ -1,0 +1,54 @@
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  h_95f618679dcfbe 11-16,23-28
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  h_95f618679dcfbe 96,238-244
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  h_95f618679dcfbe 8
+apps/cv610_ev_board/references/companion_terminal/docs/养成系统设计.md
+  h_95f618679dcfbe 11,158,162-296
+apps/cv610_ev_board/references/companion_terminal/patch/0004-pwm-core-reapply-when-enabled.patch
+  h_95f618679dcfbe 1-21
+apps/cv610_ev_board/references/companion_terminal/patch/apply_patches.sh
+  h_95f618679dcfbe 64-72
+apps/cv610_ev_board/references/companion_terminal/patch/revert_patches.sh
+  h_95f618679dcfbe 20-23
+apps/cv610_ev_board/references/companion_terminal/rootfs/companion_service
+  h_95f618679dcfbe 69-72,175-184
+apps/cv610_ev_board/references/companion_terminal/rootfs/package_image.py
+  h_95f618679dcfbe 192
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  h_95f618679dcfbe 6,3248-3253,3280
+apps/cv610_ev_board/references/companion_terminal/source/interaction/farm.c
+  h_95f618679dcfbe 1-1573
+apps/cv610_ev_board/references/companion_terminal/source/interaction/farm.h
+  h_95f618679dcfbe 1-244
+apps/cv610_ev_board/references/companion_terminal/source/interaction/farm_ui.c
+  h_95f618679dcfbe 1-1084
+apps/cv610_ev_board/references/companion_terminal/source/interaction/farm_ui.h
+  h_95f618679dcfbe 1-27
+apps/cv610_ev_board/references/companion_terminal/source/interaction/pet.c
+  h_95f618679dcfbe 545-566,628-635
+apps/cv610_ev_board/references/companion_terminal/source/interaction/pet.h
+  h_95f618679dcfbe 83-84
+apps/cv610_ev_board/references/companion_terminal/source/interaction/screen.c
+  h_95f618679dcfbe 6-7,70-72,214-224,266-269,275-282,291,1119-1126,1238-1241,3544-3547,3559-3564,3590-3591
+apps/cv610_ev_board/references/companion_terminal/source/interaction/screen.h
+  h_95f618679dcfbe 112-113
+apps/cv610_ev_board/references/companion_terminal/source/media/media_cv610.c
+  h_95f618679dcfbe 127-131,411-413,419-425,511-523,1423
+apps/cv610_ev_board/references/companion_terminal/testkit/farm_test.c
+  h_95f618679dcfbe 1-400
+apps/cv610_ev_board/references/companion_terminal/testkit/screen_test.c
+  h_95f618679dcfbe 3-5,416-483,557
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "739039816571db736273c3c29462e4dce22941ed",
+  "prompts": {},
+  "humans": {
+    "h_95f618679dcfbe": {
+      "author": "cst <censhiting@h-partners.com>"
+    }
+  }
+}
