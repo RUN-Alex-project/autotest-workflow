@@ -1,0 +1,21 @@
+tools/test_builder_container.py
+  s_9e434f3d2e9dc8::t_a58623a5f75023 49-66,73
+  s_9e434f3d2e9dc8::t_b65feaa0def583 353-360
+  s_9e434f3d2e9dc8::t_2b93e4501297e5 462-464,467
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "089e6ac342e4c1bddbebac501aa1dce7dc580e69",
+  "prompts": {},
+  "sessions": {
+    "s_9e434f3d2e9dc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e933cbf5-34ef-4343-9fc4-a8b8301ed8df",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

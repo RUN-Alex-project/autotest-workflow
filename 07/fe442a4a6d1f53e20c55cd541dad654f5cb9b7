@@ -1,0 +1,26 @@
+infra/patchcheck/patchcheck_apply.py
+  s_9e434f3d2e9dc8::t_1bca3351399c4a 1037,1044-1045
+  s_9e434f3d2e9dc8::t_a804fbec8a1cc0 1009,1012-1013,1015-1022,1025-1036,1038,1040-1043,1046-1048,1050,1054-1059
+  s_9e434f3d2e9dc8::t_97108e1306bc2c 910-933,1008,1010-1011,1014,1024,1049,1051-1053,1060-1061,1068-1070
+tools/test_patchcheck.py
+  s_9e434f3d2e9dc8::t_121eaa4e5b063f 1215-1217,1220-1221
+  s_9e434f3d2e9dc8::t_3a19ff88ea741f 1183-1192
+  s_9e434f3d2e9dc8::t_61c65c4a9ff555 13
+  s_9e434f3d2e9dc8::t_dbbdef02f8bcf5 1369-1376,1378,1381-1383,1385-1438,1440-1442,1444-1446,1448-1477
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "07fe442a4a6d1f53e20c55cd541dad654f5cb9b7",
+  "prompts": {},
+  "sessions": {
+    "s_9e434f3d2e9dc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e933cbf5-34ef-4343-9fc4-a8b8301ed8df",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

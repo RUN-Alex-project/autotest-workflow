@@ -1,0 +1,14 @@
+infra/inventory.json
+  h_bd526ed2f1915d 305-306
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6d45a238f12dad3bb0e2d224adade51289de9fa1",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}

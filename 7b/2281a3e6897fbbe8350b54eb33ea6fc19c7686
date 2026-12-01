@@ -1,0 +1,21 @@
+docs/API-K8S.md
+  s_a1ed7198bde0fd::t_d9efde8cd7c007 184,221,229
+src/nl_query_server.py
+  s_a1ed7198bde0fd::t_d9efde8cd7c007 21,128,547,626,697
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7b2281a3e6897fbbe8350b54eb33ea6fc19c7686",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

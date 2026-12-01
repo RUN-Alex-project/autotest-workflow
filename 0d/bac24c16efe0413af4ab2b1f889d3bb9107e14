@@ -1,0 +1,27 @@
+README.md
+  s_8a15b51a3da8a3::t_f8cac44a845dd8 20
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/handoff-contract.md
+  s_8a15b51a3da8a3::t_e249a8f6a55303 27-42
+release/plugins/autotest-workflow/skills/autotest-workflow/references/solution/reasoning-chain.md
+  s_8a15b51a3da8a3::t_36aa85e0e9a089 97-105,113-114
+release/plugins/autotest-workflow/skills/autotest-workflow/references/solution/template_schema.md
+  s_8a15b51a3da8a3::t_85a89bf1bd05bd 120-125,325-333,762
+tests/plugin_convergence/test_release_assets.py
+  s_8a15b51a3da8a3::t_0f0eac9504b171 44,76,166-200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0dbac24c16efe0413af4ab2b1f889d3bb9107e14",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
