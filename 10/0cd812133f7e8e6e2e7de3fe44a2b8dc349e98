@@ -1,0 +1,16 @@
+release/plugins/autotest-workflow/skills/autotest-workflow/SKILL.md
+  h_0c89300c9df555 56-86
+release/plugins/autotest-workflow/skills/autotest-workflow/references/workflow-contract.md
+  h_0c89300c9df555 37-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "100cd812133f7e8e6e2e7de3fe44a2b8dc349e98",
+  "prompts": {},
+  "humans": {
+    "h_0c89300c9df555": {
+      "author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
