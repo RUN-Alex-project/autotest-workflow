@@ -1,0 +1,94 @@
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_7a5dd63cdc43bd::t_133bd602424a21 112,480,485-486,494
+apps/cv610_ev_board/references/companion_terminal/source/backup/companion_backup.c
+  s_7a5dd63cdc43bd::t_90bc1378246ffb 1303,1325,1338
+  s_7a5dd63cdc43bd::t_ad9586c04180dd 121,486,1299-1301,1311-1316,1341
+  s_7a5dd63cdc43bd::t_90d4703b947e36 644,2089-2096,2168,2173,2181-2182,2236,2242,2245,2248-2250,2254,2260-2262
+  s_7a5dd63cdc43bd::t_65cf076c5d3656 1806,1841,1866,1880
+  s_7a5dd63cdc43bd::t_1efc4c1e33f383 2060,2069-2077
+  s_7a5dd63cdc43bd::t_29b15d1695a7d8 202
+  s_7a5dd63cdc43bd::t_74a22d71b852da 1631-1643
+  s_7a5dd63cdc43bd::t_d63e878b251261 40,1207
+  s_7a5dd63cdc43bd::t_91c9a4a24bec74 1-14,16-39,41-48,50-90,92-120,122-126,133-171,173-174,180-201,203-485,487-488,490-643,645-673
+  s_7a5dd63cdc43bd::t_9464b31f759ba0 1492,1644,1750-1759,1774
+  s_7a5dd63cdc43bd::t_eeaafad62d5c6f 489,1471
+  s_7a5dd63cdc43bd::t_b1dedb1e3c9b6e 91,785-798
+  s_7a5dd63cdc43bd::t_868e27548b6be4 1144-1206,1208-1295,1297-1298,1302,1304-1310,1317-1324,1326-1337,1339-1340,1342-1344,1346-1470,1472-1491,1493-1525,1527-1528,1530-1532,1534-1536,1538-1540,1542-1552,1555-1556
+  s_7a5dd63cdc43bd::t_6ebbcf7fab9047 1820-1840,1842-1865,1867-1879,1881-2059,2061-2068,2078-2088,2097-2167,2169-2172,2174-2175,2177-2180,2183-2189,2191-2208,2210-2235,2237-2241,2243-2244,2246-2247,2255-2259,2263-2285,2292-2335
+  s_7a5dd63cdc43bd::t_28969b27f97a24 2190,2209
+  s_7a5dd63cdc43bd::t_946ecdedc19a2e 49,127-132
+  s_7a5dd63cdc43bd::t_7e392e1cbbf242 15,172,175-179,1526,1529,1533,1537,1541
+  s_7a5dd63cdc43bd::t_2854009283513a 674-784,799-1143
+  s_7a5dd63cdc43bd::t_fa1e1606ea7eab 1557-1630,1645-1749,1760-1773,1775-1790,1795,1805,1807-1819
+  s_7a5dd63cdc43bd::t_d33e380110d7d1 2176
+  s_7a5dd63cdc43bd::t_a65631b7a66bc1 1553-1554
+  s_7a5dd63cdc43bd::t_924d9db8171fb1 1296,1345
+  s_7a5dd63cdc43bd::t_e55c534d57f132 1791-1794,1796-1804
+  s_7a5dd63cdc43bd::t_74a1c5107d9fd8 2251-2253
+  s_7a5dd63cdc43bd::t_dd61c2326b7b68 2286-2291
+apps/cv610_ev_board/references/companion_terminal/cmake/compression.cmake
+  s_7a5dd63cdc43bd::t_96e571d6147266 12-14
+apps/cv610_ev_board/references/companion_terminal/docs/上下文记忆与模型交接.md
+  s_7a5dd63cdc43bd::t_f9e6c6c016935b 16-17,91
+apps/cv610_ev_board/references/companion_terminal/source/app/companionctl.c
+  s_7a5dd63cdc43bd::t_92931bfbcceb9c 400
+  s_7a5dd63cdc43bd::t_8fa32de45f1927 19,369-385,399,401-418
+apps/cv610_ev_board/references/companion_terminal/rootfs/package_image.py
+  s_7a5dd63cdc43bd::t_e44e2411c9581b 180
+apps/cv610_ev_board/references/companion_terminal/testkit/backup_test.py
+  s_7a5dd63cdc43bd::t_64c1a5cd2a4f08 24,31,232-251
+  s_7a5dd63cdc43bd::t_4ca05e4661ebfd 102-103
+  s_7a5dd63cdc43bd::t_0ca98c9bf84baa 191,223-231
+  s_7a5dd63cdc43bd::t_866473d884ea48 70
+  s_7a5dd63cdc43bd::t_7449b16b425bce 106,109-113,115,132,136-143,147,160,165,174,185,259
+  s_7a5dd63cdc43bd::t_c716193f533a06 163
+  s_7a5dd63cdc43bd::t_3e0767e64337c5 166-167
+  s_7a5dd63cdc43bd::t_736607637114f7 1-23,25-30,32-69,71-101,104-105,107-108,114,116-131,133-135,144-146,148-159,161-162,164,168-173,175-184,186-190,192-222,252-258,260-281
+apps/cv610_ev_board/references/companion_terminal/rootfs/CMakeLists.txt
+  s_7a5dd63cdc43bd::t_e44e2411c9581b 25
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_7a5dd63cdc43bd::t_c3a46359d4e9d6 101-109,111-129
+  s_7a5dd63cdc43bd::t_759f96ac893889 110
+  s_7a5dd63cdc43bd::t_5833be0212d6af 100
+apps/cv610_ev_board/references/companion_terminal/docs/应用升级与回退.md
+  s_7a5dd63cdc43bd::t_36d4170818f2ae 50,93-112
+  s_7a5dd63cdc43bd::t_2fbc2c473ecaed 113
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_7a5dd63cdc43bd::t_11b33d2cd9e833 11
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_f36700ba724cac 3
+  s_7a5dd63cdc43bd::t_4e971e4fdf62ce 7
+  s_7a5dd63cdc43bd::t_a09fde9e5a8107 8
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_7a5dd63cdc43bd::t_bf8de8536e5a89 96
+  s_7a5dd63cdc43bd::t_b2a485746de5a9 95
+apps/cv610_ev_board/references/companion_terminal/rootfs/app_package.py
+  s_7a5dd63cdc43bd::t_e44e2411c9581b 26,142-143,222
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_759f96ac893889 21-23
+  s_7a5dd63cdc43bd::t_4e971e4fdf62ce 52-76
+  s_7a5dd63cdc43bd::t_bebe309c97efc3 16-20,24-51
+apps/cv610_ev_board/references/companion_terminal/README.md
+  s_7a5dd63cdc43bd::t_e68491627965ad 24-33
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  s_7a5dd63cdc43bd::t_959447e038deaf 142-145,185-188
+  s_7a5dd63cdc43bd::t_743093db32579f 159
+  s_7a5dd63cdc43bd::t_1e0d473a3a8fd9 189-192,194
+  s_7a5dd63cdc43bd::t_b0890a00a68dfe 193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1b3cdcde1552cfadaa2e201399a0cf796dac1fd6",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

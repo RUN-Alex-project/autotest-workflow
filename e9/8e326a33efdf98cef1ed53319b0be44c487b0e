@@ -1,0 +1,16 @@
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  h_95f618679dcfbe 83
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  h_95f618679dcfbe 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e98e326a33efdf98cef1ed53319b0be44c487b0e",
+  "prompts": {},
+  "humans": {
+    "h_95f618679dcfbe": {
+      "author": "cst <censhiting@h-partners.com>"
+    }
+  }
+}
