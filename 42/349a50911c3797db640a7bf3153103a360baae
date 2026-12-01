@@ -1,0 +1,19 @@
+apps/cv610_ev_board/references/voice_locating_demo/driver/es7210/es7210.h
+  s_929ef2d468f258::t_a7f85f2ed89a5c 498,584-585,588-595,599-600,604-615,619,623-627,631-635,639-658,662-735
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "42349a50911c3797db640a7bf3153103a360baae",
+  "prompts": {},
+  "sessions": {
+    "s_929ef2d468f258": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22fb7-9948-7b53-bf91-4f217e75757d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "luoqian <aaaaa11111234@noreply.gitcode.com>"
+    }
+  }
+}

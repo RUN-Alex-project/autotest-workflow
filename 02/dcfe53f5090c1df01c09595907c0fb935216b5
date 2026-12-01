@@ -1,0 +1,16 @@
+setup-member.ps1
+  h_ca14d88a54e91d 9-10,524,536,538,542,557-563,572,588
+setup-member.sh
+  h_ca14d88a54e91d 10-11,555,566-568,578,580-582,584,587-588
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "02dcfe53f5090c1df01c09595907c0fb935216b5",
+  "prompts": {},
+  "humans": {
+    "h_ca14d88a54e91d": {
+      "author": "way <15525650+wtwoway@user.noreply.gitee.com>"
+    }
+  }
+}
