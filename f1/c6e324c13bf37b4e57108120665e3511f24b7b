@@ -1,0 +1,47 @@
+infra/plan/schema/plan-runtime.schema.json
+  s_9e434f3d2e9dc8::t_def25fe6d67b1b 45
+  s_9e434f3d2e9dc8::t_02743ed6aa1848 49
+jenkinsfiles/patchcheck-baseline.Jenkinsfile
+  s_9e434f3d2e9dc8::t_52890e214f1dd2 56,58
+docs/reference/change-effects.md
+  s_9e434f3d2e9dc8::t_28a55a6e929c87 288
+infra/plan/tests/test_patchcheck_builder_label.py
+  s_9e434f3d2e9dc8::t_d3776515db9db2 1-7,9-11,13-14,17-24,28-33,35-36,40,43-49,53-57,59,61-64,68-75,77-83
+  s_9e434f3d2e9dc8::t_3f76271affc7bf 8,12,15-16,25-27,34,37,41-42,50-52,58,60,65-67,76
+  s_9e434f3d2e9dc8::t_4e9a33260a727d 38-39
+jenkinsfiles/patch-check-gitee.Jenkinsfile
+  s_9e434f3d2e9dc8::t_ba81e96a715043 179-181,183-184
+infra/plan/ohplan/model.py
+  s_9e434f3d2e9dc8::t_6d7f2b34484352 521-523
+  s_9e434f3d2e9dc8::t_d9c6499bb90e6e 508-520,524-525
+infra/plan/schema/products.schema.json
+  s_9e434f3d2e9dc8::t_784b8ba4957baf 1193-1211
+docs/reference/products-fields.md
+  s_9e434f3d2e9dc8::t_28a55a6e929c87 179,572-584
+tools/ci/tests.d/ohplan-channels.json
+  s_9e434f3d2e9dc8::t_3c6d2418c870d1 13-14
+  s_9e434f3d2e9dc8::t_71e8cb2bc36659 8
+products.json
+  s_9e434f3d2e9dc8::t_f7dc44b20b28ac 405
+  s_9e434f3d2e9dc8::t_bcd867ff3f1242 501
+infra/plan/ohplan/derive/consumers.py
+  s_9e434f3d2e9dc8::t_42234fa11f5e4c 177-179
+infra/plan/out/runtime.json
+  s_9e434f3d2e9dc8::t_56700edcc5d1ba 309,317,325,333,341,350,360,368,376,384,392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f1c6e324c13bf37b4e57108120665e3511f24b7b",
+  "prompts": {},
+  "sessions": {
+    "s_9e434f3d2e9dc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e933cbf5-34ef-4343-9fc4-a8b8301ed8df",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
