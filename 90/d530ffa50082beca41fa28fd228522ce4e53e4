@@ -1,0 +1,129 @@
+backend/apps/agentservice/agent_mgmt/consumers.py
+  s_9ca765ecb23f7d::t_d5d470792e4469 19,79-91,100-101,109
+  s_9ca765ecb23f7d::t_fb5d450c8f2d25 1,3-4
+  s_9ca765ecb23f7d::t_781e05f1a34321 102-108
+backend/apps/agentservice/agent_mgmt/serial_debug_consumer.py
+  s_9ca765ecb23f7d::t_d5d470792e4469 1-15,17-97,101-177
+  s_9ca765ecb23f7d::t_48b9ac7008a629 98-100
+  s_9ca765ecb23f7d::t_bbbb82c5bb6452 16
+backend/apps/agentservice/agent_mgmt/routing.py
+  s_9ca765ecb23f7d::t_d5d470792e4469 4,8
+backend/apps/env_mgmt/models/serial_debug.py
+  s_9ca765ecb23f7d::t_748fb70545aa20 30
+  s_9ca765ecb23f7d::t_3732c5fae040a3 1-29,31-58,64-71
+  s_9ca765ecb23f7d::t_c3786c57faa399 59-63
+execution-agent/agent_service/board_flash/ws_channel.py
+  s_9ca765ecb23f7d::t_6311a52cc8d376 146
+  s_9ca765ecb23f7d::t_fb5d450c8f2d25 1,3,39
+  s_9ca765ecb23f7d::t_f8493bdb1213cc 13-14,56,123,147
+backend/apps/env_mgmt/services/board_service.py
+  s_9ca765ecb23f7d::t_d1029e71ab3273 95-97,111-113,147-149
+execution-agent/agent_service/relay/serial_relay.py
+  s_9ca765ecb23f7d::t_a3bb650abb66d9 122-127
+execution-agent/agent_service/power/board_ip.py
+  s_9ca765ecb23f7d::t_0ca9756a76a628 91
+backend/apps/automation/README.md
+  s_9ca765ecb23f7d::t_933a3da1a0fd13 501
+  s_9ca765ecb23f7d::t_9cba25398aa243 466
+  s_9ca765ecb23f7d::t_dea875aa800605 296
+  s_9ca765ecb23f7d::t_b7df7968652b5a 273,468,515
+frontend/vite.config.js
+  s_9ca765ecb23f7d::t_c3786c57faa399 29
+  s_9ca765ecb23f7d::t_11354711ce071b 28,30-32
+execution-agent/agent_service/power/network_probe.py
+  s_9ca765ecb23f7d::t_352ff7f8074df0 156-157,159-165,209
+execution-agent/agent_service/automation/runner.py
+  s_9ca765ecb23f7d::t_0ca9756a76a628 209,245
+  s_9ca765ecb23f7d::t_dea875aa800605 250,252
+  s_9ca765ecb23f7d::t_b7df7968652b5a 208,212,255-256
+frontend/src/api/request.js
+  s_9ca765ecb23f7d::t_2252bc0b2c69cd 50
+backend/apps/env_mgmt/views/serial_debug_views.py
+  s_9ca765ecb23f7d::t_2fa0b5d6afd0d6 1-18
+backend/apps/env_mgmt/models/__init__.py
+  s_9ca765ecb23f7d::t_3732c5fae040a3 35,42
+backend/apps/env_mgmt/services/board_lock.py
+  s_9ca765ecb23f7d::t_3732c5fae040a3 66-79,89
+  s_9ca765ecb23f7d::t_d1029e71ab3273 80-83
+frontend/src/views/envmgmt/board/index.vue
+  s_9ca765ecb23f7d::t_c56486154e7941 14,49-50,156-160,533-535,615-619
+frontend/package.json
+  s_9ca765ecb23f7d::t_4cb9fd30780c11 13-14
+execution-agent/tests/test_board_ip.py
+  s_9ca765ecb23f7d::t_4cb2c3938a2235 87
+backend/apps/env_mgmt/services/serial_debug.py
+  s_9ca765ecb23f7d::t_2fa0b5d6afd0d6 1-18,20-25,28-61,64-68,71-110,116-120,127-157,159-174,177-262
+  s_9ca765ecb23f7d::t_bbbb82c5bb6452 19
+  s_9ca765ecb23f7d::t_c3786c57faa399 111-115,121-126,158
+  s_9ca765ecb23f7d::t_8224125408afef 175-176
+  s_9ca765ecb23f7d::t_a3bb650abb66d9 62-63
+  s_9ca765ecb23f7d::t_c98157be76e1b1 69-70
+  s_9ca765ecb23f7d::t_073a671f2d9c84 26-27
+frontend/src/views/envmgmt/board/detail.vue
+  s_9ca765ecb23f7d::t_c56486154e7941 14,59,115-119,1268-1273,1988-1992
+execution-agent/README.md
+  s_9ca765ecb23f7d::t_b7df7968652b5a 190
+backend/apps/automation/services/task_create.py
+  s_9ca765ecb23f7d::t_933a3da1a0fd13 434
+  s_9ca765ecb23f7d::t_b7df7968652b5a 432
+backend/apps/env_mgmt/services/iface_service.py
+  s_9ca765ecb23f7d::t_d1029e71ab3273 290-292,346-348
+execution-agent/agent_service/automation/hdc.py
+  s_9ca765ecb23f7d::t_0ca9756a76a628 17
+  s_9ca765ecb23f7d::t_64962798db5619 1-3,18,22
+frontend/src/views/envmgmt/board/SerialDebugDialog.vue
+  s_9ca765ecb23f7d::t_8346a56fd17a02 4-6,33,37-39,45
+  s_9ca765ecb23f7d::t_073a671f2d9c84 47,50,87,89-91,122-123,200
+  s_9ca765ecb23f7d::t_0da039a61896a3 356,367,388-392,396
+  s_9ca765ecb23f7d::t_11339ec3c6d9a6 182-188
+  s_9ca765ecb23f7d::t_e2092acc9a43fc 498
+  s_9ca765ecb23f7d::t_f3ce6f9a137551 467,515,518
+  s_9ca765ecb23f7d::t_fb5d450c8f2d25 82,424,426
+  s_9ca765ecb23f7d::t_36029504a49ac7 48-49
+  s_9ca765ecb23f7d::t_4fe1f5d2569a63 302,307-311,326-329
+  s_9ca765ecb23f7d::t_6bbe3f349057df 473-474,481,484-487
+  s_9ca765ecb23f7d::t_a988ebbfb71dae 2,42,64-67,80,88,93-100
+  s_9ca765ecb23f7d::t_080325c659ffd2 128-157,162-181
+  s_9ca765ecb23f7d::t_4cb94ab97fb4ff 250,271-274,287,289
+  s_9ca765ecb23f7d::t_c3786c57faa399 41,206,217-220,365
+  s_9ca765ecb23f7d::t_1573ea97b688a1 409-410
+  s_9ca765ecb23f7d::t_11354711ce071b 1,3,8-32,34-36,40,43-44,46,51-63,68-79,81,83-86,92,101-121,124-127,189-199,201-205,207-216,221-224,226-249,251-252,258-270,275-286,288,290-301,303-306,312-325,330-355,357-364,366,368-387,393,395,397-408,411-423,425,427-466,468-472,475-480,482-483,490-497,503-514,519-522,524-525
+  s_9ca765ecb23f7d::t_23d37cde6a15d6 499-501
+  s_9ca765ecb23f7d::t_2252bc0b2c69cd 7,225
+  s_9ca765ecb23f7d::t_75d74775f33a36 253-257
+  s_9ca765ecb23f7d::t_ce22c932b8a2bf 158-161,502,516-517,523
+  s_9ca765ecb23f7d::t_9b53e1a2ed0326 394
+  s_9ca765ecb23f7d::t_34d1029eb6c9ce 488-489
+backend/apps/env_mgmt/views/__init__.py
+  s_9ca765ecb23f7d::t_2fa0b5d6afd0d6 47,65
+backend/apps/env_mgmt/migrations/0023_serial_debug_session.py
+  s_9ca765ecb23f7d::t_3732c5fae040a3 3-18,20-51,56-61
+  s_9ca765ecb23f7d::t_c3786c57faa399 1-2,19,52-55
+backend/apps/env_mgmt/urls.py
+  s_9ca765ecb23f7d::t_2fa0b5d6afd0d6 48-49
+execution-agent/agent_service/serial_debug.py
+  s_9ca765ecb23f7d::t_48b9ac7008a629 7,24,39-41,123-124,179-180,219-224
+  s_9ca765ecb23f7d::t_bbbb82c5bb6452 122
+  s_9ca765ecb23f7d::t_f8493bdb1213cc 1-6,8-23,25-38,42-121,125-178,181-218,225-229
+frontend/src/api/envBoard.js
+  s_9ca765ecb23f7d::t_c3786c57faa399 5
+  s_9ca765ecb23f7d::t_11354711ce071b 94-97
+frontend/package-lock.json
+  s_9ca765ecb23f7d::t_a67dee07eec638 12-13,1134-1148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "90d530ffa50082beca41fa28fd228522ce4e53e4",
+  "prompts": {},
+  "sessions": {
+    "s_9ca765ecb23f7d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c54-c555-7bd1-84fd-7870e35623d5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
