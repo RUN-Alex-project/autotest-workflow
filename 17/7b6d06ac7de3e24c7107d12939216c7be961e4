@@ -1,0 +1,27 @@
+tools/test_patchcheck.py
+  s_9e434f3d2e9dc8::t_c2b2fdc364f803 1438-1577
+  s_9e434f3d2e9dc8::t_ec340f960768d2 745,762,798,812,821,1105
+infra/patchcheck/patchcheck_apply.py
+  s_9e434f3d2e9dc8::t_ac906b144b68c0 910-918,931-1003,1006-1034
+  s_9e434f3d2e9dc8::t_ec40a1ef212d44 1038-1043,1047-1048
+  s_9e434f3d2e9dc8::t_50ceccef6b1b49 1128-1133,1135,1145,1149-1153
+  s_9e434f3d2e9dc8::t_cfb8564cf82392 1076-1079
+jenkinsfiles/patch-check-gitee.Jenkinsfile
+  s_9e434f3d2e9dc8::t_80f65e7199b3cc 271,276-280
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "177b6d06ac7de3e24c7107d12939216c7be961e4",
+  "prompts": {},
+  "sessions": {
+    "s_9e434f3d2e9dc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e933cbf5-34ef-4343-9fc4-a8b8301ed8df",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}
