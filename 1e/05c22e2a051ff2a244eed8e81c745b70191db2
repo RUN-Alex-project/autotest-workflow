@@ -1,0 +1,101 @@
+backend/apps/env_mgmt/views/__init__.py
+  s_4cd941aef9808e::t_6bd94efb32b70d 40,59
+execution-agent/agent_service/inventory.py
+  s_4cd941aef9808e::t_9687bbc0a2840b 57-58
+backend/apps/env_mgmt/constants.py
+  s_4cd941aef9808e::t_6c67702329c7f3 71
+backend/apps/env_mgmt/serializers/iface.py
+  s_4cd941aef9808e::t_0ec2022793f4a9 70,75
+  s_4cd941aef9808e::t_f4031756489c9a 267-268,270-275
+  s_4cd941aef9808e::t_02fab62f5b783a 279
+  s_4cd941aef9808e::t_674a0e2a0446b2 21,23,27-31,35-39,41-59,66-67,74
+  s_4cd941aef9808e::t_145034ebd96cbd 60-65,68-69,71-73,76-78
+  s_4cd941aef9808e::t_cdcf155c91844a 22,24-26,32-34,40
+execution-agent/agent_service/power/worker.py
+  s_4cd941aef9808e::t_68c98d627fb1fe 368-426
+  s_4cd941aef9808e::t_93d82e3b4e25da 12,25,180-181
+  s_4cd941aef9808e::t_4c430b748e951e 182
+frontend/src/views/envmgmt/board/detail.vue
+  s_4cd941aef9808e::t_ed288798563a55 974-976,986-993,1007-1011,1014,1016-1017,1026,1035,1038-1040,1046-1047,1071-1074
+  s_4cd941aef9808e::t_fb3b2a3ee517b5 1870-1936
+  s_4cd941aef9808e::t_d6c888bf28cdc6 896,898-910
+  s_4cd941aef9808e::t_88ea38687ac712 20,1572
+  s_4cd941aef9808e::t_11aa3129b0c973 971-973,977-985,994-1006,1012-1013,1015,1018-1025,1027-1034,1036-1037,1041-1045,1048-1070,1075-1090
+  s_4cd941aef9808e::t_43bd4c2c7e0b6f 1573-1581
+  s_4cd941aef9808e::t_b1392d0b33a90d 850,852-858,860,863,867,874-877,883,891,897,911-915,923,929-930
+frontend/src/api/envBoard.js
+  s_4cd941aef9808e::t_642754f70fb05d 92-94
+backend/apps/env_mgmt/tests_board_ip.py
+  s_4cd941aef9808e::t_584da9920350b6 207,213-214,216,219-225,227,240
+  s_4cd941aef9808e::t_0f6d3111d5f013 258-259,261-268
+  s_4cd941aef9808e::t_c4d596ab26d826 204-206,208-212,217-218,226,228-239,241-257,260,269-275,278,280-281,289-314,324-331,334-374,378-380,382-409,414-418,421-429,431-439,441-456,458-461,463-464,466-482
+  s_4cd941aef9808e::t_4d4a7ae1dfc31f 282-283,285,287-288
+  s_4cd941aef9808e::t_1439e2b8fbdb7f 276-277,279
+  s_4cd941aef9808e::t_e915a084b516dc 332-333
+  s_4cd941aef9808e::t_8905ffc2f665ac 315-323
+  s_4cd941aef9808e::t_371b4526c35d6a 410-412,419-420
+  s_4cd941aef9808e::t_325b68f961e40a 413
+  s_4cd941aef9808e::t_8f38595177a548 375-377,381
+  s_4cd941aef9808e::t_2c3854447fcb9a 430,440
+  s_4cd941aef9808e::t_f462a43c37bca6 457,462,465
+  s_4cd941aef9808e::t_83f778f260cd8c 284,286
+  s_4cd941aef9808e::t_b94bead47182d6 215
+execution-agent/pyproject.toml
+  s_4cd941aef9808e::t_9687bbc0a2840b 7
+backend/apps/env_mgmt/urls.py
+  s_4cd941aef9808e::t_6bd94efb32b70d 46-47
+backend/apps/env_mgmt/views/iface_views.py
+  s_4cd941aef9808e::t_d70aab4f38f204 80-82
+  s_4cd941aef9808e::t_5bcb08305687bf 75-79,83-102
+backend/apps/agentservice/power_control/services.py
+  s_4cd941aef9808e::t_b5e7742b28bf53 719-720,727
+  s_4cd941aef9808e::t_fda995cef31742 722-726
+  s_4cd941aef9808e::t_60607a7e8bb310 792
+  s_4cd941aef9808e::t_f8074b3ff2fcdc 972,976-977
+  s_4cd941aef9808e::t_43d81a2148d49a 721,728-747,752-754,757,762,764-771
+  s_4cd941aef9808e::t_5b8efbb80eabf7 756
+  s_4cd941aef9808e::t_15195f188be208 7,9,87-96,678-718,748-751,755,758-761,763,772-791,793-818,821-824,827-853,855-869,871-873,876-893,902-907,909-917,919-923,925-971,973-975,978-1009,1015-1017,1021,1030-1031,1039-1042,1044-1045,1051-1063,1216-1217,1239,1249,1305-1306,1316,1341,1603,1627-1628,1657-1662,1706-1709,1771-1774
+  s_4cd941aef9808e::t_2a594756e4cb2c 819-820,825-826
+  s_4cd941aef9808e::t_aece6ac14087b7 26
+  s_4cd941aef9808e::t_9c0e7c239c8368 854
+  s_4cd941aef9808e::t_1edf26117ad1f5 870,874-875,894-901,908
+  s_4cd941aef9808e::t_1c668e1b9f0871 918,924
+  s_4cd941aef9808e::t_ac49f14c9dec32 1010-1014,1018-1020,1022-1029,1032-1038,1043,1046-1050
+execution-agent/agent_service/power/board_ip_apply.py
+  s_4cd941aef9808e::t_bd168948ca7efa 1-23,25-26,37-49,52-71,75-241,247-291
+  s_4cd941aef9808e::t_27927f6b263a59 24,27-36
+  s_4cd941aef9808e::t_da9c8616fc103f 50-51
+  s_4cd941aef9808e::t_ac697fa3564cbc 72-74
+  s_4cd941aef9808e::t_a677538cf37cad 242-246
+execution-agent/agent_service/__init__.py
+  s_4cd941aef9808e::t_9687bbc0a2840b 3
+execution-agent/tests/test_board_ip.py
+  s_4cd941aef9808e::t_f420d3aaa5f6d1 304-309
+  s_4cd941aef9808e::t_0a02c7f9db9dcc 164-286,288-303,310-386
+  s_4cd941aef9808e::t_d10c63730394e5 7-9
+  s_4cd941aef9808e::t_3490fd9d3c9a15 287
+execution-agent/agent_service/power/board_ip.py
+  s_4cd941aef9808e::t_35664f4e2132b7 216-222,228-229,234-235,242-243,248-289,292-296,300-303,305-328,330-346
+  s_4cd941aef9808e::t_b363c86bf7059d 424,431
+  s_4cd941aef9808e::t_0368a8f51d43db 11
+frontend/src/views/envmgmt/board/board.css
+  s_4cd941aef9808e::t_fc9d8eb54d1210 568-574
+backend/apps/env_mgmt/migrations/0022_powerjob_apply_board_ip_action.py
+  s_4cd941aef9808e::t_092b75b40ea05c 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1e05c22e2a051ff2a244eed8e81c745b70191db2",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

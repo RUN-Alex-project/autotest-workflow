@@ -1,0 +1,19 @@
+infra/burner/bin/mp730-network.py
+  s_fd0052e87d96c2::t_1cc83425d20124 368
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "523213a1623aee3cb333fc31a957a4ef4df46a44",
+  "prompts": {},
+  "sessions": {
+    "s_fd0052e87d96c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0aba336e-ee8f-4e77-82bf-3f26fb3f8f76",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

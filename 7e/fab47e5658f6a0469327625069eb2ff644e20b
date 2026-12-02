@@ -1,0 +1,21 @@
+frontend/src/views/envmgmt/board/flash/FlashDialog.vue
+  s_4cd941aef9808e::t_b71c83299ff9e4 41
+frontend/src/views/envmgmt/board/flash/JobDetail.vue
+  s_4cd941aef9808e::t_7c42651798fda9 152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7efab47e5658f6a0469327625069eb2ff644e20b",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+apps/cv610_ev_board/references/companion_terminal/source/backup/companion_backup.c
+  s_7a5dd63cdc43bd::t_75c24987c64022 2174-2175,2188,2192-2198,2218,2224-2227,2232,2234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9f39f38518dcfa0542e25d3f0cca44f8417a4f4c",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}
