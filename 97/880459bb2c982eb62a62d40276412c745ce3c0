@@ -1,0 +1,21 @@
+execution-agent/agent_service/power/board_ip_apply.py
+  s_75ca0371ba9fe3::t_7cd10ed6afff48 39-41,46-66,157-189,191,351-354,364
+execution-agent/tests/test_board_ip.py
+  s_75ca0371ba9fe3::t_7cd10ed6afff48 8-9,237-288
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "97880459bb2c982eb62a62d40276412c745ce3c0",
+  "prompts": {},
+  "sessions": {
+    "s_75ca0371ba9fe3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74a3bf9d-87d4-46ae-a7bf-0a59aa8f08aa",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
