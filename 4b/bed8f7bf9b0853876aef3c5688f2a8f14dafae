@@ -1,0 +1,21 @@
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/handoff-contract.md
+  s_8a15b51a3da8a3::t_9e4f0abae47f8e 28-48
+tests/plugin_convergence/test_implement_contract.py
+  s_8a15b51a3da8a3::t_ce6aafc9f46a4c 118-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4bbed8f7bf9b0853876aef3c5688f2a8f14dafae",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
