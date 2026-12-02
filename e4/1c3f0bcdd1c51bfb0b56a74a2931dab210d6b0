@@ -1,0 +1,23 @@
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_bd7301213f30d4 59,61,63,91-103
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_253da0e944dc65 7
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_7a5dd63cdc43bd::t_253da0e944dc65 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e41c3f0bcdd1c51bfb0b56a74a2931dab210d6b0",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+setup-member.ps1
+  h_4e82796433fd68 109,111-112,114-115
+setup-member.sh
+  h_4e82796433fd68 158,160-161,163-164,441
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "449485f701097150e2c5c92b0fabde1c435acc0a",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

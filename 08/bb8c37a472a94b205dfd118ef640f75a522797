@@ -1,0 +1,32 @@
+docs/board-network-configuration.md
+  h_bd526ed2f1915d 119-126
+docs/mp670.md
+  h_bd526ed2f1915d 266,287,352-381
+docs/products/mp670.md
+  h_bd526ed2f1915d 22-23
+docs/reference/products-fields.md
+  h_bd526ed2f1915d 520-521
+infra/builder-image/images.json
+  h_bd526ed2f1915d 26-34
+infra/burner/bin/mp730-network.py
+  h_bd526ed2f1915d 4-18,154-156,354-357,360-374,401-404,407-408,417-421,450-456,458-481
+infra/patchcheck/patchcheck_apply.py
+  h_bd526ed2f1915d 910-933,1008-1044,1049,1228-1263
+infra/plan/schema/products.schema.json
+  h_bd526ed2f1915d 1091-1093
+tools/test_board_network.py
+  h_bd526ed2f1915d 54-57,66-72,118-120,139-143,164-165,169,175,177-178,183-184,188-189,191,195-202
+tools/test_patchcheck.py
+  h_bd526ed2f1915d 13,1183-1192,1215-1217,1220-1221,1369-1379,1381-1383,1386-1388,1390-1438,1440-1441,1443-1447,1449-1466,1468-1477,1479-1501,1505-1506,1508-1509,1511-1605,1607-1632
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "08bb8c37a472a94b205dfd118ef640f75a522797",
+  "prompts": {},
+  "humans": {
+    "h_bd526ed2f1915d": {
+      "author": "sfeng <821097061@qq.com>"
+    }
+  }
+}

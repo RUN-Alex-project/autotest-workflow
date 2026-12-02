@@ -1,0 +1,19 @@
+apps/sd3403_ev_board/references/openclaw_vision/native/CMakeLists.txt
+  s_bb82960f0b5a26::t_a5b820391f14d8 11-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "09ebacb970ea8fc577c12df5d8513fa8daf72cc5",
+  "prompts": {},
+  "sessions": {
+    "s_bb82960f0b5a26": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1cdbc-30a9-70a1-a0b6-124ee1ae3f72",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "luoqian <aaaaa11111234@noreply.gitcode.com>"
+    }
+  }
+}
