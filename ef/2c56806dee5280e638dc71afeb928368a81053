@@ -1,0 +1,19 @@
+c.txt
+  s_df1d29e8ed6009::t_a879131a1bce5b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ef2c56806dee5280e638dc71afeb928368a81053",
+  "prompts": {},
+  "sessions": {
+    "s_df1d29e8ed6009": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a234ba-800f-7c30-822c-9284ba854fdf",
+        "model": "deepseek-flash"
+      },
+      "human_author": "wangjiacheng <wangjiacheng46@h-partners.com>"
+    }
+  }
+}
