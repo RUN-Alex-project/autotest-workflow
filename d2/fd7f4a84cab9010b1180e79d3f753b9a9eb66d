@@ -1,0 +1,41 @@
+backend/apps/env_mgmt/services/iface_service.py
+  s_4cd941aef9808e::t_6f15f9286f33c4 438-440
+  s_4cd941aef9808e::t_400db7cac4776e 446-448
+frontend/src/views/envmgmt/board/detail.vue
+  s_4cd941aef9808e::t_7ea4773ebf147d 830-840,846-850
+backend/apps/agentservice/power_control/services.py
+  s_4cd941aef9808e::t_0d35d67cb262c8 1585-1592,1597-1600,1616-1625
+  s_4cd941aef9808e::t_50a6e4dec9f659 1687-1772,1778-1783
+  s_4cd941aef9808e::t_b9c4a7cf6c5ef0 1784-1786,1791-1793
+  s_4cd941aef9808e::t_71be43799434fc 605,607-615
+  s_4cd941aef9808e::t_c428c99bb86aba 1854-1863
+  s_4cd941aef9808e::t_2246e57befd798 2024-2025
+  s_4cd941aef9808e::t_b1496f6fa58b41 705-707
+  s_4cd941aef9808e::t_211f8d65744dde 22-24
+  s_4cd941aef9808e::t_641eee53cfbb2c 654-659
+  s_4cd941aef9808e::t_f781857dec0b39 1773-1777
+  s_4cd941aef9808e::t_18477cba129ace 571,579-584,595-604,606,616-617,621,626-631,634-636
+  s_4cd941aef9808e::t_0d2f6f2223a1e0 686-691
+  s_4cd941aef9808e::t_7be93337ed217d 1797-1818
+  s_4cd941aef9808e::t_d6a2d70330edea 1626
+backend/apps/env_mgmt/tests_board_ip.py
+  s_4cd941aef9808e::t_4c70fc212dad04 207-216
+  s_4cd941aef9808e::t_cbf929a919db96 198-206,217-321
+  s_4cd941aef9808e::t_54d137bf0ba7a3 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d2fd7f4a84cab9010b1180e79d3f753b9a9eb66d",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+collector/app/db.py
+  s_cd913314bfb02b::t_fccd70aa1f629b 1193-1204,1333-1340,1354-1358,1361-1368
+collector/sql/migrate_add_last_sync_index.sql
+  s_cd913314bfb02b::t_fccd70aa1f629b 1-16
+collector/sql/schema.sql
+  s_cd913314bfb02b::t_fccd70aa1f629b 67-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "52fd95c460a65f6faba0f81168c3a3b9a0a202b6",
+  "prompts": {},
+  "sessions": {
+    "s_cd913314bfb02b": {
+      "agent_id": {
+        "tool": "codebuddy",
+        "id": "t_fccd70aa1f629b",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wangxing_star <wangxing_star@noreply.gitcode.com>"
+    }
+  }
+}

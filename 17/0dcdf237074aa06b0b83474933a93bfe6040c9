@@ -1,0 +1,31 @@
+vendor/hisilicon/tv_hi3751v670/patch.yml
+  s_7313d7f0ae7382::t_74d7a035759fd9 300-301
+vendor/hisilicon/tv_hi3751v670/patch/third_party/quiche/0002-wirefilter-use-gitee-mirror.patch
+  s_13a609e0dcd777::t_246e5a9f4c326b 1-13
+vendor/hisilicon/tv_hi3751v670/patch/third_party/quiche/0003-cargo-crates-ustc-mirror.patch
+  s_13a609e0dcd777::t_ee4afa04abff47 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "170dcdf237074aa06b0b83474933a93bfe6040c9",
+  "prompts": {},
+  "sessions": {
+    "s_13a609e0dcd777": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "95cf7ace-878d-473a-8938-8bc00242fa12",
+        "model": "unknown"
+      },
+      "human_author": "unknown"
+    },
+    "s_7313d7f0ae7382": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85852b28-2b82-4dc4-8eef-f7bec7ba6592",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "unknown"
+    }
+  }
+}

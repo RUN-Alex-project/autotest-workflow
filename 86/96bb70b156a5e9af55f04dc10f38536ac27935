@@ -1,0 +1,35 @@
+infra/burner/bin/mp730-network.py
+  s_fd0052e87d96c2::t_e0f7d67971bf91 4-18
+  s_fd0052e87d96c2::t_3b11a3b2fbdf79 154-156
+  s_fd0052e87d96c2::t_a768513793c2b5 366-374
+  s_fd0052e87d96c2::t_008bfbac357db5 354-357,360-365
+  s_fd0052e87d96c2::t_ed19eb991c8288 401-404,407-408
+  s_fd0052e87d96c2::t_b766b59d1d53cd 417-421
+  s_fd0052e87d96c2::t_ac3b8d7a0a40a3 450-456,458-481
+docs/board-network-configuration.md
+  s_fd0052e87d96c2::t_63559b686c2e29 119-126
+tools/test_board_network.py
+  s_fd0052e87d96c2::t_65f44d545fa958 118-120
+  s_fd0052e87d96c2::t_d40f614aac3041 164-165,169,175,177-178,183-184
+  s_fd0052e87d96c2::t_42ee8cf1e00ff3 188-189,191,195-201
+  s_fd0052e87d96c2::t_b557761734c52a 139-143
+  s_fd0052e87d96c2::t_326d3d4ab323e1 66-72
+  s_fd0052e87d96c2::t_b9dd24d9772139 54-57
+  s_fd0052e87d96c2::t_ab4ded847c5d27 202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8696bb70b156a5e9af55f04dc10f38536ac27935",
+  "prompts": {},
+  "sessions": {
+    "s_fd0052e87d96c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0aba336e-ee8f-4e77-82bf-3f26fb3f8f76",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

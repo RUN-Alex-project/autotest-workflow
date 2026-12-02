@@ -1,0 +1,20 @@
+execution-agent/agent_service/board_flash/executor.py
+  s_4cd941aef9808e::t_224e0c60e66a99 449-454
+  s_4cd941aef9808e::t_92e9b788dd7b09 484-490
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b688b4a18d7e1b3b13c9910bb0f4506d389052d1",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

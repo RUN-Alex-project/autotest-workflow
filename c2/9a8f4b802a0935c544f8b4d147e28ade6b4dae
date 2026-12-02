@@ -1,0 +1,52 @@
+apps/cv610_ev_board/references/companion_terminal/rootfs/app_package.py
+  s_7a5dd63cdc43bd::t_0b1ba4267ea4da 122
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_a683be01aa2174 62
+  s_7a5dd63cdc43bd::t_ed672b1d6cc8c2 16-33
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  s_7a5dd63cdc43bd::t_bd80075e3524f7 34
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_7a5dd63cdc43bd::t_7b812a9df4a607 264-265
+apps/cv610_ev_board/references/companion_terminal/source/core/ethernet_mac.h
+  s_7a5dd63cdc43bd::t_d2af677d6f4929 1-29
+apps/cv610_ev_board/references/companion_terminal/docs/上下文记忆与模型交接.md
+  s_7a5dd63cdc43bd::t_7b812a9df4a607 47
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  s_7a5dd63cdc43bd::t_6bb8b5327d557a 129-135,197-199
+apps/cv610_ev_board/references/companion_terminal/source/app/companionctl.c
+  s_7a5dd63cdc43bd::t_05b557d2cfa13b 3,36,467-500
+  s_7a5dd63cdc43bd::t_03f1fda107c368 501
+apps/cv610_ev_board/references/companion_terminal/rootfs/S78companion_mac
+  s_7a5dd63cdc43bd::t_05b557d2cfa13b 1-45
+apps/cv610_ev_board/references/companion_terminal/testkit/ethernet_mac_test.c
+  s_7a5dd63cdc43bd::t_05b557d2cfa13b 5
+  s_7a5dd63cdc43bd::t_d2af677d6f4929 1-4,6-41
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  s_7a5dd63cdc43bd::t_7b812a9df4a607 55
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_53815ad31bda7c 7-8
+apps/cv610_ev_board/references/companion_terminal/rootfs/package_image.py
+  s_7a5dd63cdc43bd::t_0b1ba4267ea4da 119-120,335
+  s_7a5dd63cdc43bd::t_b91488404b821a 336
+apps/cv610_ev_board/references/companion_terminal/source/core/ethernet_mac.c
+  s_7a5dd63cdc43bd::t_38fe2ef70a7209 21,23-26,227
+  s_7a5dd63cdc43bd::t_d2af677d6f4929 1-20,22,27-226,228-267
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  s_7a5dd63cdc43bd::t_05b557d2cfa13b 91,185-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c29a8f4b802a0935c544f8b4d147e28ade6b4dae",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

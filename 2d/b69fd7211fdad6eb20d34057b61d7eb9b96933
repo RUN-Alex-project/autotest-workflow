@@ -1,0 +1,44 @@
+products.json
+  s_9e434f3d2e9dc8::t_c8d9ba0ca24a33 44
+  s_9e434f3d2e9dc8::t_57daa5f6421382 164
+infra/plan/ohplan/lanes_model.py
+  s_9e434f3d2e9dc8::t_7a79de2db920ea 135
+  s_9e434f3d2e9dc8::t_1121b5fe4481b1 78-82
+  s_9e434f3d2e9dc8::t_60ae4ca5726cb2 12
+  s_9e434f3d2e9dc8::t_2b684294f8492c 160
+infra/plan/tests/golden/legacy-lanes.groovy
+  s_9e434f3d2e9dc8::t_96ccc7d980a024 185
+  s_9e434f3d2e9dc8::t_190eae7f685b1a 97
+  s_9e434f3d2e9dc8::t_d55d4ea3a11d67 157
+infra/plan/ohplan/rules/inventory.py
+  s_9e434f3d2e9dc8::t_123708b376044e 28-39
+tools/lane_fixtures.py
+  s_9e434f3d2e9dc8::t_080dfc0e04b913 37-40
+  s_9e434f3d2e9dc8::t_aa9601436a4fe3 118-124,128
+tools/test_lanes_groovy.py
+  s_9e434f3d2e9dc8::t_552fe5e27bd568 639-641,644-646,651-653
+infra/plan/out/model.json
+  s_9e434f3d2e9dc8::t_cd903b9c8b45df 576,796,834
+infra/plan/out/nodes.json
+  s_9e434f3d2e9dc8::t_54f82bc76de7f7 98
+infra/plan/out/runtime.json
+  s_9e434f3d2e9dc8::t_37fe2756d804be 333,357,364
+infra/plan/out/seed.json
+  s_9e434f3d2e9dc8::t_a654ecc27f178d 1187,1688,1813,2907,3869,4686
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2db69fd7211fdad6eb20d34057b61d7eb9b96933",
+  "prompts": {},
+  "sessions": {
+    "s_9e434f3d2e9dc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e933cbf5-34ef-4343-9fc4-a8b8301ed8df",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+docs/使用说明.md
+  s_c60016d1bb28cd::t_14fd3a410eb657 103-106,109-114
+docs/开发与发布.md
+  s_c60016d1bb28cd::t_14fd3a410eb657 18,101-107,178-180,253-255
+docs/运维手册.md
+  s_c60016d1bb28cd::t_14fd3a410eb657 31,781-852
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d779e9e0bf3e60763af9f14f69b9734553fff346",
+  "prompts": {},
+  "sessions": {
+    "s_c60016d1bb28cd": {
+      "agent_id": {
+        "tool": "codebuddy",
+        "id": "t_14fd3a410eb657",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wangxing_star <wangxing_star@noreply.gitcode.com>"
+    }
+  }
+}

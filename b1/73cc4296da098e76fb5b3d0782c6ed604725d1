@@ -1,0 +1,14 @@
+launcher/launcher/src/main/cpp/theme_demo_slice.cpp
+  h_b23a6a8439c0dd 1646-1831
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b173cc4296da098e76fb5b3d0782c6ed604725d1",
+  "prompts": {},
+  "humans": {
+    "h_b23a6a8439c0dd": {
+      "author": "unknown"
+    }
+  }
+}

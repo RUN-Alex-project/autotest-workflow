@@ -1,0 +1,14 @@
+text_diff_100.py
+  h_4e82796433fd68 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "94219205a3a7980b444709047ac09f900fc42cfa",
+  "prompts": {},
+  "humans": {
+    "h_4e82796433fd68": {
+      "author": "wuanyong <wuanyong@h-partners.com>"
+    }
+  }
+}

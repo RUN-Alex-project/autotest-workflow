@@ -1,0 +1,21 @@
+dup_finder.py
+  s_ab21833b0749dc::t_5a73f4caa0f2cb 1-51
+  s_ab21833b0749dc::t_2fccb47ea4ff07 52-54
+  s_ab21833b0749dc::t_03917a30e4ae59 55-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "48e75267cc91f2ec546e954cd666a5c60bc04913",
+  "prompts": {},
+  "sessions": {
+    "s_ab21833b0749dc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "56832f62-4df3-47e4-8f15-52a6ef416db1",
+        "model": "glm-5-2-260617"
+      },
+      "human_author": "trae-solo-agent <solo-agent@trae.ai>"
+    }
+  }
+}

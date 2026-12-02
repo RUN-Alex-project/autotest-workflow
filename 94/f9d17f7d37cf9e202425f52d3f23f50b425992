@@ -1,0 +1,29 @@
+apps/cv610_ev_board/references/companion_terminal/source/backup/companion_backup.c
+  s_7a5dd63cdc43bd::t_27e59713d8e1b6 715-717
+  s_7a5dd63cdc43bd::t_737b50ec1b1211 2335-2339
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  s_7a5dd63cdc43bd::t_0750af86154025 110
+apps/cv610_ev_board/references/companion_terminal/testkit/backup_test.py
+  s_7a5dd63cdc43bd::t_e1dd6f34a9df43 106-107,111-112,149-157
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  s_7a5dd63cdc43bd::t_384df9e9c43e83 7
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  s_7a5dd63cdc43bd::t_384df9e9c43e83 52,54,56,69,77-82
+  s_7a5dd63cdc43bd::t_e328ba3234bf4d 83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "94f9d17f7d37cf9e202425f52d3f23f50b425992",
+  "prompts": {},
+  "sessions": {
+    "s_7a5dd63cdc43bd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21705-bb37-7c00-b3ee-15da1bb1035e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "wenchenyang <wenchenyang@h-partners.com>"
+    }
+  }
+}

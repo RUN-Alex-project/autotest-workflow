@@ -1,0 +1,23 @@
+products.json
+  s_9e434f3d2e9dc8::t_8004bdbae3d69e 163-172
+  s_9e434f3d2e9dc8::t_7e1a755c7152bd 44-45
+  s_9e434f3d2e9dc8::t_388159abeeb99b 162
+infra/inventory.json
+  s_9e434f3d2e9dc8::t_2a3315f6914e59 257-259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9b54fc522fb39db06b088a044c3f935c24f74591",
+  "prompts": {},
+  "sessions": {
+    "s_9e434f3d2e9dc8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e933cbf5-34ef-4343-9fc4-a8b8301ed8df",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

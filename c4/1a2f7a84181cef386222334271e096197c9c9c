@@ -1,0 +1,20 @@
+pre-push.sh
+  h_ca14d88a54e91d 4,47-48
+setup-member.ps1
+  h_ca14d88a54e91d 61
+setup-member.sh
+  h_ca14d88a54e91d 112
+version.json
+  h_ca14d88a54e91d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c41a2f7a84181cef386222334271e096197c9c9c",
+  "prompts": {},
+  "humans": {
+    "h_ca14d88a54e91d": {
+      "author": "way <15525650+wtwoway@user.noreply.gitee.com>"
+    }
+  }
+}

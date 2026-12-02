@@ -1,0 +1,35 @@
+open_source/codebase-memory-mcp/internal/cbm/vendored/common/scanner.h
+  s_a1ed7198bde0fd::t_b63376948eb69d 162-164,168,176,184,194-199,210-211,213-218,220-254,265-266
+open_source/codebase-memory-mcp/internal/cbm/vendored/grammars/fsharp/common/scanner.h
+  s_a1ed7198bde0fd::t_ecdda49305bfe1 41-59,61-83,90-96,175-305
+open_source/codebase-memory-mcp/internal/cbm/vendored/grammars/ocaml/_common_scanner.h
+  s_a1ed7198bde0fd::t_4edc49d3b7d0c3 393,396,409-413,423-424
+open_source/codegraph/__tests__/security.test.ts
+  s_a1ed7198bde0fd::t_5f61601f434a50 18,33-49
+open_source/codegraph/src/extraction/index.ts
+  s_a1ed7198bde0fd::t_f98363a7ff48ad 33,133-137,1471,1871-1872,1898,1903,1907,2006-2008,2052-2054,2174-2177,2221,2228,2650,2734,2779
+open_source/codegraph/src/file-limits.ts
+  s_a1ed7198bde0fd::t_9f1117f77f5722 1-106
+open_source/codegraph/src/index.ts
+  s_a1ed7198bde0fd::t_7767c2c06b213b 54,1302,1334,1340,1342,1347
+open_source/codegraph/src/resolution/index.ts
+  s_a1ed7198bde0fd::t_8b7840a7289293 8,421-422
+open_source/codegraph/src/utils.ts
+  s_a1ed7198bde0fd::t_0aef8679a36bf8 33,184,198-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2cf38617ec1f4e392e6d148ff4a671d9c73ebc6e",
+  "prompts": {},
+  "sessions": {
+    "s_a1ed7198bde0fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1668b-04be-7242-b8ee-cac3c86fe9b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "fuhaowen <fuhaowen3@h-partners.com>"
+    }
+  }
+}

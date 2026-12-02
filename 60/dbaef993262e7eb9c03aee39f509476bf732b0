@@ -1,0 +1,16 @@
+tools/hello_gitcode/README.md
+  h_1e6d0cdc6e4b85 1-19
+tools/hello_gitcode/hello_gitcode.c
+  h_1e6d0cdc6e4b85 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "60dbaef993262e7eb9c03aee39f509476bf732b0",
+  "prompts": {},
+  "humans": {
+    "h_1e6d0cdc6e4b85": {
+      "author": "赵公斡 <weixin_45486508@noreply.gitcode.com>"
+    }
+  }
+}

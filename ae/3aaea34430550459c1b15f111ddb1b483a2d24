@@ -1,0 +1,47 @@
+backend/apps/automation/serializers.py
+  s_4cd941aef9808e::t_513a3bf5252dae 142-144,176-187
+frontend/src/views/defectmgmt/create.vue
+  s_4cd941aef9808e::t_33f78341ceee76 17,35,102-106,271-274,286,289,297-312,324-402,407-408,414
+backend/apps/automation/services/run_case_dts.py
+  s_9ca765ecb23f7d::t_7f91eeafc3b056 1-181
+backend/apps/automation/urls.py
+  s_9ca765ecb23f7d::t_5865f0acfe4605 8-9,59-61
+backend/apps/automation/views/runs.py
+  s_9ca765ecb23f7d::t_4fb746e1e205bf 23,166-210
+frontend/src/api/automation.js
+  s_9ca765ecb23f7d::t_a907d91ba2c434 81-95
+frontend/src/views/exec/auto/auto.css
+  s_9ca765ecb23f7d::t_8328fbe8a9ca0c 226,230-234,244,383-391,464-544,596-597,611-623,625-627,630-638,642-662,1187-1190,1200-1241,1245-1246,1251-1253,1258-1259,1263,1269-1273,1276-1282,1285-1290,1295-1321
+frontend/src/views/exec/auto/components/RunCaseDtsTrace.vue
+  s_9ca765ecb23f7d::t_08015f6e6cafc5 1-249
+frontend/src/views/exec/auto/detail.vue
+  s_9ca765ecb23f7d::t_74b8a11f024af9 4,15,290-306,324,339-341,385,390-425
+frontend/src/views/exec/auto/index.vue
+  s_9ca765ecb23f7d::t_deceaa0ffe9b30 227-238,490,525,533-568
+frontend/src/views/exec/auto/result.vue
+  s_9ca765ecb23f7d::t_2423818853d80f 16,25,220,259-281,470-476,478,480,517-520,549-556,559-566,569-572,574,576-579,581-582,584-587,593-598,600-602,606,1073,1116-1120,1125-1130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ae3aaea34430550459c1b15f111ddb1b483a2d24",
+  "prompts": {},
+  "sessions": {
+    "s_4cd941aef9808e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8434d0f8-a5e6-421e-86f4-0bbd9821078f",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    },
+    "s_9ca765ecb23f7d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c54-c555-7bd1-84fd-7870e35623d5",
+        "model": "unknown"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
