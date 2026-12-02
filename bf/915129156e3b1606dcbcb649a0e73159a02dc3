@@ -1,0 +1,51 @@
+release/plugins/autotest-workflow/README.md
+  s_c8abf0bb747864::t_77114b64b35ea6 50-52,57-63
+release/plugins/autotest-workflow/skills/autotest-workflow/SKILL.md
+  s_c8abf0bb747864::t_32f448649ad1e7 212-214,221-227
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/handoff-contract.md
+  s_8a15b51a3da8a3::t_f4e4ce0b41ec34 40-44
+release/plugins/autotest-workflow/skills/autotest-workflow/references/workflow-contract.md
+  s_c8abf0bb747864::t_9f09e58547d738 92-94,101-105
+release/plugins/autotest-workflow/skills/autotest-workflow/scripts/check_requirement_coverage.py
+  s_c5d3462c6a6b67::t_cded1be32fb271 19-27,92-191,203-272,276,304-309,320-328,339-346,354-358
+tests/plugin_convergence/expected/case-association/case-requirements.json
+  s_c5d3462c6a6b67::t_57b1b89ec77f68 1-12
+tests/plugin_convergence/expected/case-association/requirements.json
+  s_c5d3462c6a6b67::t_0c1729892bdb7e 1-6
+tests/plugin_convergence/expected/case-association/test_cases.yaml
+  s_c5d3462c6a6b67::t_383515fbf0ad9d 1-91
+tests/plugin_convergence/test_requirement_coverage.py
+  s_c8abf0bb747864::t_1097b2c1e33a1a 32-41,90,92-94,97,248-426
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bf915129156e3b1606dcbcb649a0e73159a02dc3",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    },
+    "s_c5d3462c6a6b67": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0cc57-6569-7420-899e-00973b4480ff",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    },
+    "s_c8abf0bb747864": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21b21-d6a0-7a22-b06b-6f43ed5717b4",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
