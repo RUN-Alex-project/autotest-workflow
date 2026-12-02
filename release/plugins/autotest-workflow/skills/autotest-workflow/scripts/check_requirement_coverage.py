@@ -16,6 +16,15 @@ from errors import ContractError, PluginError, emit_error
 MAX_BASELINE_BYTES = 1024 * 1024
 
 
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON object key {key!r}")
+        result[key] = value
+    return result
+
+
 def load_required_ids(path: Path) -> list[str]:
     raw = path.read_bytes()
     if len(raw) > MAX_BASELINE_BYTES:
@@ -80,6 +89,106 @@ def load_required_ids(path: Path) -> list[str]:
     return required
 
 
+def load_case_requirements(path: Path) -> dict[str, list[str]]:
+    raw = path.read_bytes()
+    if len(raw) > MAX_BASELINE_BYTES:
+        raise ContractError(
+            "case requirements JSON exceeds the 1 MiB limit",
+            stage="COVERAGE",
+            evidence=[{"path": str(path), "bytes": len(raw)}],
+        )
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ContractError(
+            "case requirements JSON must be UTF-8",
+            stage="COVERAGE",
+            evidence=[{"path": str(path)}],
+        ) from exc
+    try:
+        value = json.loads(text, object_pairs_hook=_unique_json_object)
+    except json.JSONDecodeError as exc:
+        raise ContractError(
+            f"invalid case requirements JSON: {exc}",
+            stage="COVERAGE",
+            evidence=[{"path": str(path)}],
+        ) from exc
+    except ValueError as exc:
+        raise ContractError(
+            f"invalid case requirements JSON: {exc}",
+            stage="COVERAGE",
+            evidence=[{"path": str(path)}],
+        ) from exc
+    if not isinstance(value, dict):
+        raise ContractError(
+            "case requirements baseline must be a JSON object",
+            stage="COVERAGE",
+            evidence=[{"path": "case_requirements", "field": "case_requirements"}],
+        )
+    if not value:
+        raise ContractError(
+            "case requirements baseline must be a non-empty JSON object",
+            stage="COVERAGE",
+            evidence=[{"path": "case_requirements", "field": "case_requirements"}],
+        )
+
+    associations: dict[str, list[str]] = {}
+    for case_id, requirement_value in value.items():
+        case_location = f"case_requirements[{case_id!r}]"
+        if not case_id.strip():
+            raise ContractError(
+                "case requirement keys must be non-empty case IDs",
+                stage="COVERAGE",
+                evidence=[{"path": case_location, "field": "case_id"}],
+            )
+        if not isinstance(requirement_value, list):
+            raise ContractError(
+                "each case requirement association must be a JSON array",
+                stage="COVERAGE",
+                case_id=case_id,
+                evidence=[{"path": case_location}],
+            )
+        if not requirement_value:
+            raise ContractError(
+                "each case requirement association must be a non-empty JSON array",
+                stage="COVERAGE",
+                case_id=case_id,
+                evidence=[{"path": case_location}],
+            )
+
+        requirement_ids: list[str] = []
+        seen: dict[str, int] = {}
+        for index, requirement_id in enumerate(requirement_value):
+            location = f"{case_location}[{index}]"
+            if not isinstance(requirement_id, str) or not requirement_id.strip():
+                raise ContractError(
+                    "each case requirement ID must be a non-empty string",
+                    stage="COVERAGE",
+                    case_id=case_id,
+                    evidence=[{"path": location}],
+                )
+            if requirement_id in seen:
+                raise ContractError(
+                    f"duplicate case requirement ID {requirement_id} for {case_id}",
+                    stage="COVERAGE",
+                    case_id=case_id,
+                    evidence=[
+                        {
+                            "path": f"{case_location}[{seen[requirement_id]}]",
+                            "requirement_id": requirement_id,
+                        },
+                        {
+                            "path": location,
+                            "requirement_id": requirement_id,
+                        },
+                    ],
+                )
+            seen[requirement_id] = index
+            requirement_ids.append(requirement_id)
+        associations[case_id] = requirement_ids
+    return associations
+
+
 def actual_covered_ids(document: dict[str, Any]) -> list[str]:
     covered: list[str] = []
     seen: set[str] = set()
@@ -91,9 +200,80 @@ def actual_covered_ids(document: dict[str, Any]) -> list[str]:
     return covered
 
 
+def check_case_associations(
+    document: dict[str, Any],
+    case_requirements: dict[str, list[str]],
+) -> None:
+    case_locations = {
+        case["id"]: (index, case)
+        for index, case in enumerate(document["test_cases"])
+    }
+    problems: list[dict[str, Any]] = []
+    for case_id, expected_ids in case_requirements.items():
+        located = case_locations.get(case_id)
+        if located is None:
+            problems.append(
+                {
+                    "case_id": case_id,
+                    "path": "test_cases[].id",
+                    "fact": "case_missing",
+                    "missing_ids": expected_ids,
+                    "unexpected_ids": [],
+                    "expected_requirement_ids": expected_ids,
+                    "actual_requirement_ids": [],
+                }
+            )
+            continue
+
+        index, case = located
+        actual_ids = case["requirement_ids"]
+        expected_set = set(expected_ids)
+        actual_set = set(actual_ids)
+        missing_ids = sorted(expected_set - actual_set)
+        unexpected_ids = sorted(actual_set - expected_set)
+        if missing_ids or unexpected_ids:
+            problems.append(
+                {
+                    "case_id": case_id,
+                    "path": f"test_cases[{index}].requirement_ids",
+                    "case_index": index,
+                    "missing_ids": missing_ids,
+                    "unexpected_ids": unexpected_ids,
+                    "expected_requirement_ids": expected_ids,
+                    "actual_requirement_ids": actual_ids,
+                }
+            )
+
+    if not problems:
+        return
+
+    labels: list[str] = []
+    for problem in problems:
+        if problem.get("fact") == "case_missing":
+            labels.append(f"{problem['case_id']} (case missing)")
+        else:
+            labels.append(
+                f"{problem['case_id']} "
+                f"(missing: {', '.join(problem['missing_ids']) or 'none'}; "
+                f"unexpected: {', '.join(problem['unexpected_ids']) or 'none'})"
+            )
+    raise ContractError(
+        "case requirement associations do not match the independent mapping: "
+        + "; ".join(labels),
+        stage="COVERAGE",
+        case_id=problems[0]["case_id"] if len(problems) == 1 else None,
+        evidence=problems,
+        required_action=(
+            "Block design handoff; reconcile each listed case's requirement_ids "
+            "with the independent per-case mapping."
+        ),
+    )
+
+
 def check_coverage(
     requirements_path: Path,
     input_path: Path,
+    case_requirements_path: Path | None = None,
 ) -> dict[str, Any]:
     required_ids = load_required_ids(requirements_path)
     document = load_case_document(input_path)
@@ -121,7 +301,12 @@ def check_coverage(
                 "with at least one test case requirement_ids array."
             ),
         )
-    return {
+    case_requirements: dict[str, list[str]] | None = None
+    if case_requirements_path is not None:
+        case_requirements = load_case_requirements(case_requirements_path)
+        check_case_associations(document, case_requirements)
+
+    summary = {
         "status": "ok",
         "requirements": str(requirements_path),
         "input": str(input_path),
@@ -132,6 +317,15 @@ def check_coverage(
         "missing_ids": [],
         "check_location": "test_cases[].requirement_ids",
     }
+    if case_requirements is not None:
+        summary.update(
+            {
+                "case_requirements": str(case_requirements_path),
+                "checked_case_count": len(case_requirements),
+                "checked_case_ids": list(case_requirements),
+            }
+        )
+    return summary
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -142,6 +336,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         )
     )
     parser.add_argument("--requirements", required=True, type=Path)
+    parser.add_argument(
+        "--case-requirements",
+        type=Path,
+        help=(
+            "Optional JSON object mapping case IDs to their complete "
+            "requirement_ids arrays."
+        ),
+    )
     parser.add_argument("--input", required=True, type=Path)
     return parser.parse_args(argv)
 
@@ -149,7 +351,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     try:
         args = parse_args(argv)
-        summary = check_coverage(args.requirements, args.input)
+        summary = check_coverage(
+            args.requirements,
+            args.input,
+            args.case_requirements,
+        )
         print(
             json.dumps(
                 summary,

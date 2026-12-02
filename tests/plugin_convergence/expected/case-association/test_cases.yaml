@@ -1,0 +1,91 @@
+schema_version: "1.0"
+document_status: draft
+project:
+  name: "H.264 case association regression"
+  type: "embedded"
+  requirement_baseline: "IR20260323001595 / HiAIoT_SolutionV100R001C00_SR_008 / SR008_AR003 and SR008_AR001"
+assumptions:
+  - "The two cases are copied from the first and second pilot design outputs for association regression."
+open_items: []
+test_cases:
+  - id: "TC_GUI_043"
+    requirement_ids:
+      - "IR20260323001595"
+      - "HiAIoT_SolutionV100R001C00_SR_008"
+      - "SR008_AR003"
+    title: "Baseline one-reference-frame H.264 decode produces non-empty out_043.yuv"
+    module: "sample_tinyh264_dec"
+    layer: "scenario"
+    priority: "P0"
+    target_object:
+      type: "board_sample"
+      identifier: "sample_tinyh264_dec"
+    preconditions:
+      - "The target binary sample_tinyh264_dec is present."
+      - "The fixed input FourPeople_1280x720_60_320x240_30fps_baseline.h264 is present and readable."
+      - "The configured board-side work directory is writable; /tmp is the default."
+    actions:
+      - "Run case preparation and capture SETUP_EXIT:0."
+      - "Before decoding, execute a same-run check that proves the named out_043.yuv is absent."
+      - "Run sample_tinyh264_dec with the fixed Baseline input and one reference frame, writing out_043.yuv under the configured timeout."
+      - "Read the execution-derived T043_EXIT and T043_YUV markers within the configured timeout."
+    success_criteria:
+      - "Preparation completes with SETUP_EXIT:0."
+      - "A same-run pre-decode check proves the named out_043.yuv is absent."
+      - "The decode produces T043_EXIT:0 within the configured timeout."
+      - "The decode produces T043_YUV:OK within the configured timeout."
+      - "out_043.yuv is non-empty."
+    test_data:
+      node_id: "cases_pytest/test_h264_decode.py::TestH264DecodeSample1::test_01_baseline_decode_ok"
+      input_file: "FourPeople_1280x720_60_320x240_30fps_baseline.h264"
+      output_file: "out_043.yuv"
+      board_workdir: "/tmp"
+      profile: "Baseline"
+      reference_frames: 1
+    timeout_seconds: 60
+    cleanup: []
+    routing:
+      automation_route: "pytest"
+      execution_status: "NOT_RUN"
+    required_verification_level: "L3"
+
+  - id: "TC_GUI_045"
+    requirement_ids:
+      - "IR20260323001595"
+      - "HiAIoT_SolutionV100R001C00_SR_008"
+      - "SR008_AR001"
+    title: "sample1 CPU increase is below 10% at 320*240@15fps"
+    module: "H.264 software decoder"
+    layer: "interface"
+    priority: "P0"
+    target_object:
+      type: "sample executable"
+      identifier: "sample_tinyh264_dec.cpu_increase"
+    preconditions:
+      - "sample1 is available."
+      - "A 320*240 baseline H.264 raw bitstream is available."
+      - "CPU can be sampled in a no-decode baseline window and a decoder-active window under the same run conditions."
+    actions:
+      - "Use sample1 to decode the baseline H.264 raw bitstream at 320*240 and 15fps."
+      - "Measure CPU utilization in the no-decode baseline window and the decoder-active window."
+      - "Calculate CPU increase as active CPU utilization minus baseline CPU utilization."
+    success_criteria:
+      - "CPU increase is < 10% while the 320*240@15fps baseline decode is active."
+    test_data:
+      node_id: "cases_pytest/test_h264_decode.py::TestH264DecodeSample1::test_03_cpu_delta_below_threshold"
+      sample: "sample1"
+      input_profile: "baseline"
+      input_resolution: "320*240"
+      input_fps: 15
+      cpu_limit: "10%"
+      comparison: "<"
+      measurement: "active_cpu_minus_baseline_cpu"
+    timeout_seconds: 120
+    cleanup: []
+    routing:
+      framework: "pytest"
+      execution_channel: "serial"
+      target_file: "cases_pytest/test_h264_decode.py"
+      node_status: "existing metric gap"
+      l3_status: "NOT_RUN"
+    required_verification_level: "L3"

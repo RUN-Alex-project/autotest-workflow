@@ -47,13 +47,20 @@ automated cases is available, run:
 
 ```powershell
 python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --input "<test_cases.yaml>"
+
+# Optional exact per-case association check
+python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --case-requirements "<case-requirements.json>" --input "<test_cases.yaml>"
 ```
 
 A complete association exits `0` and reports the required and actual covered
 IDs. Missing IDs exit nonzero and identify `test_cases[].requirement_ids`, which
-blocks design handoff. This check is separate from the existing YAML/Zen
-alignment script. Without an independent baseline, a design can report only a
-design self-check.
+blocks design handoff. When `--case-requirements` is supplied as a JSON object
+mapping each listed case ID to its complete requirement-ID array, those cases
+are checked individually for missing and unexpected IDs. All mismatches are
+reported together and block design handoff; cases not listed in the mapping are
+not extra-checked. This check is separate from the existing YAML/Zen alignment
+script. Without an independent baseline, a design can report only a design
+self-check.
 
 ## Evidence status
 

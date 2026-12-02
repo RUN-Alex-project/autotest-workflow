@@ -37,6 +37,9 @@ execution-plan section.
 This is documentation reconciliation, not a new YAML or Zen field. When an
 independent requirements JSON array exists, use
 `check_requirement_coverage.py`; it reports missing IDs at
-`test_cases[].requirement_ids`. Without that independent baseline, label the
-result **design self-check** and do not claim independent coverage. The older
+`test_cases[].requirement_ids`. If a separate per-case mapping also exists,
+pass it with `--case-requirements`; the script checks every listed case's
+complete ID set, reports missing and unexpected IDs together, and blocks design
+handoff on any mismatch. Without that independent baseline, label the result
+**design self-check** and do not claim independent coverage. The older
 `check_case_alignment.py` remains a YAML/Zen parity check only.

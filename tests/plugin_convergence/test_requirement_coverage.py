@@ -29,6 +29,16 @@ EXPECTED = (
     / "h264"
     / "test_cases.yaml"
 )
+CASE_ASSOCIATION = (
+    PROJECT_ROOT
+    / "tests"
+    / "plugin_convergence"
+    / "expected"
+    / "case-association"
+)
+CASE_ASSOCIATION_BASELINE = CASE_ASSOCIATION / "requirements.json"
+CASE_ASSOCIATION_INPUT = CASE_ASSOCIATION / "test_cases.yaml"
+CASE_ASSOCIATION_BY_CASE = CASE_ASSOCIATION / "case-requirements.json"
 
 IR = "IR20260323001595"
 SR = "HiAIoT_SolutionV100R001C00_SR_008"
@@ -77,10 +87,14 @@ def _coverage(
     cases: Path,
     *,
     cwd: Path,
+    case_requirements: Path | None = None,
 ) -> subprocess.CompletedProcess[str]:
+    args = ["--requirements", str(baseline), "--input", str(cases)]
+    if case_requirements is not None:
+        args.extend(["--case-requirements", str(case_requirements)])
     return _run(
         "check_requirement_coverage.py",
-        ["--requirements", str(baseline), "--input", str(cases)],
+        args,
         cwd=cwd,
     )
 
@@ -229,6 +243,185 @@ def test_missing_requirement_ids_field_fails_at_case_path(
     assert result.returncode != 0
     error = _error(result)
     assert error["evidence"][0]["path"] == "test_cases[0].requirement_ids"
+
+
+def test_case_requirement_mapping_passes_with_complete_parent_chains(
+    tmp_path: Path,
+) -> None:
+    result = _coverage(
+        CASE_ASSOCIATION_BASELINE,
+        CASE_ASSOCIATION_INPUT,
+        cwd=tmp_path,
+        case_requirements=CASE_ASSOCIATION_BY_CASE,
+    )
+
+    assert result.returncode == 0, result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "ok"
+    assert summary["checked_case_count"] == 2
+    assert summary["checked_case_ids"] == ["TC_GUI_043", "TC_GUI_045"]
+
+
+def test_swapped_ars_fail_case_check_while_global_and_alignment_pass(
+    tmp_path: Path,
+) -> None:
+    source = copy.deepcopy(_load_yaml(CASE_ASSOCIATION_INPUT))
+    source["test_cases"][0]["requirement_ids"] = [IR, SR, AR001]
+    source["test_cases"][1]["requirement_ids"] = [IR, SR, AR003]
+    cases = tmp_path / "test_cases.yaml"
+    xmind = tmp_path / "test_cases.xmind"
+    _write_yaml(cases, source)
+
+    global_coverage = _coverage(
+        CASE_ASSOCIATION_BASELINE,
+        cases,
+        cwd=tmp_path,
+    )
+    assert global_coverage.returncode == 0, global_coverage.stderr
+
+    rendered = _run(
+        "render_cases.py",
+        ["--input", str(cases), "--output", str(xmind)],
+        cwd=tmp_path,
+    )
+    assert rendered.returncode == 0, rendered.stderr
+    aligned = _run(
+        "check_case_alignment.py",
+        ["--input", str(cases), "--xmind", str(xmind)],
+        cwd=tmp_path,
+    )
+    assert aligned.returncode == 0, aligned.stderr
+    assert json.loads(aligned.stdout)["equal"] is True
+
+    case_coverage = _coverage(
+        CASE_ASSOCIATION_BASELINE,
+        cases,
+        cwd=tmp_path,
+        case_requirements=CASE_ASSOCIATION_BY_CASE,
+    )
+    assert case_coverage.returncode == 2
+    error = _error(case_coverage)
+    assert "TC_GUI_043" in error["message"]
+    assert "TC_GUI_045" in error["message"]
+    assert "block design handoff" in error["required_action"].lower()
+    evidence = {
+        item["case_id"]: item
+        for item in error["evidence"]
+    }
+    assert set(evidence) == {"TC_GUI_043", "TC_GUI_045"}
+    assert evidence["TC_GUI_043"]["path"] == (
+        "test_cases[0].requirement_ids"
+    )
+    assert evidence["TC_GUI_043"]["missing_ids"] == [AR003]
+    assert evidence["TC_GUI_043"]["unexpected_ids"] == [AR001]
+    assert evidence["TC_GUI_045"]["path"] == (
+        "test_cases[1].requirement_ids"
+    )
+    assert evidence["TC_GUI_045"]["missing_ids"] == [AR001]
+    assert evidence["TC_GUI_045"]["unexpected_ids"] == [AR003]
+
+
+def test_missing_case_from_case_requirement_mapping_fails_clearly(
+    tmp_path: Path,
+) -> None:
+    source = copy.deepcopy(_load_yaml(CASE_ASSOCIATION_INPUT))
+    source["test_cases"] = source["test_cases"][:1]
+    cases = tmp_path / "test_cases.yaml"
+    baseline = tmp_path / "requirements.json"
+    _write_yaml(cases, source)
+    _write_json(baseline, [IR, SR, AR003])
+
+    result = _coverage(
+        baseline,
+        cases,
+        cwd=tmp_path,
+        case_requirements=CASE_ASSOCIATION_BY_CASE,
+    )
+
+    assert result.returncode == 2
+    error = _error(result)
+    assert "TC_GUI_045" in error["message"]
+    assert "case missing" in error["message"]
+    evidence = error["evidence"][0]
+    assert evidence["case_id"] == "TC_GUI_045"
+    assert evidence["fact"] == "case_missing"
+    assert evidence["path"] == "test_cases[].id"
+    assert evidence["missing_ids"] == [IR, SR, AR001]
+
+
+def test_legacy_cli_without_case_requirements_remains_compatible(
+    tmp_path: Path,
+) -> None:
+    result = _coverage(
+        CASE_ASSOCIATION_BASELINE,
+        CASE_ASSOCIATION_INPUT,
+        cwd=tmp_path,
+    )
+
+    assert result.returncode == 0, result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "ok"
+    assert "case_requirements" not in summary
+    assert "checked_case_ids" not in summary
+
+
+def test_cases_not_listed_in_mapping_are_not_checked(
+    tmp_path: Path,
+) -> None:
+    source = copy.deepcopy(_load_yaml(CASE_ASSOCIATION_INPUT))
+    extra = copy.deepcopy(source["test_cases"][0])
+    extra["id"] = "TC_GUI_UNLISTED"
+    extra["requirement_ids"] = ["UNLISTED_REQUIREMENT"]
+    source["test_cases"].append(extra)
+    cases = tmp_path / "test_cases.yaml"
+    _write_yaml(cases, source)
+
+    result = _coverage(
+        CASE_ASSOCIATION_BASELINE,
+        cases,
+        cwd=tmp_path,
+        case_requirements=CASE_ASSOCIATION_BY_CASE,
+    )
+
+    assert result.returncode == 0, result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["checked_case_ids"] == ["TC_GUI_043", "TC_GUI_045"]
+
+
+@pytest.mark.parametrize(
+    ("content", "expected_fragment"),
+    [
+        ("[]\n", "JSON object"),
+        ("{}\n", "non-empty JSON object"),
+        ('{"TC_GUI_043": "not-an-array"}\n', "JSON array"),
+        ('{"TC_GUI_043": []}\n', "non-empty JSON array"),
+        ('{"TC_GUI_043": ["ID", ""]}\n', "non-empty string"),
+        ('{"": ["ID"]}\n', "non-empty case IDs"),
+        ('{"TC_GUI_043": ["ID", "ID"]}\n', "duplicate case requirement ID"),
+        (
+            '{"TC_GUI_043": ["A"], "TC_GUI_043": ["B"]}\n',
+            "duplicate JSON object key",
+        ),
+        ("{\n", "invalid case requirements JSON"),
+    ],
+)
+def test_invalid_case_requirement_mapping_fails_clearly(
+    tmp_path: Path,
+    content: str,
+    expected_fragment: str,
+) -> None:
+    case_requirements = tmp_path / "case-requirements.json"
+    case_requirements.write_text(content, encoding="utf-8")
+
+    result = _coverage(
+        CASE_ASSOCIATION_BASELINE,
+        CASE_ASSOCIATION_INPUT,
+        cwd=tmp_path,
+        case_requirements=case_requirements,
+    )
+
+    assert result.returncode == 2
+    assert expected_fragment in _error(result)["message"]
 
 
 def test_coverage_cli_has_no_pilot_ids_or_fixed_paths() -> None:

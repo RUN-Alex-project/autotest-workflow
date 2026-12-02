@@ -209,16 +209,22 @@ python scripts/render_cases.py --input "<output>/test_cases.yaml" --output "<out
 python scripts/read_cases.py --input "<output>/test_cases.xmind" --output "<output>/zen-readback.json"
 python scripts/check_case_alignment.py --input "<output>/test_cases.yaml" --xmind "<output>/test_cases.xmind"
 python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --input "<output>/test_cases.yaml"
+
+# When an exact per-case mapping was supplied:
+python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --case-requirements "<case-requirements.json>" --input "<output>/test_cases.yaml"
 ```
 
 Run the commands from the output directory or any directory outside the skill.
 Use absolute paths when needed. Run `check_requirement_coverage.py` only when an
 independent JSON array baseline is available. It checks actual
 `test_cases[].requirement_ids` across all cases; on missing IDs it exits nonzero
-with the missing IDs and blocks design handoff. If no independent baseline is
-available, mark the result as **design self-check** and do not claim that
-independent requirement coverage was checked. The alignment command proves
-YAML/Zen parity only. Mark device execution as `NOT_RUN`.
+with the missing IDs and blocks design handoff. The optional
+`--case-requirements` JSON object maps only the named case IDs to their complete
+requirement-ID arrays and reports missing and unexpected IDs for every mismatch
+in one failure. If no independent baseline is available, mark the result as
+**design self-check** and do not claim that independent requirement coverage was
+checked. The alignment command proves YAML/Zen parity only. Mark device
+execution as `NOT_RUN`.
 
 Before closing, check that:
 

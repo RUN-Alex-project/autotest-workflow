@@ -89,13 +89,20 @@ available, run:
 
 ```powershell
 python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --input "<test_cases.yaml>"
+
+# Optional exact per-case mapping
+python scripts/check_requirement_coverage.py --requirements "<requirements.json>" --case-requirements "<case-requirements.json>" --input "<test_cases.yaml>"
 ```
 
 The CLI checks the union of actual `test_cases[].requirement_ids` across all
 cases. A zero exit lists the required and actual covered IDs. A missing ID exits
 nonzero, reports the missing ID at `test_cases[].requirement_ids`, and blocks
 design handoff. This is separate from YAML/Zen alignment and does not validate
-whether an automated case is the appropriate business disposition.
+whether an automated case is the appropriate business disposition. When a
+separate JSON object is supplied through `--case-requirements`, each listed case
+must contain exactly its mapped requirement-ID set; missing cases, missing IDs,
+and unexpected IDs are reported together and block design handoff. Cases not
+listed in that object are not extra-checked.
 
 Without an independent baseline, record the association result as **design
 self-check** and state that independent coverage verification was not run.
