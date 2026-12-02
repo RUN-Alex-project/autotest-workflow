@@ -1,0 +1,28 @@
+docs/mp670.md
+  s_fd0052e87d96c2::t_5c21c6094b05db 287
+  s_fd0052e87d96c2::t_5e69e3628efcc6 266
+  s_fd0052e87d96c2::t_439b6ddfe153c1 352-380
+  s_fd0052e87d96c2::t_65561dab963229 381
+infra/plan/schema/products.schema.json
+  s_fd0052e87d96c2::t_e0cf02bc8ffd66 1091-1093
+docs/reference/products-fields.md
+  s_fd0052e87d96c2::t_d55b381712109f 520-521
+docs/products/mp670.md
+  s_fd0052e87d96c2::t_de0b387473f67c 22-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ff5a4a3e91eecdcc8654dd4a224a0fe5a6b3c931",
+  "prompts": {},
+  "sessions": {
+    "s_fd0052e87d96c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0aba336e-ee8f-4e77-82bf-3f26fb3f8f76",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "k30087471 <kuangcongxian1@h-partners.com>"
+    }
+  }
+}

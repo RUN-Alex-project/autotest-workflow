@@ -1,0 +1,58 @@
+apps/cv610_ev_board/references/companion_terminal/AGENTS.md
+  h_95f618679dcfbe 95-96
+apps/cv610_ev_board/references/companion_terminal/CHANGELOG.md
+  h_95f618679dcfbe 11,35-36
+apps/cv610_ev_board/references/companion_terminal/CMakeLists.txt
+  h_95f618679dcfbe 142-145,159,185-194
+apps/cv610_ev_board/references/companion_terminal/MEMORY.md
+  h_95f618679dcfbe 3,7-8
+apps/cv610_ev_board/references/companion_terminal/README.md
+  h_95f618679dcfbe 24-33
+apps/cv610_ev_board/references/companion_terminal/cmake/compression.cmake
+  h_95f618679dcfbe 12-14
+apps/cv610_ev_board/references/companion_terminal/docs/上下文记忆与模型交接.md
+  h_95f618679dcfbe 16-17,91
+apps/cv610_ev_board/references/companion_terminal/docs/主人权限设计.md
+  h_95f618679dcfbe 142-143
+apps/cv610_ev_board/references/companion_terminal/docs/使用与配置.md
+  h_95f618679dcfbe 100-131
+apps/cv610_ev_board/references/companion_terminal/docs/应用升级与回退.md
+  h_95f618679dcfbe 50,93-113
+apps/cv610_ev_board/references/companion_terminal/docs/时间同步与提醒.md
+  h_95f618679dcfbe 59-60,65
+apps/cv610_ev_board/references/companion_terminal/docs/构建与验证.md
+  h_95f618679dcfbe 16-104
+apps/cv610_ev_board/references/companion_terminal/patch/apply_patches.sh
+  h_95f618679dcfbe 103-122
+apps/cv610_ev_board/references/companion_terminal/rootfs/CMakeLists.txt
+  h_95f618679dcfbe 25
+apps/cv610_ev_board/references/companion_terminal/rootfs/app_package.py
+  h_95f618679dcfbe 26,142-143,222
+apps/cv610_ev_board/references/companion_terminal/rootfs/package_image.py
+  h_95f618679dcfbe 180
+apps/cv610_ev_board/references/companion_terminal/source/app/companionctl.c
+  h_95f618679dcfbe 19,369-385,399-418
+apps/cv610_ev_board/references/companion_terminal/source/backup/companion_backup.c
+  h_95f618679dcfbe 1-2397
+apps/cv610_ev_board/references/companion_terminal/source/core/runtime.c
+  h_95f618679dcfbe 79,297-298,3317-3320,3324,3327,4269-4271,4274-4293,5938-5943,6065,6332
+apps/cv610_ev_board/references/companion_terminal/source/identity/face_engine_stub.c
+  h_95f618679dcfbe 7,12,22-23,25-32,37,42
+apps/cv610_ev_board/references/companion_terminal/testkit/backup_test.py
+  h_95f618679dcfbe 1-325
+apps/cv610_ev_board/references/companion_terminal/testkit/device_tools_test.py
+  h_95f618679dcfbe 4-5,7,10,15,19-20,23-24,43-78,83-103,105-113,117-118,120,139,186-191,193-195,198-214,230-232,237-238
+apps/cv610_ev_board/references/companion_terminal/testkit/image_check.py
+  h_95f618679dcfbe 112,237-243,304-312,480,485-486,494
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "314af8c7dc4167ad9d0ec3b68254c219b2ef5cc0",
+  "prompts": {},
+  "humans": {
+    "h_95f618679dcfbe": {
+      "author": "cst <censhiting@h-partners.com>"
+    }
+  }
+}

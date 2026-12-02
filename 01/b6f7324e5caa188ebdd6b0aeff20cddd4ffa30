@@ -1,0 +1,30 @@
+applications_screen_saver/entry/src/main/ets/screensaver/IdleDetector.ets
+  s_73fffda855ff3d::t_12818b1c6861f5 104-142
+  s_73fffda855ff3d::t_50db0d7547014d 343-345,347-348
+  s_73fffda855ff3d::t_cbdc281c864d28 30
+  s_73fffda855ff3d::t_fec8bece886649 346
+  s_73fffda855ff3d::t_c06d2cd32f8019 74-77,349
+  s_73fffda855ff3d::t_1fda29cb2a9308 147
+applications_screen_saver/entry/src/main/ets/screensaver/ScreenSaverConfig.ets
+  s_73fffda855ff3d::t_0d2ef92d2961c0 75-80
+applications_screen_saver/README.md
+  s_73fffda855ff3d::t_8d5215e89f807d 158-164
+applications_screen_saver/entry/src/main/ets/screensaver/ScreenSaverService.ets
+  s_73fffda855ff3d::t_d0e6ec419e23ae 31-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "01b6f7324e5caa188ebdd6b0aeff20cddd4ffa30",
+  "prompts": {},
+  "sessions": {
+    "s_73fffda855ff3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc9a3195-70e7-422d-96e7-f9102c62a629",
+        "model": "qianfan-vl-v1.1"
+      },
+      "human_author": "xiao-huiyu <xiaohuiyu1@h-partners.com>"
+    }
+  }
+}

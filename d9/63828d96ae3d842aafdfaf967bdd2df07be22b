@@ -1,0 +1,37 @@
+backend/apps/agentservice/power_control/services.py
+  s_9ca765ecb23f7d::t_de64808b19b91c 2158,2160,2199-2210
+backend/apps/agentservice/power_control/views.py
+  s_9ca765ecb23f7d::t_fefa22c367b870 104-105
+backend/apps/env_mgmt/services/board_logs.py
+  s_9ca765ecb23f7d::t_b1250c3a42d03a 1-285
+backend/apps/env_mgmt/urls.py
+  s_9ca765ecb23f7d::t_a6571d00878368 38-41
+backend/apps/env_mgmt/views/__init__.py
+  s_9ca765ecb23f7d::t_cb7c889489009e 47-49,63
+backend/apps/env_mgmt/views/log_views.py
+  s_9ca765ecb23f7d::t_8e7bcdab73d19c 1-27
+frontend/src/api/envBoard.js
+  s_9ca765ecb23f7d::t_63c8246b088c6d 39-47
+frontend/src/views/envmgmt/board/BoardLogsDrawer.vue
+  s_9ca765ecb23f7d::t_b8af044e4e2e59 1-443
+frontend/src/views/envmgmt/board/detail.vue
+  s_9ca765ecb23f7d::t_1de384aa08e13d 13,57,118-122,1264-1266,1268,1995-1999
+frontend/src/views/envmgmt/board/index.vue
+  s_9ca765ecb23f7d::t_30a0648531faab 14,50-51,157-161,539-543,628-632
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d963828d96ae3d842aafdfaf967bdd2df07be22b",
+  "prompts": {},
+  "sessions": {
+    "s_9ca765ecb23f7d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c54-c555-7bd1-84fd-7870e35623d5",
+        "model": "unknown"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}

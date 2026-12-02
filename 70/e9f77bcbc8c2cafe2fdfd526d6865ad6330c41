@@ -1,0 +1,31 @@
+backend/apps/agentservice/power_control/services.py
+  s_75ca0371ba9fe3::t_7cd10ed6afff48 571-573,592-595,707-709,1074-1085,1115-1159,2028-2037
+  s_75ca0371ba9fe3::t_bbacb493ca06dd 2038
+frontend/src/views/envmgmt/board/detail.vue
+  s_75ca0371ba9fe3::t_9083a392edbb80 861
+  s_75ca0371ba9fe3::t_a189ef1754fa92 1121
+  s_75ca0371ba9fe3::t_b0b310b6f321aa 930-931
+  s_75ca0371ba9fe3::t_a125e7fef05e59 919
+  s_75ca0371ba9fe3::t_049696a02068ae 923-928
+  s_75ca0371ba9fe3::t_bc722f5d1e8e6c 920
+  s_75ca0371ba9fe3::t_957b27b6b3d9cf 863-865,903-918,921-922,929
+backend/apps/env_mgmt/tests_board_ip.py
+  s_75ca0371ba9fe3::t_d4ec87c042266b 840-843,859-862,870-873,875-883,886,888-903,906,908-917,919-921,926,930-931
+  s_75ca0371ba9fe3::t_e7202e2c13f9ff 844-858,863-869,874,884-885,887,904-905,907,918,922-925,927-929
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "70e9f77bcbc8c2cafe2fdfd526d6865ad6330c41",
+  "prompts": {},
+  "sessions": {
+    "s_75ca0371ba9fe3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74a3bf9d-87d4-46ae-a7bf-0a59aa8f08aa",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "qq_24064641 <qq_24064641@noreply.gitcode.com>"
+    }
+  }
+}
