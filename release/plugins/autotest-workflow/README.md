@@ -40,6 +40,13 @@ Use $autotest-workflow with the design action. Read the supplied requirement and
 Use $autotest-workflow with the implement action. Use the supplied test_cases.yaml, matching test_cases.xmind, live pytest repository, and output directory. Follow the repository's current pytest and serial fixtures, update the existing node instead of adding a duplicate, produce the patch and implementation report, and do not run real-device execution.
 ```
 
+When the handoff contains multiple cases, name the case IDs to implement in the
+request. A one-case handoff keeps the default selection. Selection is invocation
+scope only; it does not add a YAML/Zen field, CLI, schema, action, or executor.
+`implement` records the selected IDs and pre-edit outcome
+(`READY_TO_EDIT`, `ALREADY_SATISFIED`, or `BLOCKED`) in the existing
+`implementation-plan.md` before any target edit.
+
 ## Check independent requirement association
 
 When a separate JSON array of requirement IDs that must be associated with

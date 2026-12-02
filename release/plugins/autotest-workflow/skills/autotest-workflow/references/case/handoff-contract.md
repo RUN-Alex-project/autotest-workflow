@@ -25,6 +25,27 @@ case_candidates:
 
 若被测对象、actions 或 success_criteria 不完整，必须先索要具体用例；不得根据候选标题自行发明业务断言。
 
+## Implement case scope
+
+`implement` may consume a handoff containing multiple cases. Exactly one case
+defaults to that case; multiple cases require the caller to name the selected
+case IDs. Selection stays in the invocation and `implementation-plan.md`; do not
+add a selector field to YAML, Zen, or another schema. Unknown, missing,
+duplicated, or unmappable selected IDs block before target edits.
+
+Validate the complete YAML/Zen pair before selection. If independent requirement
+association inputs are supplied, run the existing association check before
+target edits. Cases left unselected remain in the handoff, and their missing
+node/material does not block another selected case that is ready.
+
+The existing plan records each selected ID, actual pytest node,
+fixture/helper/config dependency, shared-node impact, and each saved
+precondition/action/success criterion under `EXISTING_CODE`, `CODE_GAP`, or
+`PLAN_REPORT`. The plan outcome is `READY_TO_EDIT`, `ALREADY_SATISFIED`, or
+`BLOCKED`; only the first may change target code. Only a missing or ambiguous
+condition affecting a criterion or node availability blocks. Do not add a new
+report schema for these records.
+
 ## Original-requirement reconciliation
 
 `coverage-and-case.md` must reconcile every original atomic requirement with

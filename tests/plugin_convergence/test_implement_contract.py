@@ -115,3 +115,76 @@ def test_pytest_reference_keeps_repo_drift_and_device_boundaries() -> None:
     assert "conftest.py" in text
     assert "serial_test" in text
     assert "device_reset" in text
+
+
+def test_implement_selects_single_by_default_and_requires_explicit_batch_scope() -> None:
+    text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+
+    for token in (
+        "exactly one case in the handoff is the default selection",
+        "more than one case requires explicit case IDs from the caller",
+        "do not infer selection from a case title, order, priority, or filesystem",
+        "unknown, missing, duplicated",
+        "Unselected cases remain in the handoff",
+        "does not block a selected case",
+    ):
+        assert token in text, token
+
+
+def test_implement_plan_records_selection_and_repository_preflight() -> None:
+    text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+
+    for token in (
+        "input path(s)",
+        "selected case ID and actual pytest node",
+        "git rev-parse HEAD",
+        "git status --porcelain",
+        "fixture, helper, and configuration dependencies",
+        "shared-node ownership and impact",
+        "case ID and original field path",
+        "implementation criterion or node availability",
+    ):
+        assert token in text, token
+
+
+def test_implement_pre_edit_outcomes_preserve_zero_diff_boundaries() -> None:
+    text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+
+    for token in (
+        "READY_TO_EDIT",
+        "ALREADY_SATISFIED",
+        "BLOCKED",
+        "target diff must be empty",
+        "`CODE_GAP` rows may produce a source patch",
+        "`PLAN_REPORT` rows",
+    ):
+        assert token in text, token
+
+
+def test_shared_node_mapping_is_blocked_when_impact_is_ambiguous() -> None:
+    text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+
+    for token in (
+        "two different case IDs resolve to the same",
+        "criteria differ",
+        "unselected owner is not explicit",
+        "return `BLOCKED` before editing",
+        "required behavior is identical",
+        "every case using that node is selected",
+    ):
+        assert token in text, token
+
+
+def test_selection_contract_adds_no_schema_or_second_execution_path() -> None:
+    implement = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    workflow = (
+        SKILL_ROOT / "references" / "workflow-contract.md"
+    ).read_text(encoding="utf-8")
+    handoff = (
+        SKILL_ROOT / "references" / "case" / "handoff-contract.md"
+    ).read_text(encoding="utf-8")
+
+    assert "not a new YAML/Zen field, CLI flag, schema, action, or executor" in implement
+    assert "not a new handoff field or CLI" in workflow
+    assert "do not\nadd a selector field to YAML, Zen, or another schema" in handoff
+    assert "Do not add a new\nreport schema" in handoff

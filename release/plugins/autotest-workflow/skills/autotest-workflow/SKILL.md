@@ -244,7 +244,7 @@ Before closing, check that:
 ### Minimal-change rules
 
 - Make the smallest target-repository change that supplies the missing observable criterion. Preserve existing behavior and keep the diff limited to what that criterion requires.
-- Before adding code, reuse the existing node, working helpers, fixtures, logging, and configuration. Replace or duplicate them only when reuse cannot satisfy the criterion.
+- Before adding code, reuse the existing node, working helpers, fixtures, logging, and configuration. Keep edits inside the selected node where the existing helper supplies the required behavior. Replace or duplicate a shared helper only when reuse cannot satisfy the criterion.
 - Do not add permanent runtime repository-commit assertions, broad telemetry, replacement setup or business-flow implementations, or unrelated teardown merely to restate baseline or evidence metadata.
 
 ### Inputs
@@ -258,6 +258,8 @@ Require:
 - output directory for implementation artifacts.
 
 If the object under test, actions, or success criteria are missing, stop and name the exact case/field. Do not manufacture a business assertion from a title.
+
+A caller may name one or more case IDs from the saved handoff to select implementation scope. This is invocation scope only, not a new YAML/Zen field, CLI flag, schema, action, or executor.
 
 ### References
 
@@ -273,16 +275,65 @@ Do not load strategy or solution references for this action unless the user expl
 
 ### Implement workflow
 
-1. Record `git rev-parse HEAD` and `git status --porcelain`. Stop on an unexpected dirty target or a commit mismatch that changes the requested case.
-2. Run the plugin alignment command:
+1. Before selecting or editing target code, validate the complete saved pair:
 
    ```powershell
    python scripts/check_case_alignment.py --input "<test_cases.yaml>" --xmind "<test_cases.xmind>"
    ```
 
-3. Resolve the target file from each case's `test_data.node_id`; do not assume a global path or add a second implementation of the same case ID. Read the live `pytest.ini`, `conftest.py`, relevant config, the existing node, and one or two adjacent golden samples.
-   同一用例 ID 只保留一个可收集节点。
-4. Before the first target edit, classify every saved precondition, action, and success criterion in `implementation-plan.md`. Include one table row per input requirement and use exactly one disposition from this table:
+   If an independent `requirements.json` baseline or per-case
+   `case-requirements.json` mapping is supplied, also run the existing
+   `check_requirement_coverage.py` checks before any target edit. A failed
+   alignment or association check blocks the complete handoff. Without an
+   independent baseline, record requirement association as not independently
+   checked; YAML/Zen alignment alone does not prove it.
+2. Resolve and record the selected scope in `implementation-plan.md` before
+   reading or editing target code:
+
+   - exactly one case in the handoff is the default selection;
+   - more than one case requires explicit case IDs from the caller; absence of
+     an explicit selection is `BLOCKED`, and the plan names the input path and
+     case count;
+   - each selected ID must exist exactly once. An unknown, missing, duplicated,
+     or otherwise unmappable selected ID is `BLOCKED` before any target edit;
+   - do not infer selection from a case title, order, priority, or filesystem
+     appearance;
+   - record the input path(s), selector source, all case IDs, selected case IDs,
+     and unselected case IDs.
+
+   Unselected cases remain in the handoff. A missing node, material, or key
+   criterion in an unselected case does not block a selected case that is
+   otherwise ready.
+3. Record `git rev-parse HEAD` and `git status --porcelain`. Stop on an
+   unexpected dirty target or a commit mismatch that changes a selected case.
+4. For each selected case, resolve the target file and actual pytest node from
+   `test_data.node_id`. Confirm the node exists exactly once with collection;
+   missing, duplicated, or unmappable nodes are `BLOCKED`. Do not assume a
+   global path, infer a node from a title, or add a second implementation of the
+   same case ID.
+
+   Read the live `pytest.ini`, `conftest.py`, relevant config, the existing node,
+   its directly used fixtures/helpers, and one or two adjacent golden samples.
+   `同一用例 ID 只保留一个可收集节点。`
+
+   Build the case-to-node map for selected cases and any unselected case that
+   shares a selected node. When two different case IDs resolve to the same
+   pytest node, record both IDs and the shared file/function. If their saved
+   criteria differ or the effect on any unselected owner is not explicit,
+   return `BLOCKED` before editing. Proceed for a shared node only when the
+   required behavior is identical and every case using that node is selected.
+5. Before the first target edit, complete the repository preflight in
+   `implementation-plan.md`:
+
+   - selected case ID and actual pytest node;
+   - relevant fixture, helper, and configuration dependencies;
+   - shared-node ownership and impact on other cases;
+   - one disposition row per saved precondition, action, and success criterion,
+     including its case ID and original field path;
+   - blocking prerequisites, limited to conditions that affect an
+     implementation criterion or node availability.
+
+   Use exactly one disposition from this table:
 
    ```text
    EXISTING_CODE: name the existing node/helper/fixture/config/log capability.
@@ -290,13 +341,31 @@ Do not load strategy or solution references for this action unless the user expl
    PLAN_REPORT: identify the plan/report field or evidence location that satisfies it.
    ```
 
-   Existing helpers, fixtures, logging, configuration, and recovery behavior count as satisfaction; do not add code merely to restate them. Only `CODE_GAP` rows may produce a source patch. After editing, append actual commands and results to the plan, but keep the pre-edit disposition table visible.
-5. A shell command's echoed text does not satisfy an assertion. For a criterion that requires a path to be absent, perform a separate runtime check after preparation cleanup and before the business action, emit an execution-derived sentinel, read it back, and assert the result. Bind the subsequent output marker to the same run.
-6. Reuse only repository fixtures and registered markers. Leave device reset to the repository's autouse fixture unless reboot is the tested action.
-7. Before the first pytest or Python import probe in a fresh target, set `PYTHONDONTWRITEBYTECODE=1` and invoke Python as `python -B`. If deliberate bytecode output is needed, set `PYTHONPYCACHEPREFIX` to a directory under the requested output. For L1 syntax checks, use in-memory `compile(...)` or `py_compile` with an explicit output path under the run directory; plain `py_compile` with `-B` is not cache-free. Use the target repository's actual Python/tooling for available L1 and L2 checks, and use `collect-only` with `-p no:cacheprovider`. Direct logs, JUnit input, cache paths, and reports to the requested output directory.
-8. After all checks, scan the whole target repository, including ignored files, for `__pycache__`, `.pyc`, `.pyo`, and `.pytest_cache`; the expected count is zero.
-9. Never count successful collection as case execution. Do not execute the serial node unless the user separately authorizes a real-device run. Keep L3 and device results as `NOT_RUN`.
-   真实设备执行本轮保持 `NOT_RUN`。
+   Existing helpers, fixtures, logging, configuration, and recovery behavior
+   count as satisfaction; do not add code merely to restate them. Only
+   `CODE_GAP` rows may produce a source patch. `PLAN_REPORT` rows belong in the
+   existing plan or report and never justify target code. After editing, append
+   actual commands and results to the plan, but keep the pre-edit selection and
+   disposition tables visible.
+6. Select one plan outcome before editing:
+
+   - `READY_TO_EDIT`: at least one observable `CODE_GAP` remains, no blocker
+     exists, and the patch can stay inside the selected case scope;
+   - `ALREADY_SATISFIED`: every selected requirement is owned by
+     `EXISTING_CODE` or `PLAN_REPORT`, so the target diff must be empty;
+   - `BLOCKED`: a required node, material, key criterion, or unambiguous shared
+     node mapping is unavailable, so the target diff must be empty and the plan
+     names the selected ID and continuation condition.
+
+   Missing unselected material does not change this outcome. Evidence metadata
+   and execution-only prerequisites do not block implementation by themselves;
+   carry them in the plan/report and keep any real-device result `NOT_RUN`.
+7. A shell command's echoed text does not satisfy an assertion. For a criterion that requires a path to be absent, perform a separate runtime check after preparation cleanup and before the business action, emit an execution-derived sentinel, read it back, and assert the result. Bind the subsequent output marker to the same run.
+8. Reuse only repository fixtures and registered markers. Leave device reset to the repository's autouse fixture unless reboot is the tested action.
+9. Before the first pytest or Python import probe in a fresh target, set `PYTHONDONTWRITEBYTECODE=1` and invoke Python as `python -B`. If deliberate bytecode output is needed, set `PYTHONPYCACHEPREFIX` to a directory under the requested output. For L1 syntax checks, use in-memory `compile(...)` or `py_compile` with an explicit output path under the run directory; plain `py_compile` with `-B` is not cache-free. Use the target repository's actual Python/tooling for available L1 and L2 checks, and use `collect-only` with `-p no:cacheprovider`. Direct logs, JUnit input, cache paths, and reports to the requested output directory.
+10. After all checks, scan the whole target repository, including ignored files, for `__pycache__`, `.pyc`, `.pyo`, and `.pytest_cache`; the expected count is zero.
+11. Never count successful collection as case execution. Do not execute the serial node unless the user separately authorizes a real-device run. Keep L3 and device results as `NOT_RUN`.
+    真实设备执行本轮保持 `NOT_RUN`。
 
 ### Required implementation artifacts
 
@@ -310,13 +379,20 @@ logs/collect-only.log
 logs/<case-id>.junit.xml
 ```
 
-`implementation-plan.md` must retain the pre-edit disposition table and state working directory, exact argv, preconditions, environment variables, log directory, result criteria, cleanup, and `L3: NOT_RUN`. `implementation-report.json` must include the target commit, case ID, node ID, node count before/after, file SHA-256 before/after, exact commands, exit codes, and separately labeled L1/L2/L3 status. Never fill a result that the current process did not observe.
+`implementation-plan.md` must retain the pre-edit selection, shared-node,
+repository, and disposition records and state working directory, exact argv,
+preconditions, environment variables, log directory, result criteria, cleanup,
+and `L3: NOT_RUN`. `implementation-report.json` must, for each selected case,
+include the target commit, case ID, node ID, node count before/after, file
+SHA-256 before/after, exact commands, exit codes, and separately labeled
+L1/L2/L3 status. Never fill a result that the current process did not observe.
+No additional report schema or file is required for selection.
 
 Before returning, verify:
 
 - `git diff --check` succeeds;
-- only the files justified by the selected case are changed;
-- the unique case ID still has one collectable node;
+- only the files justified by the selected case scope are changed;
+- each unique case ID still has one collectable node;
 - the generated patch matches the live target diff;
 - collection output and JUnit locations are under the requested output directory;
 - no real-device result is claimed.

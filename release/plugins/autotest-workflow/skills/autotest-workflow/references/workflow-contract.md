@@ -65,6 +65,37 @@ logging, configuration, and recovery behavior satisfy a requirement without new
 code. Only an observable `CODE_GAP` may produce a source patch; evidence metadata
 belongs in the implementation plan or report.
 
+## Implement selection and pre-edit gate
+
+Case selection is invocation scope, not a new handoff field or CLI. A handoff
+with exactly one case defaults to that case. A handoff with more than one case
+requires the caller to name the selected case IDs; do not select by title,
+order, priority, or filesystem appearance. Validate the complete YAML/Zen pair,
+and run any supplied independent requirement-association baseline, before
+changing the target. Unknown, missing, duplicated, or unmappable IDs are
+`BLOCKED` before target edits.
+
+The selected subset may leave other case IDs in the same handoff. Their missing
+node, material, or key criterion does not block a selected case that is
+otherwise ready. Before any target edit, the existing `implementation-plan.md`
+records the source paths, target HEAD/worktree status, selected IDs and actual
+pytest nodes, fixture/helper/config dependencies, shared-node impact, and one
+`EXISTING_CODE` / `CODE_GAP` / `PLAN_REPORT` row per saved precondition, action,
+and success criterion.
+
+The pre-edit outcome is `READY_TO_EDIT`, `ALREADY_SATISFIED`, or `BLOCKED`.
+`ALREADY_SATISFIED` and `BLOCKED` require an empty target diff.
+`READY_TO_EDIT` requires an observable `CODE_GAP`, no implementation-blocking
+prerequisite, and a patch confined to the selected scope. Only conditions that
+affect an implementation criterion or node availability may block. Evidence,
+environment metadata, and execution-only prerequisites belong in the existing
+plan/report and remain `NOT_RUN` where not executed.
+
+When different case IDs resolve to the same pytest node, record every owner and
+the shared file/function. Differing saved criteria or unclear impact on an
+unselected owner blocks before editing. A shared node may proceed only when the
+required behavior is identical and every case using that node is selected.
+
 ## Original-requirement coverage
 
 The `solution.md` atomic-clause disposition table and the
