@@ -1,0 +1,25 @@
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/case-intake.md
+  s_8a15b51a3da8a3::t_24630e3ea06d03 46,48-49
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/handoff-contract.md
+  s_8a15b51a3da8a3::t_a99539d9301c2e 49-54
+release/plugins/autotest-workflow/skills/autotest-workflow/references/case/pytest-template.md
+  s_8a15b51a3da8a3::t_8b00d392a20ed0 18,25,169,229,263
+tests/plugin_convergence/test_implement_contract.py
+  s_8a15b51a3da8a3::t_3f63b372a18532 191-228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6453ebe0a6d6171c808cc8ea6e21ef9177357037",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
