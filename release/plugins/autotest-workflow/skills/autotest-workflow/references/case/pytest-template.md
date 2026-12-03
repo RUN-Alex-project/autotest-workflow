@@ -15,14 +15,14 @@
 2. **fixture 白名单**：只用 §1 清单里的 fixture，按需注入，**不自造同名、不重定义**。
 3. **不写设备复位**：reboot/复位由 `device_reset`（autouse）兜底，用例内不重复写——除非"重启本身就是被测动作"（如测启动耗时），此时用例内主动 reboot 是测试步骤、收尾还原仍交给 autouse，并在注释写清区分。
 4. **docstring 叙述式**：写端到端流程 + 独立性；**不用** `@用例编号/@步骤/@预期` 标签格式。
-5. **禁硬编码**：环境值一律走 `<seg>_config[...]`、放 `config.yaml` 的 `cases.<seg>`（§8）。
+5. **环境值有界**：新生成用例的外部环境值走 `<seg>_config[...]`、放 `config.yaml` 的 `cases.<seg>`（§8）。`implement` 修改现有节点时，不得仅因配置化新增键或 fixture 必填字段；现有 case-specific 文件名、路径、标记等字面量按既有实现证据处理。
 6. **前置环境操作要入例**：可命令化、每次执行都依赖的准备（NFS 挂载、写配置等）写进用例体（§6）。
 
 **⚠️ 常见翻车（现象 → 修复）：**
 
 | 翻车 | 现象 | 修复 |
 |------|------|------|
-| 环境值写进 `.py` | 换环境就改源码 | 走 `<seg>_config[...]`，值放 `cases.<seg>`（IP 等只允许出现在 config 段） |
+| 新生成用例的环境值写进 `.py` | 换环境就改源码 | 走 `<seg>_config[...]`，值放 `cases.<seg>`；已有选中节点不得仅为外移 case-specific 字面量而扩围 |
 | 单次 `serial_read` 判 `EXIT:0` | 回显被拆成两段 chunk、误判失败 | `_read_until_match` 轮询累积 + 正则，配 `; echo TAG_EXIT:$?` 哨兵（§7） |
 | 假定"已挂载/已就绪" | CI 拿到干净板子跑不通 | 可命令化前置写进用例体（§6） |
 | 自己写 `reboot` | 与 `device_reset` autouse 冲突、双重重启 | 删掉，交给 autouse（除非重启即被测动作） |
@@ -166,7 +166,7 @@ class Test<Xxx>:
 |----|------|
 | **shebang + 模块 docstring** | 第一行固定 `#!/usr/bin/env python3`；docstring 写"测什么"+"配置来自 cases.<seg>，不硬编码"声明 |
 | **import** | 固定 `re` / `time` / `typing` + `pytest`；不引第三方设备库（串口交互全走注入的 fixture） |
-| **helpers** | 多步骤或可复用逻辑抽成模块级 `_下划线开头` 私有函数，签名显式接收 `serial_command`/`serial_read` 等可调用对象（`Callable`） |
+| **helpers** | 新生成用例的多步骤或确需复用逻辑可抽成模块级私有函数；`implement` 的 case-local 缺口内联在选中方法体，不新增共享 helper |
 | **config fixture** | 命名 `<seg>_config`，`scope="class"`，从 `case_config.get('<seg>', {})` 读，校验 `required` 字段，缺则 `raise pytest.UsageError(...)` |
 | **类** | `@pytest.mark.serial_test` + `class Test<Xxx>:`（`Test` 开头）；类 docstring 说明验证范围 |
 | **方法** | `def test_<NN>_<desc>(self, ...)`，`NN` 两位序号体现执行顺序；注入所需 fixture |
@@ -226,7 +226,7 @@ def _stty_normalize(serial_command: Callable, serial_read: Callable) -> None:
 
 ## 8. 配套产出：config.yaml 的 cases 段
 
-`config.yaml` 顶层段：`serial` / `buffer` / `logging` / `testing` / `commands` / `patterns` / `cases`。每个新用例在 `cases:` 下追加一个子段，键名 = 用例的 `<seg>`，字段 = `required` 列表里的项。环境相关值放这里、不进 .py：
+`config.yaml` 顶层段：`serial` / `buffer` / `logging` / `testing` / `commands` / `patterns` / `cases`。新生成用例在 `cases:` 下追加子段，键名 = 用例的 `<seg>`，字段 = `required` 列表里的项。外部环境相关值放这里；不得把现有选中节点的 case-specific 字面量仅当作配置缺口：
 
 ```yaml
 cases:
@@ -260,7 +260,7 @@ pytest cases_pytest/<file>.py --collect-only -q
 
 - [ ] 文件名 `test_*.py`、类 `Test*`、方法 `test_*`（被 pytest 收集）
 - [ ] 串口类标了 `@pytest.mark.serial_test`；所有附加 marker 都已在实时 `pytest.ini` 注册
-- [ ] 所有环境值来自 `<seg>_config`，源码内无硬编码 IP/路径/凭据
+- [ ] 新生成用例的外部环境值来自 `<seg>_config`，源码内无硬编码凭据；`implement` 未仅为配置化外移既有 case-specific 字面量
 - [ ] 注入的 fixture 都是 §1 清单里的，无自造同名 fixture
 - [ ] 没有自己写 reboot/设备复位（交给 `device_reset` autouse）——除非"重启本身就是被测动作"
 - [ ] 前置环境准备（挂载/写配置等可命令化的）已写进用例体，未假定"已就绪"；纯硬件准备才留作外部前置（§6）

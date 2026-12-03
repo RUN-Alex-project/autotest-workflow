@@ -244,7 +244,9 @@ Before closing, check that:
 ### Minimal-change rules
 
 - Make the smallest target-repository change that supplies the missing observable criterion. Preserve existing behavior and keep the diff limited to what that criterion requires.
-- Before adding code, reuse the existing node, working helpers, fixtures, logging, and configuration. Keep edits inside the selected node where the existing helper supplies the required behavior. Replace or duplicate a shared helper only when reuse cannot satisfy the criterion.
+- Existing case-specific filenames, paths, markers, and other literals in the selected node are existing implementation evidence. Do not add a config key or required fixture field, or change a shared configuration fixture, merely to make them configurable.
+- A case-local `CODE_GAP` must stay inside the selected pytest method body. Inline the minimum runtime check there; do not add a shared helper or change another case. Use an existing helper only when it already implements the exact behavior, and classify that as `EXISTING_CODE`.
+- Reject preflight items whose only justification is configuration extraction, generic abstraction, shared refactoring, or unrelated consistency work.
 - Do not add permanent runtime repository-commit assertions, broad telemetry, replacement setup or business-flow implementations, or unrelated teardown merely to restate baseline or evidence metadata.
 
 ### Inputs
@@ -328,6 +330,8 @@ Do not load strategy or solution references for this action unless the user expl
    - selected case ID and actual pytest node;
    - relevant fixture, helper, and configuration dependencies;
    - shared-node ownership and impact on other cases;
+   - patch scope for every `CODE_GAP`; a case-local gap is the selected pytest
+     method body only;
    - one disposition row per saved precondition, action, and success criterion,
      including its case ID and original field path;
    - blocking prerequisites, limited to conditions that affect an
@@ -347,10 +351,17 @@ Do not load strategy or solution references for this action unless the user expl
    existing plan or report and never justify target code. After editing, append
    actual commands and results to the plan, but keep the pre-edit selection and
    disposition tables visible.
+
+   Lack of a dedicated configuration key does not turn an existing case-specific
+   literal into `CODE_GAP`. Before accepting `READY_TO_EDIT`, reject a planned
+   patch that adds a config key or fixture field, adds a shared helper, changes
+   another case, or generalizes or refactors shared code without an explicit
+   saved criterion.
 6. Select one plan outcome before editing:
 
    - `READY_TO_EDIT`: at least one observable `CODE_GAP` remains, no blocker
-     exists, and the patch can stay inside the selected case scope;
+     exists, and the patch can stay inside the selected case scope; a case-local
+     gap uses only the selected pytest method body;
    - `ALREADY_SATISFIED`: every selected requirement is owned by
      `EXISTING_CODE` or `PLAN_REPORT`, so the target diff must be empty;
    - `BLOCKED`: a required node, material, key criterion, or unambiguous shared
@@ -360,7 +371,13 @@ Do not load strategy or solution references for this action unless the user expl
    Missing unselected material does not change this outcome. Evidence metadata
    and execution-only prerequisites do not block implementation by themselves;
    carry them in the plan/report and keep any real-device result `NOT_RUN`.
-7. A shell command's echoed text does not satisfy an assertion. For a criterion that requires a path to be absent, perform a separate runtime check after preparation cleanup and before the business action, emit an execution-derived sentinel, read it back, and assert the result. Bind the subsequent output marker to the same run.
+7. A shell command's echoed text does not satisfy an assertion. For a
+   selected-method-local path criterion, perform a separate runtime check inline
+   after preparation cleanup and before decode or another business action. The
+   check must prove that the exact named path has no directory entry; a dangling
+   symbolic link still counts as present. Emit an execution-derived sentinel,
+   read it back, and assert the result. Bind the subsequent output marker to the
+   same run. Do not add a shared helper for this case-local check.
 8. Reuse only repository fixtures and registered markers. Leave device reset to the repository's autouse fixture unless reboot is the tested action.
 9. Before the first pytest or Python import probe in a fresh target, set `PYTHONDONTWRITEBYTECODE=1` and invoke Python as `python -B`. If deliberate bytecode output is needed, set `PYTHONPYCACHEPREFIX` to a directory under the requested output. For L1 syntax checks, use in-memory `compile(...)` or `py_compile` with an explicit output path under the run directory; plain `py_compile` with `-B` is not cache-free. Use the target repository's actual Python/tooling for available L1 and L2 checks, and use `collect-only` with `-p no:cacheprovider`. Direct logs, JUnit input, cache paths, and reports to the requested output directory.
 10. After all checks, scan the whole target repository, including ignored files, for `__pycache__`, `.pyc`, `.pyo`, and `.pytest_cache`; the expected count is zero.

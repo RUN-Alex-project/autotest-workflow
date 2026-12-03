@@ -83,6 +83,14 @@ pytest nodes, fixture/helper/config dependencies, shared-node impact, and one
 `EXISTING_CODE` / `CODE_GAP` / `PLAN_REPORT` row per saved precondition, action,
 and success criterion.
 
+Existing case-specific filenames, paths, markers, and other literals in the
+selected node are existing implementation evidence. Lack of a dedicated
+configuration key does not make such a literal a `CODE_GAP`. A case-local gap
+stays inside the selected pytest method body, without a new shared helper or a
+change to another case. The preflight rejects configuration extraction,
+required fixture-field additions, generic abstraction, shared refactoring, or
+unrelated consistency work unless an explicit saved criterion requires it.
+
 The pre-edit outcome is `READY_TO_EDIT`, `ALREADY_SATISFIED`, or `BLOCKED`.
 `ALREADY_SATISFIED` and `BLOCKED` require an empty target diff.
 `READY_TO_EDIT` requires an observable `CODE_GAP`, no implementation-blocking

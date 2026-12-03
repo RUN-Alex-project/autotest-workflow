@@ -46,6 +46,12 @@ precondition/action/success criterion under `EXISTING_CODE`, `CODE_GAP`, or
 condition affecting a criterion or node availability blocks. Do not add a new
 report schema for these records.
 
+Existing case-specific filenames, paths, markers, and other literals in the
+selected node are existing implementation evidence. Do not turn them into a
+config key or required fixture field merely to make the case configurable. A
+case-local `CODE_GAP` is inlined in the selected pytest method body; it does not
+justify a shared helper, a change to another case, or a general refactor.
+
 ## Original-requirement reconciliation
 
 `coverage-and-case.md` must reconcile every original atomic requirement with

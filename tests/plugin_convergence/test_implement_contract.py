@@ -188,3 +188,41 @@ def test_selection_contract_adds_no_schema_or_second_execution_path() -> None:
     assert "not a new handoff field or CLI" in workflow
     assert "do not\nadd a selector field to YAML, Zen, or another schema" in handoff
     assert "Do not add a new\nreport schema" in handoff
+
+
+def test_implement_case_local_change_rejects_config_and_shared_expansion() -> None:
+    skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    workflow = (
+        SKILL_ROOT / "references" / "workflow-contract.md"
+    ).read_text(encoding="utf-8")
+    handoff = (
+        SKILL_ROOT / "references" / "case" / "handoff-contract.md"
+    ).read_text(encoding="utf-8")
+    intake = (
+        SKILL_ROOT / "references" / "case" / "case-intake.md"
+    ).read_text(encoding="utf-8")
+    pytest_reference = (
+        SKILL_ROOT / "references" / "case" / "pytest-template.md"
+    ).read_text(encoding="utf-8")
+
+    canonical_evidence = (
+        "Existing case-specific filenames, paths, markers, and other literals "
+        "in the selected node are existing implementation evidence."
+    )
+    for text in (skill, workflow, handoff):
+        flat = " ".join(text.split())
+        assert canonical_evidence in flat
+
+    flat_skill = " ".join(skill.split())
+    for token in (
+        "A case-local `CODE_GAP` must stay inside the selected pytest method body.",
+        "Lack of a dedicated configuration key does not turn an existing "
+        "case-specific literal into `CODE_GAP`.",
+        "Reject preflight items whose only justification is configuration "
+        "extraction, generic abstraction, shared refactoring, or unrelated "
+        "consistency work.",
+    ):
+        assert token in flat_skill, token
+
+    assert "不得仅因“可配置化”或“通用化”新增 config key" in intake
+    assert "不得仅因配置化新增键或 fixture 必填字段" in pytest_reference
