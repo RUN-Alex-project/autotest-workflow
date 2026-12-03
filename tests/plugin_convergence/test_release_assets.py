@@ -198,6 +198,31 @@ def test_design_contract_requires_explicit_coverage_dispositions() -> None:
     assert "check_case_alignment.py" in text
 
 
+def test_design_cleanup_contract_is_source_limited() -> None:
+    skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    workflow = (
+        SKILL_ROOT / "references" / "workflow-contract.md"
+    ).read_text(encoding="utf-8")
+
+    for text in (skill, workflow):
+        flat = " ".join(text.split())
+        assert "cleanup` is source-limited" in flat
+        assert "explicitly required by the original requirement" in flat
+        assert "write `cleanup: []` when the source names none" in flat
+        assert (
+            "Routine resource release, device restoration, existing teardown, "
+            "and plan-proposed additional recovery belong in `solution.md` or "
+            "the execution plan"
+        ) in flat
+        assert (
+            "not in the detailed case, coverage matrix, or Zen cleanup"
+        ) in flat
+        assert (
+            "required exact-path absence check before a business action remains an "
+            "explicit case action and success criterion; it is not cleanup"
+        ) in flat
+
+
 def test_design_contract_preserves_source_parent_chains() -> None:
     skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
     workflow = (

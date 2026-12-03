@@ -39,7 +39,9 @@ Read the requirement and only the project background actually supplied. Record:
 - each requirement's explicitly supplied IR -> SR -> AR parent chain, exact
   source location, and requirement baseline;
 - target object and repository revision when supplied;
-- observable success criteria, timeout, input material, cleanup, and exclusions;
+- observable success criteria, timeout, input material, exclusions, and any
+  cleanup action, object, and timing that the original requirement explicitly
+  supplies;
 - an independent JSON array of requirement IDs that must be associated with
   automated cases, when one is supplied;
 - missing inputs and conflicts.
@@ -60,6 +62,14 @@ case preconditions, actions, and success criteria. Do not turn evidence or
 metadata requirements into extra business actions or assertions. Preserve every
 supplied case ID, node, input and output name, timeout, and explicit absence
 criterion.
+
+`cleanup` is source-limited: include only cleanup actions, objects, and timing
+explicitly required by the original requirement; write `cleanup: []` when the
+source names none. Routine resource release, device restoration, existing
+teardown, and plan-proposed additional recovery belong in `solution.md` or the
+execution plan, not in the detailed case, coverage matrix, or Zen cleanup. A
+required exact-path absence check before a business action remains an explicit
+case action and success criterion; it is not cleanup.
 
 ### Coverage dispositions
 
@@ -98,8 +108,11 @@ Follow this order; do not draft the case handoff while decomposing the source:
    compound source item may produce both; never classify the whole item
    together when it mixes an observable result with evidence or execution
    metadata. Classify execution environment, capacity,
-   repository/image/sample versions, run identity, logging/evidence and
-   resource recovery as `SOLUTION_CONTEXT`.
+   repository/image/sample versions, run identity, logging/evidence, routine
+   resource recovery, device restoration, existing teardown, and plan-proposed
+   additional cleanup as `SOLUTION_CONTEXT`. An explicit cleanup action, object,
+   and timing from the original requirement is `CASE_BUSINESS` and goes only in
+   `cleanup`.
    Observable preparation markers, required case configuration, inputs/outputs,
    business timeouts and result criteria remain `CASE_BUSINESS`; do not drop
    them while moving environmental or evidence details to the solution. Assign
@@ -122,11 +135,11 @@ Follow this order; do not draft the case handoff while decomposing the source:
    levels only as clarifications; do not guess IDs.
    Before rendering Zen, reconcile the YAML back to every `CASE_BUSINESS`
    atomic clause: retain each existing business action, marker, configuration
-   field, timeout and output criterion, and add no post-result check or
-   implementation step that was not present in the original business
-   requirement. In the traceability matrix, mirror every original atomic
-   requirement and its coverage disposition; cite the case, manual check,
-   execution-plan location, clarification, or exclusion reason.
+   field, timeout, output criterion, and explicit cleanup action or timing, and
+   add no post-result check or implementation step that was not present in the
+   original business requirement. In the traceability matrix, mirror every
+   original atomic requirement and its coverage disposition; cite the case,
+   manual check, execution-plan location, clarification, or exclusion reason.
 4. Validate the final `test_cases.yaml`, then render `test_cases.xmind` from that
    YAML. Never draft Zen independently before the YAML is final. Read back and
    align the saved pair only after rendering. If an independent requirement-ID

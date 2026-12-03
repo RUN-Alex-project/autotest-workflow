@@ -49,6 +49,14 @@ They do not expand evidence or metadata requirements into extra business actions
 or assertions, and they preserve supplied IDs, nodes, inputs, outputs, timeouts,
 and explicit absence criteria.
 
+`cleanup` is source-limited: include only cleanup actions, objects, and timing
+explicitly required by the original requirement; write `cleanup: []` when the
+source names none. Routine resource release, device restoration, existing
+teardown, and plan-proposed additional recovery belong in `solution.md` or the
+execution plan, not in the detailed case, coverage matrix, or Zen cleanup. A
+required exact-path absence check before a business action remains an explicit
+case action and success criterion; it is not cleanup.
+
 Requirement parent chains are also design traceability. For each source
 requirement, read only the explicitly supplied IR -> SR -> AR IDs and their
 exact source location. Keep chains separate; do not cross-pair IDs from
