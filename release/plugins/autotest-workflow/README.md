@@ -5,6 +5,8 @@
 - `design` creates a strategy, implementation plan, detailed manual case, `test_cases.yaml`, and Zen XMind from a requirement.
 - `implement` applies saved cases and the matching Zen XMind to a target pytest repository, then produces a patch and executable test plan.
 
+Current candidate version: `0.3.0`.
+
 ## Requirements
 
 - Python 3.11 or newer.
@@ -16,6 +18,25 @@
 
 - Python's standard library supplies ZIP, JSON, hashing, path, and validation helpers. There is no runtime dependency on the development repository, a personal `.agents` directory, platform tests, or the original target repository.
 
+## Rebuild a fixed source
+
+The version tags identify the source used for the release archives. The release
+acceptance evidence records the exact Git commit behind each tag.
+
+```powershell
+git clone https://github.com/RUN-Alex-project/autotest-workflow.git
+Set-Location autotest-workflow
+git switch --detach autotest-workflow/v0.3.0
+git archive --format=zip --output=../autotest-workflow-0.3.0.zip HEAD release
+Set-Location ..
+Expand-Archive -LiteralPath autotest-workflow-0.3.0.zip -DestinationPath autotest-workflow-0.3.0
+Set-Location autotest-workflow-0.3.0/release
+```
+
+Use `autotest-workflow/v0.2.0` instead when rebuilding the fixed previous
+sample. Keep the two exported directories separate so their manifests and file
+hashes can be audited independently.
+
 ## Native install
 
 From the root of this release:
@@ -26,7 +47,26 @@ codex plugin add autotest-workflow@autotest-local --json
 codex plugin list --marketplace autotest-local --json
 ```
 
-Confirm that the list reports `autotest-workflow`, version `0.2.0`, `installed=true`, and `enabled=true`. The `plugin add --json` output includes the actual `installedPath`; use that path when auditing the installed files.
+Confirm that the list reports `autotest-workflow`, version `0.3.0`, `installed=true`, and `enabled=true`. The `plugin add --json` output includes the actual `installedPath`; use that path when auditing the installed files.
+
+## Upgrade and roll back
+
+For a local marketplace, the current Codex CLI uses a deliberate manual
+replacement flow. Set `$targetRelease` to the exported release root for
+`0.3.0` when upgrading, or to the fixed `0.2.0` export when rolling back.
+
+```powershell
+codex plugin remove autotest-workflow@autotest-local --json
+codex plugin marketplace remove autotest-local --json
+codex plugin marketplace add $targetRelease --json
+codex plugin add autotest-workflow@autotest-local --json
+codex plugin list --marketplace autotest-local --json
+```
+
+This is a remove-and-reinstall operation, not an in-place upgrade. Check the
+reported version and `installedPath` after each transition, and compare the
+installed files with the selected frozen export. Use an isolated `CODEX_HOME`
+when testing these transitions without changing a working installation.
 
 ## Invoke design
 
@@ -71,4 +111,14 @@ self-check.
 
 ## Evidence status
 
-The release's acceptance exercises document generation, deterministic Zen round-trip, real installation, two fresh Codex sessions, a target H.264 pytest patch, and `collect-only`. It does not execute the H.264 sample on a board. Real device execution, serial/NFS interaction, output-file freshness, and business pass/fail remain explicitly `NOT_RUN`.
+The H.264 evidence covers source-backed design, the same YAML/Zen handoff, a
+minimum patch to the selected existing method, L1 syntax validation, and
+collection of exactly one target pytest node. It does not execute the H.264
+sample on a board.
+
+The second-repository evidence covers `unified-ci` at its fixed test baseline:
+the selected pure-host pytest node actually ran and reported `1 passed`, with
+JUnit `tests=1` and zero failures, errors, or skips.
+
+Real device execution, serial/NFS interaction, live CI jobs, and L3 business
+pass/fail remain explicitly `NOT_RUN`.

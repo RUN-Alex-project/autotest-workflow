@@ -141,7 +141,7 @@ def check_release(root: Path) -> dict[str, Any]:
         )
     if (
         manifest.get("name") != "autotest-workflow"
-        or manifest.get("version") != "0.2.0"
+        or manifest.get("version") != "0.3.0"
         or manifest.get("skills") != "./skills/"
     ):
         raise ContractError(

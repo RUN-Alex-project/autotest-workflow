@@ -73,7 +73,7 @@ def test_marketplace_exposes_one_relative_local_plugin() -> None:
 def test_manifest_exposes_exactly_one_visible_skill() -> None:
     manifest = _json(PLUGIN_ROOT / ".codex-plugin" / "plugin.json")
     assert manifest["name"] == "autotest-workflow"
-    assert manifest["version"] == "0.2.0"
+    assert manifest["version"] == "0.3.0"
     assert manifest["skills"] == "./skills/"
     skill_files = sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md"))
     assert skill_files == [SKILL_ROOT / "SKILL.md"]
@@ -84,6 +84,21 @@ def test_manifest_exposes_exactly_one_visible_skill() -> None:
     description = frontmatter["description"]
     assert "design" in description
     assert "implement" in description
+
+
+def test_release_readme_documents_version_source_and_lifecycle() -> None:
+    text = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
+    for token in (
+        "Current candidate version: `0.3.0`",
+        "autotest-workflow/v0.3.0",
+        "autotest-workflow/v0.2.0",
+        "codex plugin remove autotest-workflow@autotest-local",
+        "codex plugin marketplace remove autotest-local",
+        "remove-and-reinstall",
+        "1 passed",
+        "NOT_RUN",
+    ):
+        assert token in text
 
 
 def test_release_contains_only_declared_skill_assets() -> None:

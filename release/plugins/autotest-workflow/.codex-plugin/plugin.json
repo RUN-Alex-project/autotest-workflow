@@ -1,6 +1,6 @@
 {
   "name": "autotest-workflow",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design source-backed automated tests, check requirement coverage, and implement them as pytest code in a target repository.",
   "author": {
     "name": "Autotest Workflow"
