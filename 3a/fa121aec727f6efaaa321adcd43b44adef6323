@@ -1,0 +1,19 @@
+tests/plugin_convergence/test_release_assets.py
+  s_8a15b51a3da8a3::t_3ca02e70517708 76,89-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3afa121aec727f6efaaa321adcd43b44adef6323",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
