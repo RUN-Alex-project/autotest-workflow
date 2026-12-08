@@ -1,0 +1,33 @@
+README.md
+  s_8a15b51a3da8a3::t_3f6b413b1250c4 9,11
+docs/architecture/diagram-design-20261120/README.md
+  s_8a15b51a3da8a3::t_9f5db85db2b547 3,6-7,9,11,13
+docs/architecture/diagram-design-20261120/workflow-architecture.html
+  s_8a15b51a3da8a3::t_7b414c77aa5f01 1,4-72,74-146,148
+docs/architecture/diagram-design-20261120/workflow-architecture.svg
+  s_c8abf0bb747864::t_dacbc01bd84bc3 2-58,60,62-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e2ef985594e58b3d47ace9c18ec373a6bfe88d3c",
+  "prompts": {},
+  "sessions": {
+    "s_8a15b51a3da8a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e990-9cb5-7e61-9835-d3dd38d07c6d",
+        "model": "ccs-api/deepseek-v4.1-flash"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    },
+    "s_c8abf0bb747864": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21b21-d6a0-7a22-b06b-6f43ed5717b4",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "weixin_42527986 <weixin_42527986@noreply.gitcode.com>"
+    }
+  }
+}
