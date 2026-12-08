@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>autotest-workflow v0.3.0 执行流程与验收决策</title>
+<style>
+  :root{
+    --paper:#F8F9F5;--ink:#172D34;--dim:#435B60;--frame:#BFCFD0;
+    --zone:#EDF3F1;--white:#FFFFFF;--teal:#245C5A;--tealLight:#E1EEEA;
+    --tealDeep:#173E3D;--route:#587277;
+    --sans:'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+    --mono:'Cascadia Mono','Consolas','SFMono-Regular',monospace;
+    --serif:'Georgia','Noto Serif SC','Songti SC','STZhongsong','SimSun',serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink)}
+  main{min-width:0;max-width:100%}
+  .diagram-container{width:100%;overflow-x:auto}
+  svg{display:block;width:100%;min-width:1920px}
+  text{font:17px var(--sans);fill:var(--ink)}
+  .masthead{font:700 19px var(--mono);fill:var(--teal)}
+  .headline{font:700 52px var(--serif);letter-spacing:-.5px}
+  .lead{font-size:21px;fill:var(--dim)}
+  .release{font:700 28px var(--mono);fill:var(--tealDeep)}
+  .eyebrow{font-size:16px;font-weight:650;fill:var(--dim)}
+  .section{font-size:25px;font-weight:740}
+  .mode{font:700 25px var(--mono);fill:var(--teal)}
+  .heading{font-size:22px;font-weight:700}
+  .headingBold{font-size:25px;font-weight:750}
+  .medium{font-size:19px;font-weight:680}
+  .body{font-size:17px}
+  .small{font-size:16px;fill:var(--dim)}
+  .tiny{font-size:15px;fill:var(--dim)}
+  .tech{font:16px var(--mono)}
+  .techSm{font:14px var(--mono)}
+  .techStrong{font:700 16px var(--mono);fill:var(--tealDeep)}
+  .techBig{font:700 22px var(--mono)}
+  .edgeLabel{font-size:15px;font-weight:600;fill:var(--dim)}
+  .guardText{font-size:18px;font-weight:700}
+  .onDark{fill:#fff}
+  .onDarkDim{font-size:18px;fill:#DCEDE8}
+  .onDarkHead{font-size:26px;font-weight:750;fill:#fff}
+  .onDarkCode{font:700 18px var(--mono);fill:#fff}
+  .accentText{fill:var(--teal)}
+  .mutedText{fill:var(--dim)}
+  .zone{fill:var(--zone);stroke:var(--frame);stroke-width:1.1}
+  .tile{fill:var(--white);stroke:var(--frame);stroke-width:1.1}
+  .focal{fill:var(--tealLight);stroke:var(--teal);stroke-width:1.6}
+  .capsule{fill:var(--white);stroke:var(--teal);stroke-width:1.2}
+  .subzone{fill:#F9FCFA;stroke:#97ADA9;stroke-width:1.35}
+  .qualified{fill:#E7F0EC;stroke:var(--teal);stroke-width:1.35}
+  .dark{fill:var(--tealDeep);stroke:var(--tealDeep);stroke-width:1.25}
+  .guard{fill:#F8FCFA;stroke:var(--teal);stroke-width:1.6}
+  .explain{fill:#F6F8F5;stroke:#BFCFCA;stroke-width:1.1}
+  .stop{fill:#ECEFEB;stroke:#7C9290;stroke-width:1.25;stroke-dasharray:5 4}
+  .mask{fill:var(--paper)}
+  .zoneMask{fill:var(--zone)}
+  .panelMask{fill:#F9FCFA}
+  .rule{stroke:var(--frame);stroke-width:1}
+  .darkRule{stroke:#608781;stroke-width:1}
+  .edge{fill:none;stroke:var(--route);stroke-width:1.65;stroke-linecap:round}
+  .edge-accent{fill:none;stroke:var(--teal);stroke-width:2.35;stroke-linecap:round}
+  .edge-accent-dashed{fill:none;stroke:var(--teal);stroke-width:1.85;stroke-dasharray:6 4;stroke-linecap:round}
+  .line-neutral{stroke:var(--route);stroke-width:1.65}
+  .line-dashed{stroke:var(--teal);stroke-width:1.8;stroke-dasharray:6 4}
+  @media print{
+    @page{size:A3 landscape;margin:0}
+    .diagram-container{overflow-x:visible}
+    svg{min-width:0}
+  }
+</style>
+</head>
+<body><main><div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1360" role="img" aria-labelledby="autotest-workflow-v030-flow-title autotest-workflow-v030-flow-desc">
+<title id="autotest-workflow-v030-flow-title">autotest-workflow v0.3.0 执行流程与验收决策</title>
+<desc id="autotest-workflow-v030-flow-desc">执行视图展示两个独立动作、原始条款归属、交接合格和阻断、三种编辑前结果、补丁审查及证据层级。</desc>
+<defs>
+  <marker id="tip" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7Z" fill="#587277"/></marker>
+  <marker id="tip-accent" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7Z" fill="#245C5A"/></marker>
+</defs>
+<rect width="1920" height="1360" fill="#F8F9F5"/>
+<text x="56" y="71" class="masthead" text-anchor="start">autotest-workflow</text><text x="56" y="130" class="headline" text-anchor="start">执行流程与验收决策</text><text x="58" y="169" class="lead" text-anchor="start">两个独立入口 · 原文设计、受控补丁与分级证据</text><line x1="1432" y1="57" x2="1432" y2="163" class="rule"/><text x="1456" y="78" class="eyebrow" text-anchor="start">发布基线</text><text x="1456" y="112" class="release" text-anchor="start">v0.3.0  /  3afa121</text><text x="1456" y="152" class="small" text-anchor="start">设计可独立交付 · 实现可接收既有交接</text><line x1="56" y1="190" x2="1864" y2="190" class="rule"/>
+<rect x="56" y="212" width="740" height="860" rx="12" class="zone"/>
+<rect x="838" y="212" width="1026" height="860" rx="12" class="zone"/>
+<rect x="56" y="1092" width="1808" height="204" rx="10" class="tile"/>
+<g aria-label="执行和分支关系"><path id="design-intake" d="M316 342 V370" class="edge" marker-end="url(#tip)"/>
+<path id="atoms-to-solution" d="M316 458 V486" class="edge" marker-end="url(#tip)"/>
+<path id="solution-to-case-artifacts" d="M316 582 V610" class="edge" marker-end="url(#tip)"/>
+<path id="design-artifacts-to-review" d="M316 714 V740" class="edge" marker-end="url(#tip)"/>
+<path id="design-review-to-gate" d="M316 838 V860" class="edge" marker-end="url(#tip)"/>
+<path id="handoff-hold" d="M420 902 H572" class="edge" marker-end="url(#tip)"/>
+<path id="reviewed-design-handoff" d="M316 944 V978" class="edge-accent" marker-end="url(#tip-accent)"/>
+<path id="approved-pair-to-implement" d="M544 1006 H808 Q816 1006 816 998 V268 Q816 260 824 260 H1132 Q1140 260 1140 268 V274" class="edge-accent" marker-end="url(#tip-accent)"/>
+<path id="validate-saved-input" d="M1140 342 V364" class="edge" marker-end="url(#tip)"/>
+<path id="validated-scope-to-gate" d="M1140 456 V476" class="edge" marker-end="url(#tip)"/>
+<path id="scope-gate-to-stop" d="M1240 514 H1484" class="edge" marker-end="url(#tip)"/>
+<path id="scope-gate-to-plan" d="M1140 552 V584" class="edge" marker-end="url(#tip)"/>
+<path id="write-plan-before-edit" d="M1140 708 V736" class="edge" marker-end="url(#tip)"/>
+<path id="preflight-missing-prerequisite" d="M1044 784 H1000" class="edge" marker-end="url(#tip)"/>
+<path id="preflight-existing-implementation" d="M1236 784 H1484" class="edge" marker-end="url(#tip)"/>
+<path id="preflight-authorizes-patch" d="M1140 832 V868" class="edge-accent" marker-end="url(#tip-accent)"/>
+<path id="target-patch-to-output" d="M1140 980 V1002" class="edge" marker-end="url(#tip)"/>
+<path id="actual-diff-to-independent-review" d="M1404 924 H1484" class="edge" marker-end="url(#tip)"/>
+<path id="implementation-evidence" d="M1140 1048 V1092" class="edge" marker-end="url(#tip)"/></g>
+<g aria-label="判定分支标签"><rect x="448" y="871" width="86" height="25" rx="4" class="zoneMask"/><text x="491" y="889" class="edgeLabel" text-anchor="middle">有冲突</text>
+<rect x="334" y="947" width="62" height="25" rx="4" class="zoneMask"/><text x="365" y="965" class="edgeLabel" text-anchor="middle">通过</text>
+<rect x="573" y="974" width="188" height="25" rx="4" class="zoneMask"/><text x="667" y="992" class="edgeLabel accentText" text-anchor="middle">经审核的同一对文件</text>
+<rect x="1271.5" y="480" width="169" height="25" rx="4" class="zoneMask"/><text x="1356" y="498" class="edgeLabel" text-anchor="middle">交接或选择有问题</text>
+<rect x="1166" y="556" width="90" height="25" rx="4" class="zoneMask"/><text x="1211" y="574" class="edgeLabel" text-anchor="middle">范围明确</text>
+<rect x="999.5" y="749" width="43" height="25" rx="4" class="zoneMask"/><text x="1021" y="767" class="edgeLabel" text-anchor="middle">缺项</text>
+<rect x="1294" y="750" width="138" height="25" rx="4" class="zoneMask"/><text x="1363" y="768" class="edgeLabel" text-anchor="middle">已有实现满足</text>
+<rect x="1141" y="836" width="136" height="25" rx="4" class="zoneMask"/><text x="1209" y="854" class="edgeLabel accentText" text-anchor="middle">允许最小改动</text>
+<rect x="1417" y="890" width="58" height="25" rx="4" class="zoneMask"/><text x="1446" y="908" class="edgeLabel" text-anchor="middle">送审</text></g>
+<text x="80" y="250" class="mode" text-anchor="start">design</text>
+<text x="187" y="250" class="section" text-anchor="start">需求到可审交接</text>
+<text x="770" y="250" class="small" text-anchor="end">调用方 · Codex Agent · SE</text>
+<text x="860" y="250" class="mode" text-anchor="start">implement</text>
+<text x="1018" y="250" class="section" text-anchor="start">限定用例的落地</text>
+<text x="1836" y="250" class="small" text-anchor="end">调用方 · Codex Agent · 目标仓 · SE</text>
+<g data-block="需求入口" data-limits="88 274 456 68"><rect x="88" y="274" width="456" height="68" rx="9" class="capsule"/><text x="108" y="304" class="heading" text-anchor="start">调用方 · 需求原文与项目上下文</text><text x="108" y="328" class="small" text-anchor="start">提供已有的 IR／SR／AR 与来源位置</text></g>
+<g data-block="拆条款与来源" data-limits="88 370 456 88"><rect x="88" y="370" width="456" height="88" rx="8" class="tile"/><text x="108" y="401" class="heading" text-anchor="start">拆分原子条款并锁定来源</text><text x="108" y="429" class="body" text-anchor="start">保留场景、边界和原文判据。明确来源链</text><text x="108" y="449" class="small" text-anchor="start">环境、版本、证据与业务判据分开归属</text></g>
+<g data-block="策略方案" data-limits="88 486 456 96"><rect x="88" y="486" width="456" height="96" rx="8" class="tile"/><text x="108" y="518" class="heading" text-anchor="start">先定策略与实施方案</text><text x="108" y="547" class="techStrong" text-anchor="start">strategy.md · solution.md</text><text x="108" y="568" class="small" text-anchor="start">方案须先于详细用例、YAML 和 Zen 完成</text></g>
+<g data-block="创建产物" data-limits="88 610 456 104"><rect x="88" y="610" width="456" height="104" rx="8" class="tile"/><text x="108" y="643" class="heading" text-anchor="start">生成详细用例与交接文件</text><text x="108" y="670" class="techSm" text-anchor="start">coverage-and-case.md · test_cases.yaml</text><text x="108" y="697" class="small" text-anchor="start">从最终 YAML 渲染 test_cases.xmind，再回读</text></g>
+<g data-block="设计交接检查" data-limits="88 740 456 98"><rect x="88" y="740" width="456" height="98" rx="8" class="tile"/><text x="108" y="772" class="heading" text-anchor="start">交接校验 · 脚本与 SE</text><text x="108" y="801" class="body" text-anchor="start">YAML／Zen 字段对齐。有独立基线时校验关联</text><text x="108" y="824" class="small" text-anchor="start">SE 对照原文审核条件、单位、阈值和覆盖</text></g>
+<g data-block="原子条款归属" data-limits="572 370 196 196"><rect x="572" y="370" width="196" height="196" rx="8" class="explain"/><text x="590" y="402" class="medium" text-anchor="start">覆盖归属</text><text x="590" y="433" class="small" text-anchor="start">自动化用例</text><text x="590" y="458" class="small" text-anchor="start">人工检查</text><text x="590" y="483" class="small" text-anchor="start">执行计划</text><text x="590" y="508" class="small" text-anchor="start">待澄清</text><text x="590" y="533" class="small" text-anchor="start">排除并留依据</text></g>
+<g data-block="清理约定" data-limits="572 594 196 120"><rect x="572" y="594" width="196" height="120" rx="8" class="explain"/><text x="589" y="625" class="medium" text-anchor="start">清理字段</text><text x="589" y="652" class="small" text-anchor="start">原文明示才填清理</text><text x="589" y="676" class="small" text-anchor="start">缺省为 cleanup: []</text><text x="589" y="698" class="small" text-anchor="start">例行回收归方案</text></g>
+<g data-block="关联匹配" data-limits="572 740 196 98"><rect x="572" y="740" width="196" height="98" rx="8" class="explain"/><text x="589" y="770" class="medium" text-anchor="start">独立关联基线</text><text x="589" y="797" class="small" text-anchor="start">批次需求 ID 集合</text><text x="589" y="821" class="small" text-anchor="start">可选逐用例完整 ID</text></g>
+<g data-block="设计交接判定" data-limits="212 860 208 84"><polygon points="316,860 420,902 316,944 212,902" class="guard"/><text x="316" y="909" class="guardText" text-anchor="middle">交接通过？</text></g>
+<g data-block="设计保留失败" data-limits="572 866 196 78"><rect x="572" y="866" width="196" height="78" rx="8" class="stop"/><text x="589" y="897" class="techBig" text-anchor="start">HOLD</text><text x="589" y="924" class="small" text-anchor="start">留证并修正交接输入</text></g>
+<g data-block="已核准交接" data-limits="88 978 456 56"><rect x="88" y="978" width="456" height="56" rx="9" class="focal"/><text x="108" y="1012" class="heading" text-anchor="start">核准交接 · YAML 与 Zen 原样传递</text></g>
+<g data-block="实现入口" data-limits="876 274 528 68"><rect x="876" y="274" width="528" height="68" rx="9" class="capsule"/><text x="896" y="304" class="heading" text-anchor="start">调用方 · 已核准的 YAML／Zen</text><text x="896" y="328" class="small" text-anchor="start">另给目标仓、pytest 和输出位置。支持直接提交既有交接</text></g>
+<g data-block="实现环境边界" data-limits="1484 274 348 164"><rect x="1484" y="274" width="348" height="164" rx="8" class="explain"/><text x="1503" y="307" class="heading" text-anchor="start">实现环境边界</text><text x="1503" y="338" class="body" text-anchor="start">锁定插件提交及实际安装来源</text><text x="1503" y="366" class="small" text-anchor="start">pytest 使用目标仓已有环境</text><text x="1503" y="391" class="small" text-anchor="start">改动与日志按本轮范围隔离</text><text x="1503" y="416" class="small" text-anchor="start">板端执行另行授权</text></g><g data-block="实现初次校验与选用例" data-limits="876 364 528 92"><rect x="876" y="364" width="528" height="92" rx="8" class="tile"/><text x="896" y="396" class="heading" text-anchor="start">对齐完整交接，再解析选中范围</text><text x="896" y="424" class="body" text-anchor="start">有独立基线时复查关联。单个用例可默认选中</text><text x="896" y="445" class="small" text-anchor="start">多用例时须显式指定 case ID，选中的 ID 各匹配一次</text></g>
+<g data-block="输入范围判定" data-limits="1040 476 200 76"><polygon points="1140,476 1240,514 1140,552 1040,514" class="guard"/><text x="1140" y="510" class="guardText" text-anchor="middle">交接和选择</text><text x="1140" y="532" class="guardText" text-anchor="middle">有效？</text></g>
+<g data-block="选择阻断" data-limits="1484 478 348 80"><rect x="1484" y="478" width="348" height="80" rx="8" class="stop"/><text x="1503" y="509" class="techStrong" text-anchor="start">BLOCKED · 选择与交接</text><text x="1503" y="535" class="small" text-anchor="start">写明冲突、未知或漏选 ID。目标 diff 为空</text></g>
+<g data-block="编辑前计划" data-limits="876 584 528 124"><rect x="876" y="584" width="528" height="124" rx="8" class="tile"/><text x="896" y="618" class="heading" text-anchor="start">先写 implementation-plan.md</text><text x="896" y="646" class="body" text-anchor="start">核对 HEAD、工作树状态及唯一 pytest 节点</text><text x="896" y="671" class="techSm" text-anchor="start">EXISTING_CODE · CODE_GAP · PLAN_REPORT</text><text x="896" y="694" class="small" text-anchor="start">对照仓内配置、fixture、helper 和共享节点影响</text></g>
+<g data-block="编辑前结果判定" data-limits="1044 736 192 96"><polygon points="1140,736 1236,784 1140,832 1044,784" class="guard"/><text x="1140" y="782" class="guardText" text-anchor="middle">编辑前</text><text x="1140" y="804" class="guardText" text-anchor="middle">预检结果</text></g>
+<g data-block="实施条件阻断" data-limits="856 734 144 100"><rect x="856" y="734" width="144" height="100" rx="8" class="stop"/><text x="869" y="764" class="techStrong" text-anchor="start">BLOCKED</text><text x="869" y="787" class="tiny" text-anchor="start">节点／素材缺失</text><text x="869" y="807" class="tiny" text-anchor="start">判据或映射不明</text><text x="869" y="825" class="tiny" text-anchor="start">目标 diff 为空</text></g>
+<g data-block="已有实现满足" data-limits="1484 736 348 96"><rect x="1484" y="736" width="348" height="96" rx="8" class="explain"/><text x="1503" y="770" class="techStrong" text-anchor="start">ALREADY_SATISFIED</text><text x="1503" y="798" class="body" text-anchor="start">计划或现有代码已承接判据</text><text x="1503" y="819" class="small" text-anchor="start">保留承接证据，目标 diff 为空</text></g>
+<g data-block="进入编辑" data-limits="876 868 528 112"><rect x="876" y="868" width="528" height="112" rx="8" class="focal"/><text x="896" y="903" class="heading" text-anchor="start">READY_TO_EDIT · 限定补丁</text><text x="896" y="933" class="body" text-anchor="start">只补有证据的 CODE_GAP，并复用仓内实现</text><text x="896" y="960" class="small" text-anchor="start">局部缺口落在选中方法体，复核实际 diff</text></g>
+<g data-block="实现输出文件" data-limits="876 1002 528 46"><rect x="876" y="1002" width="528" height="46" rx="8" class="tile"/><text x="896" y="1022" class="techSm" text-anchor="start">implementation-plan.md · implementation-report.json</text><text x="896" y="1041" class="small" text-anchor="start">&lt;case-id&gt;.patch · 收集日志 · JUnit</text></g>
+<g data-block="SE独立验收" data-limits="1484 866 348 182"><rect x="1484" y="866" width="348" height="182" rx="8" class="explain"/><text x="1503" y="901" class="heading" text-anchor="start">SE 独立验收</text><text x="1503" y="931" class="body" text-anchor="start">确认实际加载来源和输入文件哈希</text><text x="1503" y="958" class="small" text-anchor="start">预检时序、实际 diff 与补丁一致</text><text x="1503" y="985" class="small" text-anchor="start">核对谓词或断言、真实命令与缓存</text><text x="1503" y="1014" class="small" text-anchor="start">有越界或证据缺口时记录 HOLD</text></g>
+<text x="80" y="1132" class="section" text-anchor="start">证据出口与最终判定</text>
+<text x="1840" y="1132" class="small" text-anchor="end">各证据层单独留档 · FAIL、HOLD、NOT_RUN 均保留现场</text>
+<line x1="80" y1="1151" x2="1840" y2="1151" class="rule"/>
+<line x1="417" y1="1172" x2="417" y2="1245" class="rule"/>
+<line x1="775" y1="1172" x2="775" y2="1245" class="rule"/>
+<line x1="1133" y1="1172" x2="1133" y2="1245" class="rule"/>
+<line x1="1491" y1="1172" x2="1491" y2="1245" class="rule"/>
+<g data-block="L0 证据" data-limits="80 1164 317 87"><text x="80" y="1190" class="heading" text-anchor="start">L0 · 原文及交接</text><text x="80" y="1220" class="small" text-anchor="start">对齐、独立关联和业务范围</text><text x="80" y="1243" class="tiny" text-anchor="start">核对判据在交接中完整保留</text></g>
+<g data-block="L1 证据" data-limits="438 1164 317 87"><text x="438" y="1190" class="heading" text-anchor="start">L1 · 语法或导入</text><text x="438" y="1220" class="small" text-anchor="start">H.264 内存编译退出 0</text><text x="438" y="1243" class="tiny" text-anchor="start">记录准确命令与结果</text></g>
+<g data-block="L2 收集证据" data-limits="796 1164 317 87"><text x="796" y="1190" class="heading" text-anchor="start">L2 · pytest 收集</text><text x="796" y="1220" class="small" text-anchor="start">H.264 收集 1 个节点</text><text x="796" y="1243" class="techSm" text-anchor="start">collect-only · JUnit tests=0</text></g>
+<g data-block="主机实际执行" data-limits="1154 1164 317 87"><text x="1154" y="1190" class="heading" text-anchor="start">主机实际执行</text><text x="1154" y="1220" class="small" text-anchor="start">unified-ci 的一个纯主机节点</text><text x="1154" y="1243" class="techStrong" text-anchor="start">1 passed · JUnit tests=1</text></g>
+<g data-block="板端未执行" data-limits="1512 1164 328 87"><text x="1512" y="1190" class="heading" text-anchor="start">L3 · 板端业务</text><text x="1512" y="1220" class="small" text-anchor="start">串口、NFS、解码和输出</text><text x="1512" y="1243" class="techStrong" text-anchor="start">NOT_RUN</text></g>
+<line x1="80" y1="1258" x2="1840" y2="1258" class="rule"/>
+<text x="80" y="1284" class="small" text-anchor="start">PASS · 声明通过的用例与证据层</text><text x="598" y="1284" class="small" text-anchor="start">HOLD · 写明首个阻断，保留原始产物与日志</text><text x="1244" y="1284" class="small" text-anchor="start">NOT_RUN · 标明未执行层级</text>
+<rect x="56" y="1314" width="48" height="24" rx="5" class="tile"/>
+<text x="116" y="1333" class="small" text-anchor="start">行动／产物</text>
+<polygon points="274,1312 296,1326 274,1340 252,1326" class="guard"/>
+<text x="311" y="1333" class="small" text-anchor="start">判定</text>
+<line x1="421" y1="1326" x2="473" y2="1326" class="line-neutral"/>
+<text x="486" y="1333" class="small" text-anchor="start">执行或交接</text>
+<text x="1864" y="1333" class="tiny" text-anchor="end">2026-12-04  /  发布流程快照</text>
+</svg>
+</div></main></body></html>

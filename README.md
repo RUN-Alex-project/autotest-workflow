@@ -10,6 +10,14 @@
 
 [高清 PNG（5760 × 4080）](docs/architecture/diagram-design-20261120/workflow-architecture.png) · [SVG 矢量图](docs/architecture/diagram-design-20261120/workflow-architecture.svg) · [离线 HTML 源文件](docs/architecture/diagram-design-20261120/workflow-architecture.html)
 
+## 工作流程
+
+![Codex 自动化测试工作流执行流程与验收决策](docs/architecture/diagram-design-20261120/workflow-flow.png)
+
+流程图分别展开 `design` 的需求拆解、方案与用例生成、YAML/Zen 交接门禁，以及 `implement` 的交接检查、编辑前预检、最小补丁和独立验收。底部列出 L0-L3 证据层级及 `PASS`、`HOLD`、`NOT_RUN` 的判定边界。
+
+[高清 PNG（5760 × 4080）](docs/architecture/diagram-design-20261120/workflow-flow.png) · [SVG 矢量图](docs/architecture/diagram-design-20261120/workflow-flow.svg) · [离线 HTML 源文件](docs/architecture/diagram-design-20261120/workflow-flow.html)
+
 ## 当前交付
 
 - 23 个版本化契约 schema、YAML/JSON 校验和 `solution_interface 1.0 -> 1.1` 归一化。
