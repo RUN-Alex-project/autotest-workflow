@@ -6,9 +6,9 @@
 
 ![Codex 自动化测试工作流总体架构](docs/architecture/diagram-design-20261120/workflow-architecture.png)
 
-三个大模块分别对应测试方案设计、自动化用例实现、验证与运行记录；顶部为 Agent 编排入口，恢复回路沿左侧返回入口。五个 Skill、主要契约和六类框架适配关系见图。
+当前发布形态为一个 Codex 插件、一个统一 Skill，以及 `design` / `implement` 两个独立动作。图中展示固定版本发布与安装、插件内部的 references 和 scripts、YAML/Zen 用例交接、目标 pytest 仓及分级验证证据。板端、真实 CI 和 L3 仍标记为 `NOT_RUN`。
 
-[高清 PNG（4752 × 3360）](docs/architecture/diagram-design-20261120/workflow-architecture.png) · [可编辑 SVG 矢量图](docs/architecture/diagram-design-20261120/workflow-architecture.svg) · [离线 HTML 源文件](docs/architecture/diagram-design-20261120/workflow-architecture.html)
+[高清 PNG（5760 × 4080）](docs/architecture/diagram-design-20261120/workflow-architecture.png) · [SVG 矢量图](docs/architecture/diagram-design-20261120/workflow-architecture.svg) · [离线 HTML 源文件](docs/architecture/diagram-design-20261120/workflow-architecture.html)
 
 ## 当前交付
 

@@ -1,231 +1,130 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 1120" role="img" aria-labelledby="workflow-architecture-title workflow-architecture-desc" id="workflow-architecture-root">
-  <title id="workflow-architecture-title">Codex 自动化测试工作流架构</title>
-  <desc id="workflow-architecture-desc">主 Agent 编排需求到测试方案与标准用例，经冻结设计交接给仓库探查、路由和多框架实现，再进行分级验证、证据验收与基于状态哈希的断点恢复。</desc>
-  <defs>
-      <style>#workflow-architecture-root { --paper: #fcfcfa; --paper-2: #f4f6f9; --ink: #14233b;
-      --muted: #52617a; --soft: #57657c; --rule: #b9c3d2;
-      --accent: #1c49c4; --accent-tint: #edf2ff; --white: #ffffff;
-      --sans: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-      --mono: 'Consolas', 'Microsoft YaHei', monospace;
-      --serif: 'Georgia', 'STZhongsong', 'SimSun', serif; }
-      #workflow-architecture-root { color: var(--ink); font-family: var(--sans); }
-      #workflow-architecture-root .diagram-container { width: 100%; overflow-x: auto; }
-      #workflow-architecture-root text { font-family: var(--sans); fill: var(--ink); }
-      #workflow-architecture-root .page-title { font-family: var(--serif); font-size: 32px; font-weight: 600; }
-      #workflow-architecture-root .group-title { font-size: 14px; font-weight: 600; }
-      #workflow-architecture-root .name { font-size: 12px; font-weight: 600; }
-      #workflow-architecture-root .body { font-size: 12px; font-weight: 400; }
-      #workflow-architecture-root .tech { font-family: var(--mono); font-size: 9px; fill: var(--muted); }
-      #workflow-architecture-root .meta { font-size: 12px; fill: var(--soft); }
-      #workflow-architecture-root .tiny { font-family: var(--mono); font-size: 8px; fill: var(--soft); letter-spacing: 1px; }
-      #workflow-architecture-root .zone { fill: var(--paper-2); stroke: var(--rule); stroke-width: 1; }
-      #workflow-architecture-root .node { fill: var(--white); stroke: var(--muted); stroke-width: 1; }
-      #workflow-architecture-root .focal { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 1.6; }
-      #workflow-architecture-root .projection { fill: var(--paper-2); stroke: var(--rule); stroke-width: 1; }
-      #workflow-architecture-root .flow { fill: none; stroke: var(--muted); stroke-width: 1.4; marker-end: url(#workflow-architecture-arrow); }
-      #workflow-architecture-root .feedback { fill: none; stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 5 4; marker-end: url(#workflow-architecture-arrow); }
-      #workflow-architecture-root .rule { stroke: var(--rule); stroke-width: 0.8; }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1360" role="img" aria-labelledby="autotest-workflow-v030-architecture-title autotest-workflow-v030-architecture-desc" id="autotest-workflow-v030-architecture-root">
+<title id="autotest-workflow-v030-architecture-title">autotest-workflow v0.3.0 部署与组件架构</title>
+<desc id="autotest-workflow-v030-architecture-desc">部署与组件视图，展示版本化发布、Codex 宿主、插件包内部、用户项目、目标仓依赖以及已验证的交付边界。</desc>
+<defs>
+      <style>#autotest-workflow-v030-architecture-root { --paper:#F8F9F5;--ink:#172D34;--dim:#435B60;--frame:#BFCFD0;
+    --zone:#EDF3F1;--white:#FFFFFF;--teal:#245C5A;--tealLight:#E1EEEA;
+    --tealDeep:#173E3D;--route:#587277;
+    --sans:'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+    --mono:'Cascadia Mono','Consolas','SFMono-Regular',monospace;
+    --serif:'Georgia','Noto Serif SC','Songti SC','STZhongsong','SimSun',serif; }
+      #autotest-workflow-v030-architecture-root { color: var(--ink); }
+      #autotest-workflow-v030-architecture-root .diagram-container { width:100%;overflow-x:auto }
+      #autotest-workflow-v030-architecture-root text { font:17px var(--sans);fill:var(--ink) }
+      #autotest-workflow-v030-architecture-root .masthead { font:700 19px var(--mono);fill:var(--teal) }
+      #autotest-workflow-v030-architecture-root .headline { font:700 52px var(--serif);letter-spacing:-.5px }
+      #autotest-workflow-v030-architecture-root .lead { font-size:21px;fill:var(--dim) }
+      #autotest-workflow-v030-architecture-root .release { font:700 28px var(--mono);fill:var(--tealDeep) }
+      #autotest-workflow-v030-architecture-root .section { font-size:25px;font-weight:740 }
+      #autotest-workflow-v030-architecture-root .mode { font:700 25px var(--mono);fill:var(--teal) }
+      #autotest-workflow-v030-architecture-root .heading { font-size:22px;font-weight:700 }
+      #autotest-workflow-v030-architecture-root .headingBold { font-size:25px;font-weight:750 }
+      #autotest-workflow-v030-architecture-root .medium { font-size:19px;font-weight:680 }
+      #autotest-workflow-v030-architecture-root .body { font-size:17px }
+      #autotest-workflow-v030-architecture-root .small { font-size:16px;fill:var(--dim) }
+      #autotest-workflow-v030-architecture-root .tiny { font-size:15px;fill:var(--dim) }
+      #autotest-workflow-v030-architecture-root .tech { font:16px var(--mono) }
+      #autotest-workflow-v030-architecture-root .techSm { font:14px var(--mono) }
+      #autotest-workflow-v030-architecture-root .techStrong { font:700 16px var(--mono);fill:var(--tealDeep) }
+      #autotest-workflow-v030-architecture-root .techBig { font:700 22px var(--mono) }
+      #autotest-workflow-v030-architecture-root .edgeLabel { font-size:15px;font-weight:600;fill:var(--dim) }
+      #autotest-workflow-v030-architecture-root .guardText { font-size:18px;font-weight:700 }
+      #autotest-workflow-v030-architecture-root .onDark { fill:#fff }
+      #autotest-workflow-v030-architecture-root .onDarkDim { font-size:18px;fill:#DCEDE8 }
+      #autotest-workflow-v030-architecture-root .onDarkHead { font-size:26px;font-weight:750;fill:#fff }
+      #autotest-workflow-v030-architecture-root .onDarkCode { font:700 18px var(--mono);fill:#fff }
+      #autotest-workflow-v030-architecture-root .accentText { fill:var(--teal) }
+      #autotest-workflow-v030-architecture-root .mutedText { fill:var(--dim) }
+      #autotest-workflow-v030-architecture-root .zone { fill:var(--zone);stroke:var(--frame);stroke-width:1.1 }
+      #autotest-workflow-v030-architecture-root .tile { fill:var(--white);stroke:var(--frame);stroke-width:1.1 }
+      #autotest-workflow-v030-architecture-root .focal { fill:var(--tealLight);stroke:var(--teal);stroke-width:1.6 }
+      #autotest-workflow-v030-architecture-root .capsule { fill:var(--white);stroke:var(--teal);stroke-width:1.2 }
+      #autotest-workflow-v030-architecture-root .subzone { fill:#F9FCFA;stroke:#97ADA9;stroke-width:1.35 }
+      #autotest-workflow-v030-architecture-root .qualified { fill:#E7F0EC;stroke:var(--teal);stroke-width:1.35 }
+      #autotest-workflow-v030-architecture-root .dark { fill:var(--tealDeep);stroke:var(--tealDeep);stroke-width:1.25 }
+      #autotest-workflow-v030-architecture-root .guard { fill:#F8FCFA;stroke:var(--teal);stroke-width:1.6 }
+      #autotest-workflow-v030-architecture-root .explain { fill:#F6F8F5;stroke:#BFCFCA;stroke-width:1.1 }
+      #autotest-workflow-v030-architecture-root .stop { fill:#ECEFEB;stroke:#7C9290;stroke-width:1.25;stroke-dasharray:5 4 }
+      #autotest-workflow-v030-architecture-root .mask { fill:var(--paper) }
+      #autotest-workflow-v030-architecture-root .zoneMask { fill:var(--zone) }
+      #autotest-workflow-v030-architecture-root .panelMask { fill:#F9FCFA }
+      #autotest-workflow-v030-architecture-root .rule { stroke:var(--frame);stroke-width:1 }
+      #autotest-workflow-v030-architecture-root .darkRule { stroke:#608781;stroke-width:1 }
+      #autotest-workflow-v030-architecture-root .edge { fill:none;stroke:var(--route);stroke-width:1.65;stroke-linecap:round }
+      #autotest-workflow-v030-architecture-root .edge-accent { fill:none;stroke:var(--teal);stroke-width:2.35;stroke-linecap:round }
+      #autotest-workflow-v030-architecture-root .edge-accent-dashed { fill:none;stroke:var(--teal);stroke-width:1.85;stroke-dasharray:6 4;stroke-linecap:round }
+      #autotest-workflow-v030-architecture-root .line-neutral { stroke:var(--route);stroke-width:1.65 }
+      #autotest-workflow-v030-architecture-root .line-dashed { stroke:var(--teal);stroke-width:1.8;stroke-dasharray:6 4 }
       @media print {
-#workflow-architecture-root .diagram-container { overflow-x: visible; }
+#autotest-workflow-v030-architecture-root .diagram-container { overflow-x:visible }
 }</style>
-    <marker id="workflow-architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#52617a"/></marker>
-  </defs>
-
-  <!-- Background and the three architectural domains. -->
-  <rect x="0" y="0" width="1584" height="1120" fill="#fcfcfa"/>
-  <text x="48" y="64" class="page-title">Codex 自动化测试工作流架构</text>
-  <text x="48" y="96" class="meta">从需求与用例出发，形成可复用、可验证、可追溯的自动化交付</text>
-  <text x="1536" y="48" class="tiny" text-anchor="end">AUTOTEST / AGENT WORKFLOW</text>
-  <text x="1536" y="76" class="meta" text-anchor="end">目标架构 · 非当前实测状态</text>
-  <rect x="48" y="124" width="1488" height="76" rx="8" fill="#ffffff" stroke="#14233b" stroke-width="1.2"/>
-  <rect x="48" y="244" width="1488" height="248" rx="8" class="zone"/>
-  <rect x="48" y="544" width="1488" height="248" rx="8" class="zone"/>
-  <rect x="48" y="844" width="1488" height="176" rx="8" class="zone"/>
-
-  <!-- Connectors precede all endpoints. Rows read left to right. -->
-  <path class="flow" d="M 240 162 H 272"/>
-  <path class="flow" d="M 472 184 V 244"/>
-  <path class="flow" d="M 292 352 H 324"/>
-  <path class="flow" d="M 544 352 H 576"/>
-  <path class="flow" d="M 836 352 H 868"/>
-  <path class="flow" d="M 1128 352 H 1160"/>
-  <path class="flow" d="M 706 396 V 420"/>
-  <path class="flow" d="M 998 396 V 420"/>
-  <path class="flow" d="M 1336 460 V 508 Q 1336 516 1328 516 H 72 Q 64 516 64 524 V 648 Q 64 656 72 656"/>
-  <path class="flow" d="M 292 684 H 324"/>
-  <path class="flow" d="M 560 684 H 592"/>
-  <path class="flow" d="M 1156 684 H 1188"/>
-  <path class="flow" d="M 1352 760 V 808 Q 1352 816 1344 816 H 808 Q 800 816 800 824 V 896"/>
-  <path class="flow" d="M 1084 944 H 1116"/>
-  <path class="feedback" d="M 484 976 H 452"/>
-  <path class="feedback" d="M 72 944 H 64 Q 56 944 56 936 V 236 Q 56 228 64 228 H 464 a 8 8 0 0 1 16 0 H 632 Q 640 228 640 220 V 184"/>
-
-  <!-- Labels have their own opaque masks, clear of the associated stroke. -->
-  <rect x="848" y="492" width="76" height="16" fill="#fcfcfa"/>
-  <text x="886" y="504" class="meta" text-anchor="middle">冻结输入</text>
-  <rect x="1032" y="792" width="76" height="16" fill="#fcfcfa"/>
-  <text x="1070" y="804" class="meta" text-anchor="middle">验证输入</text>
-  <rect x="172" y="204" width="184" height="16" fill="#fcfcfa"/>
-  <text x="264" y="216" class="meta" text-anchor="middle">resume：从检查点恢复</text>
-
-  <!-- Orchestration: the user and main Agent keep ownership of the workflow. -->
-  <g data-node-id="actor">
-    <rect x="72" y="140" width="168" height="44" rx="6" fill="#f4f6f9" stroke="#52617a"/>
-    <text x="156" y="166" class="name" text-anchor="middle">用户 / 主 Agent</text>
-  </g>
-  <g data-node-id="workflow">
-    <rect x="272" y="140" width="400" height="44" rx="6" class="node"/>
-    <text x="292" y="158" class="name">autotest-workflow</text>
-    <text x="292" y="174" class="tech">design / implement / resume</text>
-    <text x="648" y="166" class="body" text-anchor="end">统一入口与阶段编排</text>
-  </g>
-  <text x="744" y="153" class="name">design</text>
-  <text x="744" y="177" class="meta">新需求 → 设计</text>
-  <text x="992" y="153" class="name">implement</text>
-  <text x="992" y="177" class="meta">已评审设计 → 代码</text>
-  <text x="1264" y="153" class="name">resume</text>
-  <text x="1264" y="177" class="meta">状态与哈希 → 恢复计划</text>
-  <line x1="704" y1="140" x2="704" y2="184" class="rule"/>
-  <line x1="944" y1="140" x2="944" y2="184" class="rule"/>
-  <line x1="1216" y1="140" x2="1216" y2="184" class="rule"/>
-
-  <!-- 01 / Design domain. -->
-  <text x="72" y="276" class="group-title">01 / 测试方案设计</text>
-  <text x="320" y="276" class="meta">输入：需求、产品文档、接口说明与环境约束；支持既有用例和脑图的语义归一</text>
-  <g data-node-id="strategy">
-    <rect x="72" y="308" width="220" height="88" rx="6" class="node"/>
-    <text x="88" y="332" class="name">自动化测试策略</text>
-    <text x="88" y="350" class="tech">autotest-strategy</text>
-    <text x="88" y="372" class="body">9 章策略与质量目标</text>
-    <text x="88" y="388" class="tech">strategy_interface 1.1</text>
-  </g>
-  <g data-node-id="solution">
-    <rect x="324" y="308" width="220" height="88" rx="6" class="node"/>
-    <text x="340" y="332" class="name">自动化测试方案</text>
-    <text x="340" y="350" class="tech">autotest-solution</text>
-    <text x="340" y="372" class="body">14 章实施方案与接口设计</text>
-    <text x="340" y="388" class="tech">solution_interface 1.1</text>
-  </g>
-  <g data-node-id="case-design">
-    <rect x="576" y="308" width="260" height="88" rx="6" class="node"/>
-    <text x="592" y="332" class="name">手工用例设计</text>
-    <text x="592" y="350" class="tech">autotest-case-design</text>
-    <text x="592" y="372" class="body">用例、覆盖矩阵与需求追踪</text>
-    <text x="592" y="388" class="body">前置条件、步骤与预期结果</text>
-  </g>
-  <g data-node-id="canonical-cases">
-    <rect x="868" y="308" width="260" height="88" rx="6" class="focal"/>
-    <text x="884" y="332" class="name">标准用例源</text>
-    <text x="884" y="350" class="tech">test_cases.yaml</text>
-    <text x="884" y="372" class="body">用例唯一可编辑事实源</text>
-    <text x="884" y="388" class="body">脑图变更回写后再冻结</text>
-  </g>
-  <g data-node-id="design-handoff">
-    <rect x="1160" y="308" width="352" height="152" rx="6" class="focal"/>
-    <text x="1184" y="332" class="name">设计快照与 SE 评审</text>
-    <text x="1184" y="352" class="tech">design_interface 1.0</text>
-    <text x="1184" y="376" class="body">冻结用例，绑定源文件与语义 SHA-256</text>
-    <line x1="1184" y1="392" x2="1488" y2="392" class="rule"/>
-    <text x="1184" y="416" class="name">评审通过 → 进入自动化实现</text>
-    <text x="1184" y="440" class="body">快照只作交接，变更回到标准用例源</text>
-  </g>
-  <g data-node-id="design-documents">
-    <rect x="72" y="420" width="764" height="40" rx="6" class="projection"/>
-    <text x="88" y="444" class="body">设计交付：策略文档 / 测试方案 / 手工用例 / 需求覆盖矩阵</text>
-  </g>
-  <g data-node-id="mindmap-projections">
-    <rect x="868" y="420" width="260" height="40" rx="6" class="projection"/>
-    <text x="884" y="444" class="body">XMind Zen / Legacy · 离线 HTML</text>
-  </g>
-
-  <!-- 02 / Implementation domain. Adapter rows are one capability catalog. -->
-  <text x="72" y="576" class="group-title">02 / 自动化用例实现</text>
-  <text x="1512" y="576" class="meta" text-anchor="end">冻结设计 + 真实仓库证据 → 路由 → 代码与运行定义</text>
-  <g data-node-id="repository-probe">
-    <rect x="72" y="608" width="220" height="152" rx="6" class="node"/>
-    <text x="88" y="632" class="name">真实仓库探查</text>
-    <text x="88" y="652" class="tech">repository probe</text>
-    <text x="88" y="676" class="body">HEAD、样例、构建与 Runner</text>
-    <text x="88" y="696" class="body">运行时、设备与能力证据</text>
-    <text x="88" y="724" class="tech">ready / skeleton</text>
-    <text x="88" y="744" class="tech">unsupported / unknown</text>
-  </g>
-  <g data-node-id="route-decision">
-    <rect x="324" y="608" width="236" height="152" rx="6" class="node"/>
-    <text x="340" y="632" class="name">路由决策与 SE 评审</text>
-    <text x="340" y="652" class="tech">route_decision 1.0</text>
-    <text x="340" y="676" class="body">测试面 × 执行目标</text>
-    <text x="340" y="696" class="body">运行时 × 框架 × Runner</text>
-    <line x1="340" y1="712" x2="544" y2="712" class="rule"/>
-    <text x="340" y="736" class="body">明确依赖、能力与授权边界</text>
-  </g>
-  <g data-node-id="adapters">
-    <rect x="592" y="608" width="564" height="152" rx="6" class="node"/>
-    <text x="608" y="632" class="name">多框架适配器</text>
-    <line x1="608" y1="644" x2="1140" y2="644" class="rule"/>
-    <line x1="872" y1="652" x2="872" y2="744" class="rule"/>
-    <text x="608" y="660" class="body">pytest · 串口 / SSH / 系统行为</text>
-    <text x="608" y="676" class="tech">Serial / SSH / System</text>
-    <text x="888" y="660" class="body">GTest · Host 白盒 / 设备接口</text>
-    <text x="888" y="676" class="tech">Host GTest / Device API</text>
-    <text x="608" y="692" class="body">通用 UITest</text>
-    <text x="608" y="708" class="tech">Appium / Image backend</text>
-    <text x="888" y="692" class="body">鸿蒙 UITest</text>
-    <text x="888" y="708" class="tech">Hypium / UiDriver / hdc</text>
-    <text x="608" y="724" class="body">JS 北向接口</text>
-    <text x="608" y="740" class="tech">Node / JSI-NAPI / jsunit_lite</text>
-    <text x="888" y="724" class="body">Native 北向接口</text>
-    <text x="888" y="740" class="tech">Host GTest / CppTestLite / xDevice</text>
-  </g>
-  <g data-node-id="implementation">
-    <rect x="1188" y="608" width="324" height="152" rx="6" class="node"/>
-    <text x="1204" y="632" class="name">自动化代码与运行定义</text>
-    <text x="1204" y="652" class="tech">autotest-case</text>
-    <text x="1204" y="676" class="body">代码 / 配置 / 构建与运行命令</text>
-    <text x="1204" y="696" class="body">绑定用例 ID、路由与仓库版本</text>
-    <line x1="1204" y1="712" x2="1496" y2="712" class="rule"/>
-    <text x="1204" y="736" class="tech">implementation_interface 1.0</text>
-  </g>
-  <text x="88" y="780" class="meta">实现和测试独立评审</text>
-  <text x="608" y="780" class="body">JS / Native 一致性：共享向量，分别验证两侧入口后再比较；任一侧未执行则不可判通过</text>
-
-  <!-- 03 / Evidence, acceptance and the run ledger. -->
-  <text x="72" y="876" class="group-title">03 / 验证、验收与运行记录</text>
-  <text x="1512" y="876" class="meta" text-anchor="end">分开记录 Host 与设备结果，保留失败、阻塞与未执行状态</text>
-  <g data-node-id="workflow-state">
-    <rect x="72" y="896" width="380" height="96" rx="6" fill="#f4f6f9" stroke="#52617a" stroke-dasharray="5 4"/>
-    <text x="88" y="916" class="name">全阶段状态与断点恢复</text>
-    <text x="88" y="934" class="tech">workflow_run 1.0 / resume_plan 1.0</text>
-    <text x="88" y="956" class="body">记录版本、哈希、评审结论与失败分类</text>
-    <text x="88" y="980" class="body">重算失效阶段，保留旧证据；恢复不等于执行</text>
-  </g>
-  <g data-node-id="verification">
-    <rect x="484" y="896" width="600" height="96" rx="6" class="node"/>
-    <text x="500" y="916" class="name">L0–L3 分级验证</text>
-    <text x="1068" y="916" class="tech" text-anchor="end">verification_report 1.0</text>
-    <text x="500" y="944" class="body">L0 契约 / 静态</text>
-    <text x="644" y="944" class="body">L1 语法 / 编译</text>
-    <text x="788" y="944" class="body">L2 收集 / Host</text>
-    <text x="932" y="944" class="body">L3 设备实测</text>
-    <line x1="632" y1="932" x2="632" y2="952" class="rule"/>
-    <line x1="776" y1="932" x2="776" y2="952" class="rule"/>
-    <line x1="920" y1="932" x2="920" y2="952" class="rule"/>
-    <text x="500" y="980" class="body">日志、截图与结果证据归档；L3 和外部动作按有效授权执行</text>
-  </g>
-  <g data-node-id="quality-gate">
-    <rect x="1116" y="896" width="396" height="96" rx="6" fill="#14233b" stroke="#14233b"/>
-    <text x="1132" y="916" class="name" style="fill:#ffffff">质量门禁 / SE 验收</text>
-    <text x="1132" y="940" class="body" style="fill:#ffffff">覆盖矩阵、人工项与排除项、证据哈希审查</text>
-    <text x="1132" y="960" class="body" style="fill:#ffffff">未执行不得判通过；草稿不得通过正式门禁</text>
-    <text x="1132" y="980" class="body" style="fill:#ffffff">用户最终验收；发布与设备操作按授权执行</text>
-  </g>
-
-  <!-- The legend is a separate bottom strip, outside the architectural domains. -->
-  <line x1="48" y1="1052" x2="1536" y2="1052" class="rule"/>
-  <line x1="72" y1="1080" x2="112" y2="1080" stroke="#52617a" stroke-width="1.4"/>
-  <text x="124" y="1084" class="meta">实线：设计 / 代码 / 证据交接</text>
-  <line x1="424" y1="1080" x2="464" y2="1080" stroke="#52617a" stroke-width="1.1" stroke-dasharray="5 4"/>
-  <text x="476" y="1084" class="meta">虚线：状态记录与恢复反馈</text>
-  <text x="1536" y="1084" class="tiny" text-anchor="end">DIAGRAM DESIGN · ARCHITECTURE · 2026-11-20</text>
+  <marker id="autotest-workflow-v030-architecture-tip" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7Z" fill="#587277"/></marker>
+  <marker id="autotest-workflow-v030-architecture-tip-accent" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7Z" fill="#245C5A"/></marker>
+</defs>
+<rect width="1920" height="1360" fill="#F8F9F5"/>
+<text x="56" y="71" class="masthead" text-anchor="start">autotest-workflow</text><text x="56" y="130" class="headline" text-anchor="start">部署与组件架构</text><text x="58" y="169" class="lead" text-anchor="start">安装来源、宿主职责与持久化契约 · Codex 插件工程视图</text><line x1="1432" y1="57" x2="1432" y2="163" class="rule"/><text x="1456" y="78" class="eyebrow" text-anchor="start">发布基线</text><text x="1456" y="112" class="release" text-anchor="start">v0.3.0  /  3afa121</text><text x="1456" y="152" class="small" text-anchor="start">版本标签已推送 · 旧版回退 v0.2.0</text><line x1="56" y1="190" x2="1864" y2="190" class="rule"/>
+<rect x="56" y="212" width="360" height="856" rx="10" class="zone"/>
+<rect x="512" y="212" width="808" height="856" rx="10" class="zone"/>
+<rect x="1432" y="212" width="432" height="856" rx="10" class="zone"/>
+<rect x="536" y="472" width="760" height="444" rx="9" class="subzone"/>
+<rect x="56" y="1092" width="1808" height="204" rx="10" class="tile"/>
+<g aria-label="组件关系"><path id="caller-invokes-agent" d="M396 330 H536" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/>
+<path id="refs-determine-package" d="M236 600 V650" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/>
+<path id="codex-native-install" d="M396 750 H536" class="edge-accent-dashed" marker-end="url(#autotest-workflow-v030-architecture-tip-accent)"/>
+<path id="agent-loads-package" d="M916 406 V472" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/>
+<path id="agent-accesses-files" d="M1296 330 H1432" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/>
+<path id="skill-loads-references" d="M716 654 V708" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/>
+<path id="skill-to-cli-contract" d="M1088 654 V708" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/>
+<path id="cli-reads-writes-case-pair" d="M1276 832 H1368 Q1376 832 1376 824 V612 Q1376 604 1384 604 H1492 Q1500 604 1500 596 V588" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/>
+<path id="cli-python-dependency" d="M1092 892 V920 Q1092 928 1084 928 H714 Q706 928 706 936 V962" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/>
+<path id="agent-uses-target-tooling" d="M1296 1000 H1456" class="edge" marker-end="url(#autotest-workflow-v030-architecture-tip)"/></g>
+<g aria-label="连线说明"><rect x="423" y="295" width="82" height="25" rx="4" class="mask"/><text x="464" y="313" class="edgeLabel" text-anchor="middle">调用动作</text>
+<rect x="250" y="610" width="110" height="25" rx="4" class="zoneMask"/><text x="305" y="628" class="techSm" text-anchor="middle">git archive</text>
+<rect x="420" y="717" width="88" height="25" rx="4" class="mask"/><text x="464" y="735" class="edgeLabel accentText" text-anchor="middle">原生安装</text>
+<rect x="924" y="424" width="134" height="25" rx="4" class="zoneMask"/><text x="991" y="442" class="edgeLabel" text-anchor="middle">加载清单与 Skill</text>
+<rect x="1315" y="295" width="96" height="25" rx="4" class="mask"/><text x="1363" y="313" class="edgeLabel" text-anchor="middle">文件读写</text>
+<rect x="725" y="671" width="92" height="25" rx="4" class="panelMask"/><text x="771" y="689" class="edgeLabel" text-anchor="middle">按需引用</text>
+<rect x="1102" y="671" width="96" height="25" rx="4" class="panelMask"/><text x="1150" y="689" class="edgeLabel" text-anchor="middle">约定命令</text>
+<rect x="1383" y="666" width="42" height="52" rx="4" class="mask"/><text x="1404" y="686" class="edgeLabel" text-anchor="middle">回读</text><text x="1404" y="708" class="edgeLabel" text-anchor="middle">校验</text>
+<rect x="795" y="935" width="168" height="22" rx="4" class="zoneMask"/><text x="879" y="951" class="edgeLabel" text-anchor="middle">Python 运行依赖</text>
+<rect x="1324" y="964" width="104" height="25" rx="4" class="mask"/><text x="1376" y="982" class="edgeLabel" text-anchor="middle">读改／验证</text></g>
+<text x="76" y="251" class="section" text-anchor="start">调用与发布来源</text>
+<text x="536" y="251" class="section" text-anchor="start">Codex 宿主与插件运行时</text>
+<text x="1296" y="251" class="small" text-anchor="end">本机 Codex 会话与工具</text>
+<text x="1456" y="251" class="section" text-anchor="start">项目工作区与目标仓</text>
+<g data-block="调用方" data-limits="76 274 320 112"><rect x="76" y="274" width="320" height="112" rx="8" class="tile"/><text x="96" y="310" class="heading" text-anchor="start">用户或上层 Agent</text><text x="96" y="341" class="body" text-anchor="start">选择 design 或 implement</text><text x="96" y="368" class="small" text-anchor="start">提供输入文件与实施范围</text></g>
+<line x1="76" y1="410" x2="396" y2="410" class="rule"/>
+<g data-block="版本引用" data-limits="76 436 320 164"><rect x="76" y="436" width="320" height="164" rx="8" class="tile"/><text x="96" y="472" class="heading" text-anchor="start">远端固定引用</text><text x="96" y="499" class="techSm" text-anchor="start">codex/plugin-convergence</text><text x="96" y="527" class="techSm" text-anchor="start">autotest-workflow/v0.3.0 · 3afa121</text><text x="96" y="555" class="techSm" text-anchor="start">autotest-workflow/v0.2.0 · cf90e53</text><text x="96" y="582" class="small" text-anchor="start">按 Git 标签重建固定发布包</text></g>
+<g data-block="市场发布根" data-limits="76 650 320 154"><rect x="76" y="650" width="320" height="154" rx="8" class="tile"/><text x="96" y="685" class="heading" text-anchor="start">本地市场发布根</text><text x="96" y="717" class="techSm" text-anchor="start">.agents/plugins/marketplace.json</text><text x="96" y="746" class="techSm" text-anchor="start">./plugins/autotest-workflow</text><text x="96" y="778" class="small" text-anchor="start">发布根 31 文件 · 安装包 30 文件</text></g>
+<g data-block="研发和独立验收" data-limits="76 844 320 192"><rect x="76" y="844" width="320" height="192" rx="8" class="explain"/><text x="96" y="881" class="heading" text-anchor="start">研发与独立验收</text><text x="96" y="913" class="techSm" text-anchor="start">tests/plugin_convergence/</text><text x="96" y="940" class="body" text-anchor="start">发布检查 · check_release.py</text><text x="96" y="969" class="small" text-anchor="start">独立验收基线、试点输入和日志</text><text x="96" y="996" class="small" text-anchor="start">SE 核对原文、实际产物与补丁</text></g>
+<g data-block="宿主 Agent" data-limits="536 274 760 132"><rect x="536" y="274" width="760" height="132" rx="8" class="dark"/><text x="560" y="310" class="onDarkHead" text-anchor="start">Codex Agent</text><text x="1272" y="310" class="onDarkCode" text-anchor="end">$autotest-workflow</text><text x="560" y="345" class="onDarkDim" text-anchor="start">根据所选动作生成设计、定位目标节点并产出受控补丁</text><text x="560" y="376" class="onDarkDim" text-anchor="start">通过宿主文件工具与终端读写工作区、调用脚本及目标仓环境</text></g>
+<text x="556" y="510" class="headingBold" text-anchor="start">已安装插件缓存</text>
+<text x="767" y="510" class="tech" text-anchor="start">autotest-workflow@autotest-local</text>
+<text x="1256" y="510" class="techStrong" text-anchor="end">0.3.0</text>
+<text x="556" y="540" class="techSm" text-anchor="start">.codex-plugin/plugin.json</text>
+<text x="801" y="540" class="small" text-anchor="start">声明</text>
+<text x="854" y="540" class="techSm" text-anchor="start">skills: ./skills/</text>
+<g data-block="统一 Skill" data-limits="556 562 720 92"><rect x="556" y="562" width="720" height="92" rx="8" class="focal"/><text x="576" y="598" class="techBig" text-anchor="start">SKILL.md</text><text x="576" y="626" class="small" text-anchor="start">统一可见 Skill</text><text x="782" y="597" class="techStrong" text-anchor="start">design</text><text x="782" y="627" class="body" text-anchor="start">需求到用例规格</text><text x="1022" y="597" class="techStrong" text-anchor="start">implement</text><text x="1022" y="627" class="body" text-anchor="start">交接到仓内补丁</text><line x1="758" y1="579" x2="758" y2="637" class="rule"/><line x1="998" y1="579" x2="998" y2="637" class="rule"/></g>
+<g data-block="参考与共享契约" data-limits="556 708 320 184"><rect x="556" y="708" width="320" height="184" rx="8" class="tile"/><text x="576" y="742" class="techBig" text-anchor="start">references/</text><text x="576" y="774" class="techSm" text-anchor="start">workflow-contract.md</text><text x="576" y="802" class="techSm" text-anchor="start">strategy/ · solution/</text><text x="576" y="831" class="small" text-anchor="start">9 章策略、14 章方案及附录</text><text x="576" y="862" class="small" text-anchor="start">case/ · pytest 交接与仓内约定</text></g>
+<g data-block="确定性操作脚本" data-limits="900 708 376 184"><rect x="900" y="708" width="376" height="184" rx="8" class="tile"/><text x="920" y="742" class="techBig" text-anchor="start">scripts/</text><text x="1036" y="742" class="medium" text-anchor="start">Python 文件工具</text><text x="920" y="771" class="techSm" text-anchor="start">render_cases.py · read_cases.py</text><text x="920" y="797" class="techSm" text-anchor="start">check_case_alignment.py</text><text x="920" y="823" class="techSm" text-anchor="start">check_requirement_coverage.py</text><text x="920" y="849" class="techSm" text-anchor="start">case_documents.py · xmind_zen.py</text><text x="920" y="875" class="techSm" text-anchor="start">archives.py · errors.py · hashes.py</text></g>
+<g data-block="插件 Python 依赖" data-limits="536 962 340 74"><rect x="536" y="962" width="340" height="74" rx="8" class="tile"/><text x="556" y="993" class="heading" text-anchor="start">本机 Python 3.11+</text><text x="556" y="1019" class="techSm" text-anchor="start">PyYAML 6.0.3</text></g>
+<g data-block="宿主工具出口" data-limits="900 962 396 74"><rect x="900" y="962" width="396" height="74" rx="8" class="tile"/><text x="920" y="993" class="heading" text-anchor="start">Codex 文件与终端工具</text><text x="920" y="1019" class="small" text-anchor="start">应用仓库证据并调用目标仓原生环境</text></g>
+<g data-block="原文与独立基线" data-limits="1456 274 384 118"><rect x="1456" y="274" width="384" height="118" rx="8" class="tile"/><text x="1476" y="308" class="heading" text-anchor="start">原文与可选独立基线</text><text x="1476" y="339" class="body" text-anchor="start">需求原文、项目上下文、已有父链</text><text x="1476" y="368" class="techSm" text-anchor="start">requirements.json / case-requirements.json</text></g>
+<g data-block="YAML Zen 数据契约" data-limits="1456 420 384 168"><rect x="1456" y="420" width="384" height="168" rx="8" class="focal"/><text x="1476" y="454" class="heading" text-anchor="start">持久化用例交接</text><text x="1818" y="454" class="techSm" text-anchor="end">schema 1.0</text><text x="1476" y="485" class="techStrong" text-anchor="start">test_cases.yaml</text><text x="1646" y="485" class="small" text-anchor="start">可编辑主档</text><text x="1476" y="515" class="techStrong" text-anchor="start">test_cases.xmind</text><text x="1646" y="515" class="small" text-anchor="start">Zen 派生文件</text><text x="1476" y="546" class="techSm" text-anchor="start">id · requirement_ids · test_data.node_id</text><text x="1476" y="568" class="techSm" text-anchor="start">actions / success_criteria / cleanup</text><line x1="1476" y1="529" x2="1820" y2="529" class="rule"/></g>
+<g data-block="设计与实现产物" data-limits="1456 620 384 172"><rect x="1456" y="620" width="384" height="172" rx="8" class="tile"/><text x="1476" y="654" class="heading" text-anchor="start">设计与实现产物</text><text x="1476" y="682" class="techSm" text-anchor="start">strategy.md · solution.md</text><text x="1476" y="706" class="techSm" text-anchor="start">coverage-and-case.md</text><text x="1476" y="730" class="techSm" text-anchor="start">implementation-plan.md</text><text x="1476" y="754" class="techSm" text-anchor="start">implementation-report.json</text><text x="1476" y="778" class="small" text-anchor="start">按用例的补丁、收集日志与 JUnit</text></g>
+<g data-block="目标 pytest 仓" data-limits="1456 826 384 210"><rect x="1456" y="826" width="384" height="210" rx="8" class="subzone"/><text x="1476" y="860" class="heading" text-anchor="start">独立目标 pytest 仓</text><text x="1476" y="891" class="small" text-anchor="start">源码、现有节点、配置、fixture 与 helper</text><text x="1476" y="920" class="body" text-anchor="start">仓内 Python／pytest 环境及依赖</text><text x="1476" y="953" class="techSm" text-anchor="start">ws-ai-light @ 39d3555</text><text x="1818" y="953" class="tiny" text-anchor="end">嵌入式试点</text><text x="1476" y="981" class="techSm" text-anchor="start">unified-ci @ dd447b8</text><text x="1818" y="981" class="tiny" text-anchor="end">主机试点</text><text x="1476" y="1010" class="small" text-anchor="start">核对仓内 HEAD，在隔离副本落补丁</text><line x1="1476" y1="933" x2="1820" y2="933" class="rule"/></g>
+<text x="80" y="1133" class="section" text-anchor="start">已验证的交付边界</text>
+<text x="1840" y="1133" class="small" text-anchor="end">业务规则基线 b52b48d · 0.3.0 提交只调整发布文件</text>
+<line x1="80" y1="1152" x2="1840" y2="1152" class="rule"/>
+<line x1="655" y1="1173" x2="655" y2="1272" class="rule"/>
+<line x1="1255" y1="1173" x2="1255" y2="1272" class="rule"/>
+<g data-block="嵌入式试点证据" data-limits="80 1166 550 110"><text x="80" y="1191" class="heading" text-anchor="start">H.264 · 同候选 design → implement</text><text x="80" y="1224" class="body" text-anchor="start">TC_GUI_043 原方法最小补丁，复用现有 helper</text><text x="80" y="1254" class="small" text-anchor="start">L1 通过 · L2 收集 1 个节点 · JUnit tests=0</text></g>
+<g data-block="跨仓试点证据" data-limits="686 1166 538 110"><text x="686" y="1191" class="heading" text-anchor="start">unified-ci · 纯主机 pytest 实跑</text><text x="686" y="1224" class="body" text-anchor="start">现有 unittest 方法核对实际落盘 performance.json</text><text x="686" y="1254" class="small" text-anchor="start">1 passed · JUnit tests=1 · 失败、错误、跳过均为 0</text></g>
+<g data-block="发布与未执行边界" data-limits="1286 1166 554 110"><text x="1286" y="1191" class="heading" text-anchor="start">Codex 发布 · 52 项插件回归通过</text><text x="1286" y="1224" class="body" text-anchor="start">干净安装、手工升级与回退 · 逐包 30/30 哈希一致</text><text x="1286" y="1254" class="body" text-anchor="start">板端、真实 CI、L3</text><text x="1483" y="1254" class="techStrong" text-anchor="start">NOT_RUN</text></g>
+<line x1="56" y1="1326" x2="105" y2="1326" class="line-neutral"/>
+<text x="118" y="1332" class="small" text-anchor="start">调用、依赖或文件访问</text>
+<line x1="386" y1="1326" x2="435" y2="1326" class="line-dashed"/>
+<text x="448" y="1332" class="small" text-anchor="start">从固定发布源安装</text>
+<text x="1864" y="1332" class="tiny" text-anchor="end">2026-12-04  /  发布架构快照</text>
 </svg>
